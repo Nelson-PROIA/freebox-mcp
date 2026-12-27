@@ -1,8 +1,8 @@
 """Where the pairing with each box is kept: the macOS Keychain, or a 0600 file.
 
 ``FREEBOX_CREDENTIAL_STORE`` picks the place. ``auto``, the default, uses the Keychain on
-a Mac and the file everywhere else. A pairing already saved in the file keeps working:
-it is read as a fallback until ``freebox-mcp migrate-credentials`` moves it.
+a Mac and the file everywhere else. A pairing already saved in the file keeps working until
+``freebox-mcp migrate-credentials`` moves it.
 """
 
 from __future__ import annotations
@@ -20,9 +20,11 @@ REHEARSAL = "write-test"
 
 
 class CredentialStore:
-    """Reads the Keychain first, then the file, and saves to the Keychain when there is one.
+    """Saves to the Keychain when there is one, and to the file when that one refuses.
 
-    A pairing costs a walk to the box, so one that the Keychain refuses is saved in the file.
+    A pairing costs a walk to the box, so it is never lost for a locked Keychain. Saving to the
+    Keychain takes the box out of the file, so what the file still holds is always the newer
+    pairing: it is read first, and the Keychain cannot hide it behind an older one.
     """
 
     def __init__(self, file: TokenStore, keychain: KeychainStore | None):
@@ -31,18 +33,9 @@ class CredentialStore:
 
     def get(self, uid: str | None) -> BoxCredentials | None:
         box = uid or UNNAMED_BOX
-        refusal = None
-        if self.keychain:
-            try:
-                if credentials := self.keychain.get(box):
-                    return credentials
-            except KeychainError as error:
-                refusal = error
         credentials = self.file.get(box)
-        if refusal and credentials is None:
-            raise refusal
-        if refusal:
-            log.warning("%s Using the pairing in %s.", refusal, self.file.path)
+        if credentials is None and self.keychain:
+            credentials = self.keychain.get(box)
         return credentials
 
     def set(self, uid: str | None, credentials: BoxCredentials) -> str:
@@ -69,32 +62,25 @@ class CredentialStore:
             except KeychainError as error:
                 log.warning("%s", error)
 
-    def has_other_boxes(self, uid: str | None) -> bool:
-        return any(saved != (uid or UNNAMED_BOX) for saved in self.file.uids())
+    def has_any(self) -> bool:
+        """Whether this computer is paired with some box."""
+        return bool(self.file.uids()) or (self.keychain is not None and self.keychain.holds_any())
 
-    def move_file_to_keychain(self) -> tuple[list[str], list[str]]:
-        """Copy the pairings in the file to the Keychain, check each copy, then delete the file.
-
-        Returns the boxes that were moved, and those whose pairing the Keychain already had: that
-        one was made later, so it stays.
-        """
+    def move_file_to_keychain(self) -> list[str]:
+        """Copy the pairings in the file to the Keychain, check each copy, then delete the file."""
         if not self.keychain:
             raise FreeboxError(
                 "The macOS Keychain is not available here, so the pairing stays in "
                 f"{self.file.path}.",
                 "keychain_unavailable",
             )
-        moved, already_there = [], []
-        for uid in self.file.uids():
-            credentials = self.file.get(uid)
-            if self.keychain.get(uid):
-                already_there.append(uid)
-            elif credentials:
+        boxes = self.file.uids()
+        for uid in boxes:
+            if credentials := self.file.get(uid):
                 self.keychain.set(uid, credentials)
-                moved.append(uid)
-        if moved or already_there:
+        if boxes:
             self.file.delete()
-        return moved, already_there
+        return boxes
 
 
 def open_store(settings: Settings) -> CredentialStore:

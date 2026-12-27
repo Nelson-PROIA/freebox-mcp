@@ -150,8 +150,8 @@ class BoxConnection:
         box = endpoint.discovery.uid
         credentials = await anyio.to_thread.run_sync(self._store.get, box, abandon_on_cancel=True)
         if credentials is None:
-            message = PAIRED_ELSEWHERE if self._store.has_other_boxes(box) else NOT_PAIRED
-            raise FreeboxError(message, "not_registered")
+            paired = await anyio.to_thread.run_sync(self._store.has_any, abandon_on_cancel=True)
+            raise FreeboxError(PAIRED_ELSEWHERE if paired else NOT_PAIRED, "not_registered")
         previous_box, self._last_box = self._last_box, box
         if previous_box not in (None, box):
             raise FreeboxError(ANOTHER_FREEBOX, "another_freebox")

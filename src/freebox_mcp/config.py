@@ -28,6 +28,13 @@ def _choice(name: str, default: str) -> str:
     return os.environ.get(name, "").strip().lower() or default
 
 
+def _seconds(name: str, default: float) -> float:
+    try:
+        return float(os.environ.get(name, "").strip() or default)
+    except ValueError as error:
+        raise FreeboxError(f"{name} must be a number of seconds.", "invalid_setting") from error
+
+
 def _names(name: str) -> tuple[str, ...]:
     listed = os.environ.get(name, "").lower().split(",")
     return tuple(item.strip() for item in listed if item.strip())
@@ -63,9 +70,7 @@ class Settings:
     base_url_override: str | None = field(
         default_factory=lambda: os.environ.get("FREEBOX_API_BASE_URL", "").strip() or None
     )
-    request_timeout: float = field(
-        default_factory=lambda: float(os.environ.get("FREEBOX_REQUEST_TIMEOUT", "20"))
-    )
+    request_timeout: float = field(default_factory=lambda: _seconds("FREEBOX_REQUEST_TIMEOUT", 20))
 
     include_sections: tuple[str, ...] = field(default_factory=lambda: _names("FREEBOX_SECTIONS"))
     exclude_sections: tuple[str, ...] = field(

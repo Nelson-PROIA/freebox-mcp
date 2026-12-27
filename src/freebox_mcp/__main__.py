@@ -150,10 +150,15 @@ async def _call(op_id: str, payload: dict | None, params: dict) -> object:
             raise SystemExit(f"missing path param: {name}")
         path = path.replace("{" + name + "}", quote(params.pop(name), safe=""))
     is_form = "application/x-www-form-urlencoded" in op.get("requestBody", {}).get("content", {})
-    body = {"data" if is_form else "json": payload}
     client, _ = build_client(settings, open_store(settings))
     try:
-        r = await client.request(method.upper(), path, params=params or None, **body)
+        r = await client.request(
+            method.upper(),
+            path,
+            params=params or None,
+            data=payload if is_form else None,
+            json=None if is_form else payload,
+        )
         try:
             return r.json()
         except Exception:  # noqa: BLE001
@@ -162,10 +167,22 @@ async def _call(op_id: str, payload: dict | None, params: dict) -> object:
         await client.aclose()
 
 
+def _json_body(text: str) -> object:
+    try:
+        return json.loads(text)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError(f"this is not valid JSON: {error}") from error
+
+
+def _parameter(text: str) -> tuple[str, str]:
+    name, separator, value = text.partition("=")
+    if not separator:
+        raise argparse.ArgumentTypeError(f"{text!r} does not look like name=value")
+    return name, value
+
+
 def cmd_call(args) -> int:
-    payload = json.loads(args.data) if args.data else None
-    params = dict(kv.split("=", 1) for kv in args.param)
-    result = anyio.run(_call, args.operation, payload, params)
+    result = anyio.run(_call, args.operation, args.data, dict(args.param))
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 1 if isinstance(result, dict) and result.get("freebox_error") else 0
 
@@ -202,15 +219,9 @@ def cmd_sections(args) -> int:
 def cmd_migrate_credentials(args) -> int:
     """Move the pairing saved in the 0600 file into the macOS Keychain, then delete the file."""
     settings = load_settings()
-    moved, already_there = open_store(settings).move_file_to_keychain()
-    if moved:
-        print(f"✓ Moved the pairing of {len(moved)} Freebox to the macOS Keychain.")
-    if already_there:
-        print(
-            f"✓ Kept the pairing the macOS Keychain already had for {len(already_there)} Freebox: "
-            "the one in the file was older."
-        )
-    if moved or already_there:
+    boxes = open_store(settings).move_file_to_keychain()
+    if boxes:
+        print(f"✓ Moved the pairing of {len(boxes)} Freebox to the macOS Keychain.")
         print(f"  Deleted {settings.credentials_path}.")
     else:
         print(f"Nothing to move: {settings.credentials_path} holds no pairing.")
@@ -254,8 +265,16 @@ def build_parser() -> argparse.ArgumentParser:
     ).set_defaults(func=cmd_migrate_credentials)
     c = sub.add_parser("call", help="invoke one operation")
     c.add_argument("operation")
-    c.add_argument("data", nargs="?", help="JSON request body")
-    c.add_argument("-p", "--param", action="append", default=[], help="path/query param key=value")
+    c.add_argument("data", nargs="?", type=_json_body, help="JSON request body")
+    c.add_argument(
+        "-p",
+        "--param",
+        action="append",
+        default=[],
+        type=_parameter,
+        metavar="NAME=VALUE",
+        help="path or query parameter",
+    )
     c.set_defaults(func=cmd_call)
     return p
 

@@ -35,6 +35,8 @@ class FakeSecurity:
             words = input.split()
             self.items[words[words.index("-a") + 1]] = words[words.index("-w") + 1]
             return subprocess.CompletedProcess(arguments, 0, "", "")
+        if "-a" not in arguments:
+            return subprocess.CompletedProcess(arguments, 0 if self.items else 44, "", "")
         value = self.items.get(arguments[arguments.index("-a") + 1])
         return subprocess.CompletedProcess(arguments, 0 if value else 44, f"{value or ''}\n", "")
 
@@ -54,6 +56,15 @@ def test_the_token_never_appears_in_a_command_line(security):
     assert store.get("uid-1") == PAIRING
     assert store.get("uid-2") is None
     assert not any("TOP-SECRET" in word for call in security.arguments for word in call)
+
+
+def test_a_pairing_with_any_box_is_known_wherever_it_is_kept(security, tmp_path):
+    store = CredentialStore(TokenStore(tmp_path / "credentials.json"), KeychainStore())
+    assert not store.has_any()
+    store.file.set("uid-1", PAIRING)
+    assert store.has_any()
+    store.move_file_to_keychain()
+    assert store.has_any()
 
 
 @pytest.mark.parametrize("identifier", ["uid; delete-generic-password", "uid-1\n", ""])
@@ -94,7 +105,7 @@ def test_the_move_deletes_the_file_only_after_every_copy_is_checked(security, tm
     file.set("uid-2", BoxCredentials(app_id="freebox-mcp", app_token="OTHER"))
     store = CredentialStore(file, KeychainStore())
 
-    assert store.move_file_to_keychain() == (["uid-1", "uid-2"], [])
+    assert store.move_file_to_keychain() == ["uid-1", "uid-2"]
     assert not folder.exists()
     assert store.get("uid-1") == PAIRING
 
@@ -105,16 +116,16 @@ def test_the_move_deletes_the_file_only_after_every_copy_is_checked(security, tm
     assert file.get("uid-1") == PAIRING
 
 
-def test_the_move_never_replaces_a_newer_pairing(security, tmp_path, monkeypatch, capsys):
-    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
-    file = TokenStore(Settings().credentials_path)
-    file.set("uid-1", BoxCredentials(app_id="freebox-mcp", app_token="OLDER"))
-    KeychainStore().set("uid-1", PAIRING)
+def test_an_older_pairing_in_the_keychain_never_hides_a_newer_one(security, tmp_path):
+    store = CredentialStore(TokenStore(tmp_path / "credentials.json"), KeychainStore())
+    store.set("uid-1", BoxCredentials(app_id="freebox-mcp", app_token="OLDER"))
+    security.locked = True
+    store.set("uid-1", PAIRING)
+    security.locked = False
 
-    assert cli.main(["migrate-credentials"]) == 0
-    assert "Kept the pairing the macOS Keychain already had" in capsys.readouterr().out
+    assert store.get("uid-1") == PAIRING
+    assert store.move_file_to_keychain() == ["uid-1"]
     assert KeychainStore().get("uid-1") == PAIRING
-    assert not file.path.exists()
 
 
 def test_new_pairings_go_to_the_keychain_on_a_mac(security, tmp_path, monkeypatch):

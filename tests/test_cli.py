@@ -123,6 +123,15 @@ def test_a_refused_pairing_fails(pairing_box, capsys):
     assert TokenStore(Settings().credentials_path).uids() == []
 
 
+@pytest.mark.parametrize("mistake", [["{name: 1}"], ["-p", "path"]])
+def test_a_mistyped_argument_is_one_clear_line(scripted_box, capsys, mistake):
+    with pytest.raises(SystemExit):
+        cli.main(["call", "get_fs_info_path", *mistake])
+    message = capsys.readouterr().err.splitlines()[-1]
+    assert "not valid JSON" in message or "'path' does not look like name=value" in message
+    assert scripted_box.requests == []
+
+
 def test_a_call_uses_the_encoding_the_documentation_shows(scripted_box, capsys):
     assert cli.main(["call", "post_downloads_add", '{"download_url": "http://a/b c"}']) == 0
     assert cli.main(["call", "post_rrd", '{"db": "temp"}']) == 0

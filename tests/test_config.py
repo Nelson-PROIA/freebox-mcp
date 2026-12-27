@@ -43,6 +43,7 @@ def test_include_and_exclude_together_are_rejected(monkeypatch):
         ("FREEBOX_API_BASE_URL", "mafreebox.freebox.fr"),
         ("FREEBOX_API_BASE_URL", "https://mafreebox.freebox.fr/api/v16"),
         ("FREEBOX_API_BASE_URL", "https://"),
+        ("FREEBOX_REQUEST_TIMEOUT", "soon"),
     ],
 )
 def test_a_mistyped_setting_is_refused_by_name(monkeypatch, name, value):

@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter
+from typing import Any, cast
 
 from fastmcp import FastMCP
 from fastmcp.server.providers.openapi import MCPType, RouteMap
@@ -74,7 +75,10 @@ def _route_maps(settings: Settings) -> list[RouteMap]:
 
 
 def create_server(settings: Settings | None = None) -> FastMCP:
-    """Build the server. Nothing contacts the box yet: the first tool call finds it."""
+    """Build the server. Nothing contacts the box yet: the first tool call finds it.
+
+    FastMCP 4 is written for ``httpx2`` clients and still accepts the ``httpx`` one built here.
+    """
     settings = settings or load_settings()
     spec = load_spec()
     _check_sections(settings, spec)
@@ -84,7 +88,7 @@ def create_server(settings: Settings | None = None) -> FastMCP:
     # nothing edited afterwards.
     return FastMCP.from_openapi(
         spec,
-        client=client,
+        client=cast("Any", client),
         name="Freebox OS",
         route_maps=_route_maps(settings),
         validate_output=False,

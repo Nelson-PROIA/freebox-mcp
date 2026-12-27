@@ -68,13 +68,17 @@ class KeychainStore:
                 "The macOS Keychain did not keep the Freebox pairing.", "keychain_unavailable"
             )
 
+    def holds_any(self) -> bool:
+        """Whether any box is paired. This asks for no secret, so macOS shows no access prompt."""
+        return self._run([SECURITY, "find-generic-password", "-s", SERVICE]).returncode == 0
+
     def remove(self, uid: str) -> None:
         self._run([SECURITY, "delete-generic-password", "-s", SERVICE, "-a", uid], uid)
 
     def _run(
-        self, arguments: list[str], uid: str, stdin: str | None = None
+        self, arguments: list[str], uid: str | None = None, stdin: str | None = None
     ) -> subprocess.CompletedProcess[str]:
-        if not _ACCOUNT.fullmatch(uid):
+        if uid is not None and not _ACCOUNT.fullmatch(uid):
             raise KeychainError(f"Unexpected Freebox identifier {uid!r}.", "keychain_unavailable")
         try:
             return subprocess.run(
