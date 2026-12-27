@@ -3,8 +3,9 @@ name: Dependabot auto-merge
 # When CI succeeds on a Dependabot PR that only carries patch updates, merge it. Minor and
 # major updates wait for a review. Runs *after* CI (workflow_run) rather than via branch
 # protection, because requiring status checks on `main` would also block the regeneration
-# job's direct push from the Pi. Dependabot declares each update type in its commit message;
-# dependabot/fetch-metadata reads the same lines but only works on a pull_request event.
+# job's direct push from the Pi. Dependabot declares the update type in its commit message, but
+# not for an indirect dependency, so the version numbers have to agree as well.
+# dependabot/fetch-metadata does the same but only works on a pull_request event.
 on:
   workflow_run:
     workflows: ["CI"]
@@ -36,9 +37,13 @@ jobs:
           pr=$(gh pr list --repo "$REPO" --state open --limit 100 --json number,headRefOid,author \
             --jq "map(select(.headRefOid == \"$HEAD_SHA\" and .author.login == \"app/dependabot\")) | .[0].number // empty")
           if [ -z "$pr" ]; then echo "No open Dependabot PR at $HEAD_SHA"; exit 0; fi
-          updates=$(gh pr view "$pr" --repo "$REPO" --json commits --jq '.commits[].messageBody' \
-            | sed -n 's/^ *update-type: *//p' | sort -u)
-          echo "PR #$pr contains: ${updates:-no declared update type}"
+          updates=$(gh pr view "$pr" --repo "$REPO" --json commits --jq '
+            .commits[].messageBody
+            | (scan("update-type: *(\\S+)")[0]),
+              (scan("from (\\S+) to (\\S+)") | map(gsub("^[`v]+|[`.,]+$"; "") | split("."))
+               | if all(.[]; length == 3) and .[0][0:2] == .[1][0:2]
+                 then "version-update:semver-patch" else "a larger step" end)' | sort -u)
+          echo "PR #$pr contains: ${updates:-no recognizable update}"
           if [ "$updates" != "version-update:semver-patch" ]; then
             echo "Not patch-only, so it waits for a review."
             exit 0

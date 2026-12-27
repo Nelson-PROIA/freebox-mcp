@@ -25,6 +25,9 @@ from .credentials import open_store
 from .spec import load_spec
 
 
+NOT_TOOLS = r"^/(login|ws)/"
+
+
 def _route_maps(settings: Settings) -> list[RouteMap]:
     """Generation parameters (not post-edits): which routes become tools.
 
@@ -32,7 +35,7 @@ def _route_maps(settings: Settings) -> list[RouteMap]:
     WebSocket channels that can't work as plain HTTP tools — exclude both.
     FREEBOX_SECTIONS optionally narrows the surface by section tag.
     """
-    maps = [RouteMap(pattern=r"^/(login|ws)/", mcp_type=MCPType.EXCLUDE)]
+    maps = [RouteMap(pattern=NOT_TOOLS, mcp_type=MCPType.EXCLUDE)]
     if settings.include_sections:
         for section in settings.include_sections:
             maps.append(RouteMap(tags={section}, mcp_type=MCPType.TOOL))

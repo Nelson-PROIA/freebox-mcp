@@ -43,6 +43,9 @@ packages = ["src/freebox_mcp"]
 "spec/freebox-openapi.json" = "freebox_mcp/spec/freebox-openapi.json"
 "spec/freebox-spec.meta.json" = "freebox_mcp/spec/freebox-spec.meta.json"
 
+[tool.uv]
+environments = ["python_full_version >= '3.11.5'"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py311"

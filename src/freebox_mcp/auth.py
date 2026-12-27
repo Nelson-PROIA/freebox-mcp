@@ -8,8 +8,8 @@ Flow (https://dev.freebox.fr/sdk/os/login/):
   4. password = HMAC-SHA1(app_token, challenge)
   5. POST /login/session/  {app_id, password} -> {session_token, permissions}
 
-The long-lived ``app_token`` is the only real secret; it NEVER transits the wire
-(only the per-challenge HMAC does) and is never logged. ``credentials`` decides
+The long-lived ``app_token`` is the only real secret. The box sends it once, in step 1;
+afterwards only the per-challenge HMAC transits the wire, and it is never logged. ``credentials`` decides
 where it is kept: the macOS Keychain, or the 0600 file that ``TokenStore`` writes.
 """
 

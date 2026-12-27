@@ -16,6 +16,7 @@ import argparse
 import asyncio
 import json
 import logging
+import re
 import sys
 
 import httpx
@@ -31,7 +32,7 @@ from .client import build_client
 from .config import load_settings
 from .credentials import open_store
 from .discovery import UNREACHABLE, choose_endpoint
-from .server import create_server
+from .server import NOT_TOOLS, create_server
 from .spec import load_spec
 
 
@@ -189,13 +190,12 @@ def cmd_sections(args) -> int:
 
     spec = load_spec()
     counts: Counter[str] = Counter()
-    for item in spec["paths"].values():
+    for path, item in spec["paths"].items():
+        if re.match(NOT_TOOLS, path):
+            continue
         for method, op in item.items():
             if method in ("get", "post", "put", "delete"):
-                for tag in op.get("tags", []):
-                    if tag == "login":
-                        continue  # auth handshake, not an exposed tool group
-                    counts[tag] += 1
+                counts.update(op.get("tags", []))
     titles = {t["name"]: t.get("description", "") for t in spec.get("tags", [])}
     for name in sorted(counts):
         print(f"{name:16} {counts[name]:3} tools   {titles.get(name, '')}")

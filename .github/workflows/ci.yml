@@ -57,10 +57,10 @@ jobs:
           version: "0.14.0"
       - name: Rebuild spec from committed cache (offline, deterministic)
         run: uv run python -m tools.build --offline
-      - name: Assert no drift in the shipped spec
+      - name: Assert no drift in the generated files
         run: |
-          git diff --exit-code -- spec/freebox-openapi.json \
-            || { echo "::error::spec/freebox-openapi.json drifted. Run 'python -m tools.build --offline' and commit."; exit 1; }
+          git diff --exit-code -- spec tools/cache \
+            || { echo "::error::Generated files drifted. Run 'python -m tools.build --offline' and commit."; exit 1; }
 
   supply-chain-audit:
     runs-on: ubuntu-latest

@@ -32,9 +32,10 @@ never edited per-endpoint, and app registration / login live in the CLI, not as 
   system, …) becomes a tool. `login` (auth handshake) and `/ws/` (WebSocket) are excluded. Run
   `freebox-mcp sections` for the live list and counts.
 - **Self-maintaining** — regeneration runs on a France-reachable host (GitHub-hosted runners can't
-  reach `dev.freebox.fr`); on a doc change it auto-releases. See *Regenerating the spec* below.
-- **Secure**: the app token never leaves your machine and is kept in the macOS Keychain, or in a
-  `0600` file on other systems. Sessions use HMAC-SHA1, TLS is verified against the bundled Freebox
+  reach `dev.freebox.fr`); a doc change that alters the spec is tested and released on its own. See
+  *Regenerating the spec* below.
+- **Secure**: the app token stays on your machine, in the macOS Keychain or in a `0600` file on other
+  systems. Sessions use HMAC-SHA1, TLS is verified against the bundled Freebox
   root CAs, and passwords are hidden in tool results. See [SECURITY.md](SECURITY.md).
 
 ## Quick start
@@ -67,7 +68,8 @@ the next call looks for the box again.
 ### Docker
 
 ```bash
-docker run -i --rm -v ~/.config/freebox-mcp:/home/app/.config/freebox-mcp \
+docker run -i --rm --user "$(id -u):$(id -g)" \
+  -e XDG_CONFIG_HOME=/config -v ~/.config/freebox-mcp:/config/freebox-mcp \
   ghcr.io/nelson-proia/freebox-mcp
 ```
 
@@ -112,7 +114,7 @@ freebox-mcp migrate-credentials
 
 | Env var | Default | Purpose |
 |---|---|---|
-| `FREEBOX_TRANSPORT` | `auto` | `auto` (verified HTTPS, or LAN HTTP when the box offers no HTTPS; a certificate that fails verification is an error), `https`, or `http`. |
+| `FREEBOX_TRANSPORT` | `auto` | `auto` (verified HTTPS, or LAN HTTP when the box offers no HTTPS or does not answer on it; a certificate that fails verification is an error), `https` (never HTTP), or `http`. |
 | `FREEBOX_API_BASE_URL` | — | Force a base URL, e.g. `https://xxxx.fbxos.fr:55688` (TLS). |
 | `FREEBOX_SECTIONS` | — | Comma list to expose only some sections, e.g. `wifi,lan,system`. |
 | `FREEBOX_EXCLUDE_SECTIONS` | — | Comma list of sections to hide. Setting both this and `FREEBOX_SECTIONS` is an error. |

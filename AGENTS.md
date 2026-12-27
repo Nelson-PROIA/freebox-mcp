@@ -1,7 +1,6 @@
 # freebox-mcp
 
-An MCP server exposing the whole Freebox OS local API (232 operations across 29 sections) to any
-MCP client. Published to PyPI as `freebox-mcp` and to GHCR as `ghcr.io/nelson-proia/freebox-mcp`,
+An MCP server exposing the whole documented Freebox OS local API to any MCP client. Published to PyPI as `freebox-mcp` and to GHCR as `ghcr.io/nelson-proia/freebox-mcp`,
 consumed as `uvx freebox-mcp`.
 
 `requires-python >=3.11`. Only `tools/bump.py` changes the package version: inside the Pi's
@@ -85,6 +84,8 @@ uv run python -m tools.bump && uv lock    # the version, in pyproject.toml, __in
 git tag vX.Y.Z <the merge commit> && git push origin vX.Y.Z
 ```
 
+- Tag as soon as CI on `main` is green, before the Pi's next nightly run: that run would release the
+  following number first, and tagging the older one afterwards moves the image's `latest` backwards.
 - The `Main` ruleset blocks deleting `main` and force-pushing to it. It requires no status checks on
   purpose: the Pi pushes regenerated specs straight to `main`.
 - Dependabot PRs that carry only patch updates merge themselves after CI. Minor and major updates
