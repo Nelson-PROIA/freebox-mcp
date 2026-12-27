@@ -85,6 +85,14 @@ OPERATIONS = [
         "POST /api/v4/network/reset HTTP/1.1\nHost: box",
     ),
     _operation(
+        "/api/v4/files/{path}",
+        "List files",
+        """<table class="field-list"><tr><td><ul>
+        <li><strong>hidden</strong> (<em>bool</em>) – Show hidden files</li>
+        </ul></td></tr></table>""",
+        "GET /api/v4/files/L0E= HTTP/1.1",
+    ),
+    _operation(
         "/api/v4/files/{path}/copy",
         "Copy a file",
         "<p>Paths are encoded.</p>",
@@ -160,6 +168,13 @@ def test_the_values_free_shows_tell_what_an_input_looks_like(spec):
     }
     network = spec["paths"]["/network/{id}"]["put"]
     assert network["parameters"][0]["schema"]["examples"] == ["a:b"]
+
+
+def test_yes_and_no_are_numbers_in_an_address(spec):
+    _, hidden = spec["paths"]["/files/{path}"]["get"]["parameters"]
+    assert (hidden["name"], hidden["in"]) == ("hidden", "query")
+    assert hidden["schema"] == {"type": "integer", "enum": [0, 1]}
+    assert hidden["description"] == "Show hidden files (1 for yes, 0 for no)"
 
 
 def test_allowed_values_stay_with_the_property_they_belong_to(spec):

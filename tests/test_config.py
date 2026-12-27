@@ -1,14 +1,11 @@
-"""Settings from the environment, and the TLS defaults."""
+"""Settings from the environment."""
 
 from __future__ import annotations
-
-import ssl
 
 import pytest
 
 from freebox_mcp.auth import FreeboxError
-from freebox_mcp.config import CERT_BUNDLE, Settings
-from freebox_mcp.tls import freebox_ssl_context
+from freebox_mcp.config import Settings
 
 
 def test_sections_are_parsed_as_a_comma_list(monkeypatch):
@@ -61,10 +58,3 @@ def test_plain_http_is_used_only_when_asked_for(monkeypatch, transport):
 
     monkeypatch.setenv("FREEBOX_TRANSPORT", "HTTP")
     assert Settings().base_url == "http://mafreebox.freebox.fr"
-
-
-def test_tls_context_trusts_the_bundled_roots_without_strict_mode():
-    context = freebox_ssl_context(str(CERT_BUNDLE))
-
-    assert context.verify_flags & ssl.VERIFY_X509_STRICT == 0
-    assert context.cert_store_stats()["x509_ca"] >= 2

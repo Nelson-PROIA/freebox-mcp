@@ -55,7 +55,8 @@ def test_the_token_never_appears_in_a_command_line(security):
 
     assert store.get("uid-1") == PAIRING
     assert store.get("uid-2") is None
-    assert not any("TOP-SECRET" in word for call in security.arguments for word in call)
+    words = {word for call in security.arguments for word in call}
+    assert not any(PAIRING.app_token in word or security.items["uid-1"] in word for word in words)
 
 
 def test_a_pairing_with_any_box_is_known_wherever_it_is_kept(security, tmp_path):
