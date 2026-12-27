@@ -165,19 +165,22 @@ def operation_object(op: dict, ir: dict) -> dict:
 
     request_body = None
     req_ref = op.get("request_object")
+    media_type = (
+        "application/x-www-form-urlencoded"
+        if op.get("example_request_form")
+        else "application/json"
+    )
     if req_ref and req_ref in known:
         request_body = {
             "required": True,
-            "content": {"application/json": {"schema": _ref(req_ref)}},
+            "content": {media_type: {"schema": _ref(req_ref)}},
         }
-    elif op["method"] in ("post", "put") and isinstance(op.get("example_request"), (dict, list)):
+    elif op["method"] in ("post", "put") and op.get("example_request_schema"):
+        schema = dict(op["example_request_schema"])
+        if schema.get("type") == "object":
+            schema["additionalProperties"] = True
         request_body = {
-            "content": {
-                "application/json": {
-                    "schema": {"type": "object", "additionalProperties": True},
-                    "example": op["example_request"],
-                }
-            }
+            "content": {media_type: {"schema": schema, "example": op["example_request"]}}
         }
 
     res = result_schema(op, known)

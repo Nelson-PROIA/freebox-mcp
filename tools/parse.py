@@ -12,7 +12,9 @@ from __future__ import annotations
 
 import json
 import re
+from collections import defaultdict
 from dataclasses import asdict, dataclass, field
+from urllib.parse import parse_qsl
 
 from bs4 import BeautifulSoup, Tag
 
@@ -47,6 +49,8 @@ _VERSION_PREFIX = re.compile(r"^/api/(v\d+)/")
 _RST_OBJ = re.compile(r":json:object:`(\w+)`")
 _FIXED_ARRAY = re.compile(r"^(.*?)\[(\d+)\]$")
 _OPEN_ARRAY = re.compile(r"^(.*?)\[\]$")
+_STRING = r'"(?:\\.|[^"\\])*"'
+_REQUEST_LINE = re.compile(r"^(?:GET|POST|PUT|PATCH|DELETE) \S+ HTTP/\d")
 
 
 @dataclass
@@ -57,7 +61,7 @@ class TypeSpec:
     json_type: str | None = None  # for primitive/object: integer/string/.../object
     ref: str | None = None  # for ref: target object name
     format: str | None = None  # unix-timestamp / ipv4 / ipv6 / mac
-    items: "TypeSpec | None" = None  # for array
+    items: TypeSpec | None = None  # for array
     min_items: int | None = None
     max_items: int | None = None
     raw: str = ""  # original rendered type text (audit trail)
@@ -120,6 +124,8 @@ class Operation:
     response_inferred_schema: dict | None = None
     templated_alternatives: list[str] = field(default_factory=list)
     example_request: object = None
+    example_request_schema: dict | None = None
+    example_request_form: bool = False
     example_response: object = None
     example_response_raw: str | None = None
 
@@ -242,7 +248,7 @@ def parse_property_type(dt: Tag, known_objects: set[str]) -> TypeSpec:
 
     # Array forms ----------------------------------------------------------
     if array_marker or "array of" in type_expr.lower():
-        item_token = re.split(r"array of", type_expr, flags=re.I)[-1].strip(" []")
+        item_token = re.split(r"array of", type_expr, flags=re.IGNORECASE)[-1].strip(" []")
         item = (
             TypeSpec(kind="ref", ref=linked, raw=linked)
             if linked
@@ -372,11 +378,84 @@ def parse_object(dl: Tag, page: str, known_objects: set[str]) -> Schema:
 # --------------------------------------------------------------------------- #
 # Operation parsing
 # --------------------------------------------------------------------------- #
-def _example_blocks(dd: Tag) -> tuple[object, object, str | None]:
-    """Extract (request_body_json, response_json, response_raw) from a dd."""
+def load_example(text: str) -> object:
+    """Parse a documentation example as JSON, forgiving what the docs write by hand.
+
+    The examples carry comments, stray trailing commas and, once, a missing comma between
+    two members. Each is only repaired when strict parsing fails, and never inside a string.
+    Returns None when the text still is not JSON.
+    """
+    attempts = (
+        lambda source: source,
+        lambda source: re.sub(
+            rf"({_STRING})|/\*.*?\*/|//[^\n]*",
+            lambda found: found.group(1) or "",
+            source,
+            flags=re.DOTALL,
+        ),
+        lambda source: re.sub(
+            rf"({_STRING})|,(\s*[}}\]])",
+            lambda found: found.group(1) or found.group(2),
+            source,
+        ),
+        lambda source: re.sub(
+            rf"({_STRING}|[\d}}\]]|true|false|null)(\s*\n\s*)(?={_STRING}\s*:)", r"\1,\2", source
+        ),
+    )
+    for repair in attempts:
+        text = repair(text)
+        try:
+            return json.loads(text)
+        except ValueError:
+            continue
+    return None
+
+
+def request_body_in_http(raw: str) -> tuple[object, bool]:
+    """Read the body of an HTTP request example, after the blank line that ends its headers.
+
+    Returns (body, is_form). The body is None for a response, or for a request without one.
+    """
+    head, _, body = raw.strip().partition("\n\n")
+    body = body.strip()
+    if not body or not _REQUEST_LINE.match(head):
+        return None, False
+    if re.match(r"^\w+=", body):
+        return dict(parse_qsl("".join(body.split()), keep_blank_values=True)), True
+    return load_example(body), False
+
+
+@dataclass
+class Examples:
+    """What the examples of one operation show: every request body, and the first response."""
+
+    requests: list[object] = field(default_factory=list)
+    form: bool = False
+    response: object = None
+    response_raw: str | None = None
+
+    @property
+    def request(self) -> object:
+        return self.requests[0] if self.requests else None
+
+    @property
+    def request_fields(self) -> dict:
+        """Every field any request example uses, since alternatives often show different ones."""
+        fields: dict = {}
+        for body in self.requests:
+            if isinstance(body, dict):
+                fields = {**body, **fields}
+        return fields
+
+
+def _example_blocks(dd: Tag) -> Examples:
+    """Collect the request bodies and the first response from an operation's examples.
+
+    A request body is either in the HTTP example itself, after the headers, or in a separate
+    JSON block that follows it.
+    """
+    examples = Examples()
     mode = None
-    req = resp = None
-    resp_raw = None
     for el in dd.descendants:
         if not isinstance(el, Tag):
             continue
@@ -387,22 +466,35 @@ def _example_blocks(dd: Tag) -> tuple[object, object, str | None]:
             elif "example response" in t:
                 mode = "response"
         cls = el.get("class") or []
-        if "highlight-javascript" in cls or "highlight-json" in cls:
-            pre = el.find("pre")
-            if not pre:
-                continue
-            raw = pre.get_text()
-            try:
-                parsed = json.loads(raw)
-            except Exception:  # noqa: BLE001
-                parsed = None
-            if mode == "request" and req is None:
-                req = parsed
-            elif mode == "response" and resp is None:
-                resp = parsed
-                if parsed is None:
-                    resp_raw = raw.strip()[:4000]
-    return req, resp, resp_raw
+        pre = el.find("pre") if any(c.startswith("highlight-") for c in cls) else None
+        if not pre:
+            continue
+        raw = pre.get_text()
+        if "highlight-http" in cls:
+            body, is_form = request_body_in_http(raw)
+            if body is not None:
+                examples.requests.append(body)
+                examples.form = examples.form or is_form
+        elif "highlight-javascript" in cls or "highlight-json" in cls:
+            if mode == "request":
+                body = load_example(raw)
+                if body is not None:
+                    examples.requests.append(body)
+            elif mode == "response" and examples.response is None:
+                try:
+                    examples.response = json.loads(raw)
+                except ValueError:
+                    examples.response_raw = raw.strip()[:4000]
+    return examples
+
+
+def object_matching(fields: dict, page_objects: dict[str, set[str]]) -> str | None:
+    """The documented object an example body follows, when exactly one on the page has every field.
+
+    Some pages describe the request object right above the operation without linking to it.
+    """
+    matches = [name for name, properties in page_objects.items() if set(fields) <= properties]
+    return matches[0] if fields and len(matches) == 1 else None
 
 
 def _referenced_objects(dd: Tag, known_objects: set[str]) -> list[str]:
@@ -475,7 +567,9 @@ def _query_from_example(dd: Tag) -> list[str]:
     return [kv.split("=")[0] for kv in qs.split("&") if kv]
 
 
-def parse_operation(dt: Tag, inv_op, known_objects: set[str]) -> Operation:
+def parse_operation(
+    dt: Tag, inv_op, known_objects: set[str], page_objects: dict[str, set[str]]
+) -> Operation:
     dd = dt.find_next_sibling("dd")
     path_doc = inv_op.path
     path, vprefix = strip_version(path_doc)
@@ -490,13 +584,13 @@ def parse_operation(dt: Tag, inv_op, known_objects: set[str]) -> Operation:
         for p in dd.find_all("p", recursive=False):
             t = _clean_text(p)
             low = t.lower()
-            if low.startswith("example") or low.startswith("http/") or "http/1.1" in low:
+            if low.startswith(("example", "http/")) or "http/1.1" in low:
                 break
             if t:
                 prose.append(t)
         summary = prose[0] if prose else ""
         description = " ".join(prose).strip()
-    req_ex, resp_ex, resp_raw = _example_blocks(dd) if dd else (None, None, None)
+    examples = _example_blocks(dd) if dd else Examples()
 
     # Templated multi-endpoint paths e.g. /api/v4/[number,address,url,email]/
     alts: list[str] = []
@@ -506,15 +600,12 @@ def parse_operation(dt: Tag, inv_op, known_objects: set[str]) -> Operation:
 
     method = inv_op.method
     all_refs = _all_object_refs(dd, known_objects) if dd else []
-    kind, response_object, inferred = _resolve_response(method, refs, all_refs, resp_ex)
+    kind, response_object, inferred = _resolve_response(method, refs, all_refs, examples.response)
 
-    # Request body object: prefer an object confirmed by the example request body.
+    # Request body object: the one the prose links to, else the one the examples follow.
     request_object = None
     if method in ("put", "post"):
-        if isinstance(req_ex, dict) and refs:
-            request_object = refs[0]
-        elif refs:
-            request_object = refs[0]
+        request_object = refs[0] if refs else object_matching(examples.request_fields, page_objects)
 
     return Operation(
         operation_id=operation_id(method, path),
@@ -534,9 +625,13 @@ def parse_operation(dt: Tag, inv_op, known_objects: set[str]) -> Operation:
         response_kind=kind,
         response_inferred_schema=inferred,
         templated_alternatives=alts,
-        example_request=req_ex,
-        example_response=resp_ex,
-        example_response_raw=resp_raw,
+        example_request=examples.request,
+        example_request_schema=(
+            infer_schema(examples.request_fields or examples.request) if examples.requests else None
+        ),
+        example_request_form=examples.form,
+        example_response=examples.response,
+        example_response_raw=examples.response_raw,
     )
 
 
@@ -549,6 +644,10 @@ def build_ir(inv: Inventory) -> dict:
     ops_by_page: dict[str, list] = {}
     for op in inv.operations:
         ops_by_page.setdefault(op.page, []).append(op)
+
+    properties_by_page: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
+    for prop in inv.properties:
+        properties_by_page[prop.page][prop.object].add(prop.path)
 
     operations: list[dict] = []
     schemas: dict[str, dict] = {}
@@ -592,7 +691,9 @@ def build_ir(inv: Inventory) -> dict:
                     )
                 )
                 continue
-            operations.append(asdict(parse_operation(dt, inv_op, known_objects)))
+            operations.append(
+                asdict(parse_operation(dt, inv_op, known_objects, properties_by_page[page]))
+            )
 
         # objects (an object may be documented across several dl.object blocks,
         # e.g. VPNClientConfig base fields + variant fields — merge their properties)

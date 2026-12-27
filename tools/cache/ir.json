@@ -1443,6 +1443,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n   success: true,\n   result: {\n      enabled: true\n   }\n}"
     },
@@ -1466,7 +1468,22 @@
       "response_kind": "object",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "enabled": true,
+        "password": "3615"
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n   success: true,\n   result: {\n      enabled: true\n   }\n}"
     },
@@ -1491,6 +1508,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n   success: true,\n   result: [\n      {\n         capabilities: {\n            photo: true,\n            screen: false,\n            audio: true,\n            video: true\n         },\n         name: \"Freebox Player\",\n         password_protected: true\n      },\n      {\n         capabilities: {\n            photo: false,\n            screen: false,\n            audio: true,\n            video: false\n         },\n         name: \"Freebox Server\",\n         password_protected: false\n      }\n   ]\n}"
     },
@@ -1509,12 +1528,35 @@
       ],
       "query_params": [],
       "referenced_objects": [],
-      "request_object": null,
+      "request_object": "AirMediaReceiverRequest",
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "action": "start",
+        "media_type": "photo",
+        "media": "L0Rpc3F1ZSBkdXIvUGhvdG9zL1JvY2tldHMvRFNDXzM0OTEuanBn",
+        "password": "1111"
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "media_type": {
+            "type": "string"
+          },
+          "media": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n}"
     },
@@ -1539,6 +1581,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n   success: true,\n   result: [\n      {\n         number: \"0102030405\",\n         type: \"missed\",\n         id: 69,\n         duration: 1,\n         datetime: 1359546363,\n         contact_id: 56,\n         line_id: 0,\n         name: \"r0ro (Freebox)\",\n         new: true\n      },\n      {\n         number: \"**1\",\n         type: \"outgoing\",\n         id: 68,\n         duration: 5,\n         datetime: 1359545960,\n         contact_id: 0,\n         line_id: 0,\n         name: \"**1\",\n         new: false\n      }\n   ]\n}"
     },
@@ -1563,6 +1607,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": null
     },
@@ -1587,6 +1633,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": null
     },
@@ -1613,6 +1661,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -1641,6 +1691,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n   success: true,\n   result: {\n      number: \"0102030405\",\n      type: \"missed\",\n      id: 69,\n      duration: 1,\n      datetime: 1359546363,\n      contact_id: 56,\n      line_id: 0,\n      name: \"Romain Bureau\",\n      new: true\n   }\n}"
     },
@@ -1669,6 +1721,15 @@
       "example_request": {
         "new": "false"
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "new": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n   success: true,\n   result: {\n      number: \"0102030405\",\n      type: \"missed\",\n      id: 69,\n      duration: 1,\n      datetime: 1359546363,\n      contact_id: 56,\n      line_id: 0,\n      name: \"Romain Bureau\",\n      new: false\n   }\n}"
     },
@@ -1693,6 +1754,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -1732,6 +1795,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -1769,7 +1834,22 @@
       "response_kind": "object",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "ping": true,
+        "wol": false
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "ping": {
+            "type": "boolean"
+          },
+          "wol": {
+            "type": "boolean"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -1810,6 +1890,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -1842,7 +1924,30 @@
       "response_kind": "object",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "enabled": false,
+        "user": "test",
+        "password": "ssss",
+        "hostname": "ttt"
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "user": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "hostname": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -1876,6 +1981,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -1909,6 +2016,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -1947,6 +2056,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -2009,7 +2120,34 @@
       "response_kind": "object",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "delegations": [
+          {
+            "prefix": "2a01:e30:d252:a2a2::/64",
+            "next_hop": "fe80::be30:5bff:feb5:fcc7"
+          }
+        ]
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "delegations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "prefix": {
+                  "type": "string"
+                },
+                "next_hop": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -2074,6 +2212,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -2149,6 +2289,21 @@
         "number": "0144456789",
         "type": "fixed"
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "integer"
+          },
+          "number": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -2190,6 +2345,8 @@
         "email/{id}"
       ],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -2223,6 +2380,8 @@
         "email/{id}"
       ],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -2267,6 +2426,18 @@
         "number": "0655667788",
         "type": "mobile"
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -2301,6 +2472,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": [\n        {\n            \"last_name\": \"Niel\",\n            \"company\": \"Free\",\n            \"photo_url\": \"data:image/jpeg;base64,/9j/4AA [ ... ]\",\n            \"id\": 2,\n            \"birthday\": \"\",\n            \"last_update\": 1363964483,\n            \"display_name\": \"\",\n            \"emails\": [\n                {\n                    \"id\": 2,\n                    \"contact_id\": 2,\n                    \"type\": \"home\",\n                    \"email\": \"rocket@launchpad.free\"\n                }\n            ],\n            \"urls\": [\n                {\n                    \"id\": 1,\n                    \"contact_id\": 2,\n                    \"url\": \"http://www.free.fr/\",\n                    \"type\": \"site\"\n                }\n            ],\n            \"notes\": \"\",\n            \"first_name\": \"Xavier\"\n        },\n\n        [ ... ],\n\n        {\n            \"last_name\": \"Mamie\",\n            \"first_name\": \"Kipic\",\n            \"company\": \"\",\n            \"photo_url\": \"data:image/jpeg;base64,/9j/4A [ ... ] \",\n            \"id\": 1,\n            \"birthday\": \"\",\n            \"numbers\": [\n                {\n                    \"number\": \"0612345678\",\n                    \"type\": \"fixed\",\n                    \"id\": 1,\n                    \"contact_id\": 1,\n                    \"is_default\": false,\n                    \"is_own\": false\n                }\n            ],\n            \"last_update\": 1363973599,\n            \"display_name\": \"Mamie\",\n            \"emails\": [\n                {\n                    \"id\": 1,\n                    \"contact_id\": 1,\n                    \"type\": \"home\",\n                    \"email\": \"mamie@example.org\"\n                }\n            ],\n            \"urls\": [\n                {\n                    \"id\": 3,\n                    \"contact_id\": 1,\n                    \"url\": \"ftp://free.fr\",\n                    \"type\": \"site\"\n                }\n            ],\n            \"addresses\": [\n                {\n                    \"street2\": \"\",\n                    \"type\": \"home\",\n                    \"country\": \"France\",\n                    \"id\": 1,\n                    \"street\": \"8 rue du pont\",\n                    \"contact_id\": 1,\n                    \"city\": \"Paris\",\n                    \"zipcode\": \"75008\",\n                    \"number\": \"11\"\n                }\n            ],\n            \"notes\": \"\"\n        }\n}"
     },
@@ -2329,6 +2502,21 @@
         "first_name": "Sandy",
         "last_name": "Kilo"
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "display_name": {
+            "type": "string"
+          },
+          "first_name": {
+            "type": "string"
+          },
+          "last_name": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -2368,6 +2556,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": [
@@ -2414,6 +2604,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -2442,6 +2634,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -2522,6 +2716,15 @@
       "example_request": {
         "company": "Freebox"
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "company": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -2567,6 +2770,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -2608,7 +2813,18 @@
       "response_kind": "object",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "enabled": false
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -2649,6 +2865,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": [\n        {\n            \"mac\": \"13:37:00:00:01:03\",\n            \"host\": { … },\n            \"refresh_time\": 1364494443,\n            \"hostname\": \"iPhone r0ro\",\n            \"assign_time\": 1364494443,\n            \"lease_remaining\": 42971,\n            \"is_static\": false,\n            \"ip\": \"192.168.1.21\"\n        },\n        {\n            \"mac\": \"13:37:00:00:01:02\",\n            \"host\": { … },\n            \"refresh_time\": 1364493208,\n            \"hostname\": \"android r0ro\",\n            \"assign_time\": 1364482955,\n            \"lease_remaining\": 41736,\n            \"is_static\": false,\n            \"ip\": \"192.168.1.22\"\n        }\n    ]\n}"
     },
@@ -2671,6 +2889,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": [\n        {\n            \"mac\": \"00:DE:AD:B0:0B:55\",\n            \"comment\": \"\",\n            \"hostname\": \"Pc de r0ro\",\n            \"id\": \"00:DE:AD:B0:0B:55\",\n            \"host\": {\n               [ ... ]\n            },\n            \"ip\": \"192.168.1.1\"\n        },\n        {\n            \"mac\": \"00:DE:AD:B0:0B:69\",\n            \"comment\": \"\",\n            \"hostname\": \"Imprimante\",\n            \"id\": \"00:DE:AD:B0:0B:69\",\n            \"host\": {\n               [ ... ]\n            },\n            \"ip\": \"192.168.1.2\"\n        }\n    ]\n}"
     },
@@ -2715,6 +2935,18 @@
         "ip": "192.168.1.222",
         "mac": "00:00:00:11:11:11"
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "ip": {
+            "type": "string"
+          },
+          "mac": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -2748,6 +2980,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n}"
     },
@@ -2772,6 +3006,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": {\n         \"mac\": \"00:DE:AD:B0:0B:55\",\n         \"comment\": \"\",\n         \"hostname\": \"Pc de r0ro\",\n         \"id\": \"00:DE:AD:B0:0B:55\",\n         \"host\": {\n            [ ... ]\n         },\n         \"ip\": \"192.168.1.1\"\n     }\n}"
     },
@@ -2790,7 +3026,7 @@
       ],
       "query_params": [],
       "referenced_objects": [],
-      "request_object": null,
+      "request_object": "DhcpStaticLease",
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
@@ -2798,6 +3034,15 @@
       "example_request": {
         "comment": "Mon PC"
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "comment": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": {\n         \"mac\": \"00:DE:AD:B0:0B:55\",\n         \"comment\": \"Mon PC\",\n         \"hostname\": \"Pc de r0ro\",\n         \"id\": \"00:DE:AD:B0:0B:55\",\n         \"host\": {\n            [ ... ]\n         },\n         \"ip\": \"192.168.1.1\"\n     }\n}"
     },
@@ -2822,6 +3067,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -2875,7 +3122,25 @@
         }
       },
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "download_url": "http://cdimage.debian.org/debian-cd/6.0.6/amd64/bt-cd/debian-6.0.6-amd64-CD-1.iso.torrent",
+        "download_dir": "L0Rpc3F1ZSBkdXIvVMOpbMOpY2hhcmdlbWVudHMv"
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "download_url_list": {
+            "type": "string"
+          },
+          "download_dir": {
+            "type": "string"
+          },
+          "download_url": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": true,
       "example_response": {
         "result": {
           "id": 23
@@ -2897,7 +3162,7 @@
       "path_params": [],
       "query_params": [],
       "referenced_objects": [],
-      "request_object": null,
+      "request_object": "DownloadBlacklistEntry",
       "response_object": null,
       "response_kind": "object",
       "response_inferred_schema": {
@@ -2918,7 +3183,22 @@
         }
       },
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "host": "8.8.8.8",
+        "expire": 3600
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "expire": {
+            "type": "integer"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -2951,6 +3231,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -3041,6 +3323,8 @@
       },
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -3092,6 +3376,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -3120,6 +3406,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": {\n        \"rx_bytes\": 688005364,\n        \"tx_bytes\": 3232055279,\n        \"download_dir\": \"L0Rpc3F1ZSBkdXIvVMOpbMOpY2hhcmdlbWVudHMv\", /* /Disque dur/Téléchargements/ */\n        \"archive_password\": \"\",\n        \"eta\": 331896,\n        \"status\": \"seeding\",\n        \"io_priority\": \"high\",\n        \"size\": 678428672,\n        \"type\": \"bt\",\n        \"error\": \"none\",\n        \"queue_pos\": 0,\n        \"id\": 14,\n        \"created_ts\": 1349786169,\n        \"tx_rate\": 0,\n        \"name\": \"debian-6.0.6-amd64-CD-1.iso\",\n        \"rx_pct\": 10000,\n        \"rx_rate\": 0,\n        \"tx_pct\": 0\n    }\n\n}"
     },
@@ -3149,6 +3437,18 @@
         "io_priority": "high",
         "status": "stopped"
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "io_priority": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": {\n        \"rx_bytes\": 683407058,\n        \"tx_bytes\": 17866436,\n        \"download_dir\": \"L0Rpc3F1ZSBkdXIvVMOpbMOpY2hhcmdlbWVudHMv\", /* /Disque dur/Téléchargements/ */\n        \"eta\": 1075260392,\n        \"status\": \"stopping\",\n        \"io_priority\": \"high\",\n        \"size\": 678428672,\n        \"type\": \"bt\",\n        \"error\": \"none\",\n        \"queue_pos\": 0,\n        \"id\": 14,\n        \"created_ts\": 1349786169,\n        \"tx_rate\": 0,\n        \"name\": \"debian-6.0.6-amd64-CD-1.iso\",\n        \"stop_ratio\": 55936,\n        \"rx_pct\": 10000,\n        \"rx_rate\": 0,\n        \"tx_pct\": 4\n    }\n}"
     },
@@ -3173,6 +3473,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": null
     },
@@ -3199,6 +3501,8 @@
       },
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": "log line\nanother log line\n"
@@ -3245,6 +3549,8 @@
       },
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": [
@@ -3297,6 +3603,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -3323,6 +3631,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": [\n      {\n          \"path\": \"/Disque dur/Téléchargements//test-debit.free.fr.html\",\n          \"id\": \"5-1\",\n          \"task_id\": \"5\",\n          \"filepath\": \"L0Rpc3F1ZSBkdXIvVMOpbMOpY2hhcmdlbWVudHMvL3Rlc3QtZGViaXQuZnJlZS5mci5odG1s\",\n          \"mimetype\": \"text/html\",\n          \"name\": \"test-debit.free.fr.html\",\n          \"rx\": 0,\n          \"status\": \"done\",\n          \"priority\": \"normal\",\n          \"error\": \"none\",\n          \"size\": 0\n\n      },\n      {\n          \"path\": \"/Disque dur/Téléchargements//test-debit.free.fr/1024.rnd\",\n          \"id\": \"5-7\",\n          \"task_id\": \"5\",\n          \"filepath\": \"L0Rpc3F1ZSBkdXIvVMOpbMOpY2hhcmdlbWVudHMvL3Rlc3QtZGViaXQuZnJlZS5mci8xMDI0LnJuZA==\",\n          \"mimetype\": \"application/octet-stream\",\n          \"name\": \"1024.rnd\",\n          \"rx\": 1048576,\n          \"status\": \"done\",\n          \"priority\": \"low\",\n          \"error\": \"none\",\n          \"size\": 1048576\n      },\n\n        [ ... ]\n\n      {\n          \"path\": \"/Disque dur/Téléchargements//test-debit.free.fr/image.iso\",\n          \"id\": \"5-16\",\n          \"task_id\": \"5\",\n          \"filepath\": \"L0Rpc3F1ZSBkdXIvVMOpbMOpY2hhcmdlbWVudHMvL3Rlc3QtZGViaXQuZnJlZS5mci9pbWFnZS5pc28=\",\n          \"mimetype\": \"application/x-cd-image\",\n          \"name\": \"image.iso\",\n          \"rx\": 678428672,\n          \"status\": \"done\",\n          \"priority\": \"low\",\n          \"error\": \"none\",\n          \"size\": 678428672\n      }\n    ]\n\n}"
     },
@@ -3342,12 +3652,23 @@
       ],
       "query_params": [],
       "referenced_objects": [],
-      "request_object": null,
+      "request_object": "DownloadFile",
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "priority": "high"
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "priority": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -3374,6 +3695,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": [\n        {\n            \"protocol\": \"tcp_obfuscated\",\n            \"origin\": \"tracker\",\n            \"progress\": 91,\n            \"remote_choke\": true,\n            \"requests\": { },\n            \"host\": \"186.213.200.201\",\n            \"port\": 0,\n            \"client\": \"Azureus 4.7.2.0\",\n            \"country_code\": \"BR\",\n            \"local_interest\": false,\n            \"state\": \"ready\",\n            \"rx\": 1617,\n            \"tx\": 836670,\n            \"remote_interest\": true,\n            \"tx_rate\": 0,\n            \"rx_rate\": 0,\n            \"local_choke\": false\n        },\n\n        [ ... ]\n\n        {\n          \"protocol\": \"tcp\",\n          \"origin\": \"tracker\",\n          \"progress\": 11,\n          \"remote_choke\": true,\n          \"requests\": { },\n          \"host\": \"208.127.4.60\",\n          \"port\": 0,\n          \"client\": \"Transmission 2.51\",\n          \"country_code\": \"US\",\n          \"local_interest\": false,\n          \"state\": \"ready\",\n          \"rx\": 8929,\n          \"tx\": 7592234,\n          \"remote_interest\": true,\n          \"tx_rate\": 0,\n          \"rx_rate\": 0,\n          \"local_choke\": false\n        }\n    ]\n\n}"
     },
@@ -3400,6 +3723,8 @@
       },
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": "XXXXX//++....-- [ ... ] XXX"
@@ -3458,6 +3783,8 @@
       },
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": [
@@ -3490,12 +3817,23 @@
       ],
       "query_params": [],
       "referenced_objects": [],
-      "request_object": null,
+      "request_object": "DownloadTracker",
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "announce": "udp://tracker.openbittorrent.com:80"
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "announce": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -3522,7 +3860,18 @@
       "response_kind": "none",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "announce": "udp://tracker.openbittorrent.com:80"
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "announce": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -3544,12 +3893,27 @@
       ],
       "query_params": [],
       "referenced_objects": [],
-      "request_object": null,
+      "request_object": "DownloadTracker",
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "announce": "udp://tracker.openbittorrent.com:80",
+        "is_enabled": true
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "announce": {
+            "type": "string"
+          },
+          "is_enabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -3576,6 +3940,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": {\n       \"feed\": {\n           \"max_items\": 0,\n           \"fetch_interval\": 60\n       },\n       \"use_watch_dir\": true,\n       \"watch_dir\": \"L0Rpc3F1ZSBkdXIvLnF1ZXVl\", /* /Disque dur/.queue */\n       \"news\": {\n           \"user\": \"\",\n           \"erase_tmp\": true,\n           \"port\": 119,\n           \"nthreads\": 1,\n           \"auto_repair\": true,\n           \"ssl\": false,\n           \"auto_extract\": true,\n           \"lazy_par2\": true,\n           \"server\": \"news.free.fr\"\n       },\n       \"bt\": {\n           \"max_peers\": 50,\n           \"stop_ratio\": 150,\n           \"crypto_support\": \"allowed\"\n       },\n       \"max_downloading_tasks\": 5,\n       \"download_dir\": \"L0Rpc3F1ZSBkdXIvVMOpbMOpY2hhcmdlbWVudHMv\", /* /Disque dur/Téléchargements/ */\n       \"throttling\": {\n           \"normal\": {\n               \"rx_rate\": 0,\n               \"tx_rate\": 0\n           },\n           \"slow\": {\n               \"rx_rate\": 512,\n               \"tx_rate\": 42\n           },\n           \"schedule\": [\n               \"slow\",\n               \"normal\",\n               \"normal\",\n\n                [ ... ]\n\n               \"normal\",\n               \"normal\",\n               \"normal\",\n               \"slow\"\n           ],\n           \"mode\": \"normal\"\n       }\n   }\n}"
     },
@@ -3600,6 +3966,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": {\n        \"feed\": {\n            \"max_items\": 0,\n            \"fetch_interval\": 60\n        },\n        \"use_watch_dir\": true,\n        \"watch_dir\": \"L0Rpc3F1ZSBkdXIvLnF1ZXVl\", /* /Disque dur/.queue */\n        \"news\": {\n            \"user\": \"\",\n            \"erase_tmp\": true,\n            \"port\": 119,\n            \"nthreads\": 1,\n            \"auto_repair\": true,\n            \"ssl\": false,\n            \"auto_extract\": true,\n            \"lazy_par2\": true,\n            \"server\": \"news.free.fr\"\n        },\n        \"bt\": {\n            \"max_peers\": 50,\n            \"stop_ratio\": 150,\n            \"crypto_support\": \"allowed\"\n        },\n        \"max_downloading_tasks\": 5,\n        \"download_dir\": \"L0Rpc3F1ZSBkdXIvVMOpbMOpY2hhcmdlbWVudHMv\", /* /Disque dur/Téléchargements/ */\n        \"throttling\": {\n            \"normal\": {\n                \"rx_rate\": 512,\n                \"tx_rate\": 40\n            },\n            \"slow\": {\n                \"rx_rate\": 128,\n                \"tx_rate\": 10\n            },\n            \"schedule\": [\n                \"slow\",\n                \"normal\",\n                \"normal\",\n                \"normal\",\n\n                [ ... ]\n\n                \"normal\",\n                \"normal\",\n                \"normal\",\n                \"slow\"\n            ],\n            \"mode\": \"normal\"\n        }\n    }\n\n}"
     },
@@ -3624,6 +3992,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -3654,6 +4024,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": [
@@ -3709,7 +4081,18 @@
       "response_kind": "object",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "url": "http://www.nzb-rss.com/rss/Debian-unstable.rss"
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -3748,6 +4131,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -3776,6 +4161,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": [
@@ -3826,6 +4213,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -3857,6 +4246,15 @@
       "example_request": {
         "is_read": true
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "is_read": {
+            "type": "boolean"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -3884,6 +4282,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -3913,6 +4313,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -3941,6 +4343,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -3985,6 +4389,15 @@
       "example_request": {
         "auto_download": true
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "auto_download": {
+            "type": "boolean"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -4025,6 +4438,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -4051,6 +4466,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": [
@@ -4128,6 +4545,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -4170,6 +4589,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n   \"success\":true,\n}"
     },
@@ -4194,6 +4615,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": null
     },
@@ -4276,7 +4699,28 @@
         }
       },
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "files": [
+          "L0Rpc3F1ZSBkdXIvUGhvdG9zL0xhdW5jaHBhZC9EU0NfMzQ5MS5qcGc=",
+          "L0Rpc3F1ZSBkdXIvUGhvdG9zL0xhdW5jaHBhZC9EU0NfMzUwMC5qcGc="
+        ],
+        "dst": "L0Rpc3F1ZSBkdXIvUGhvdG9zL3JvY2tldHMuemlw"
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dst": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -4382,7 +4826,44 @@
         }
       },
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "files": [
+          "L0Rpc3F1ZSBkdXIvZmlsZTE=",
+          "L0Rpc3F1ZSBkdXIvZmlsZTI="
+        ],
+        "dst": "L0Rpc3F1ZSBkdXIvZmlsZTEy",
+        "multi_volumes": false,
+        "delete_files": false,
+        "append": true,
+        "overwrite": false
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dst": {
+            "type": "string"
+          },
+          "multi_volumes": {
+            "type": "boolean"
+          },
+          "delete_files": {
+            "type": "boolean"
+          },
+          "append": {
+            "type": "boolean"
+          },
+          "overwrite": {
+            "type": "boolean"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -4488,7 +4969,32 @@
         }
       },
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "files": [
+          "L0Rpc3F1ZSBkdXIvUGhvdG9zL0xhdW5jaHBhZC9EU0NfMzQ5MS5qcGcK",
+          "L0Rpc3F1ZSBkdXIvUGhvdG9zL0xhdW5jaHBhZC9EU0NfMzUwMC5qcGcK"
+        ],
+        "dst": "L0Rpc3F1ZSBkdXIvUGhvdG9zL1JvY2tldHMK",
+        "mode": "both"
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dst": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -4594,7 +5100,34 @@
         }
       },
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "src": "L0Rpc3F1ZSBkdXIvb2xkX2hkZC90ZXN0aXNvLjEuaXNv",
+        "dst": "L0Rpc3F1ZSBkdXIvb2xkX2hkZA==",
+        "password": "",
+        "delete_archive": false,
+        "overwrite": true
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string"
+          },
+          "dst": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "delete_archive": {
+            "type": "boolean"
+          },
+          "overwrite": {
+            "type": "boolean"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -4700,7 +5233,22 @@
         }
       },
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "src": "L0Rpc3F1ZSBkdXIvbXlfZmlsZQ==",
+        "hash_type": "md5"
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string"
+          },
+          "hash_type": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -4782,6 +5330,8 @@
       },
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -4820,6 +5370,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n\n    \"success\": true,\n    \"result\": [\n        {\n            \"path\": \"L0Rpc3F1ZSBkdXIvRW5yZWdpc3RyZW1lbnRz\",\n            \"filecount\": 0,\n            \"link\": false,\n            \"modification\": 1362005535,\n            \"foldercount\": 0,\n            \"name\": \"Enregistrements\",\n            \"index\": 1,\n            \"mimetype\": \"inode/directory\",\n            \"hidden\": false,\n            \"type\": \"dir\",\n            \"size\": 4096\n        },\n\n        /* Note: for the two following folders path are different, but name is utf8 equivalent */\n\n        {\n            \"path\": \"L0Rpc3F1ZSBkdXIvTGUgU3DDqWNpYWwgMg==\",\n            \"filecount\": 0,\n            \"link\": false,\n            \"modification\": 1362492511,\n            \"foldercount\": 0,\n            \"name\": \"Le Spécial 2\",\n            \"index\": 3,\n            \"mimetype\": \"inode/directory\",\n            \"hidden\": false,\n            \"type\": \"dir\",\n            \"size\": 4096\n        },\n        {\n            \"path\": \"L0Rpc3F1ZSBkdXIvTGUgU3BlzIFjaWFsIDI=\",\n            \"filecount\": 4,\n            \"link\": false,\n            \"modification\": 1361995307,\n            \"foldercount\": 1,\n            \"name\": \"Le Spécial 2\",\n            \"index\": 4,\n            \"mimetype\": \"inode/directory\",\n            \"hidden\": false,\n            \"type\": \"dir\",\n            \"size\": 4096\n        },\n\n         [ ... ]\n\n        {\n            \"path\": \"L0Rpc3F1ZSBkdXIvVmlkw6lvcw==\",\n            \"filecount\": 8,\n            \"link\": false,\n            \"modification\": 1361887598,\n            \"foldercount\": 2,\n            \"name\": \"Vidéos\",\n            \"index\": 16,\n            \"mimetype\": \"inode/directory\",\n            \"hidden\": false,\n            \"type\": \"dir\",\n            \"size\": 4096\n        }\n    ]\n\n}"
     },
@@ -4841,7 +5393,22 @@
       "response_kind": "none",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "parent": "L0Rpc3F1ZSBkdXI=",
+        "dirname": "Test"
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "parent": {
+            "type": "string"
+          },
+          "dirname": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -4926,7 +5493,32 @@
         }
       },
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "files": [
+          "L0Rpc3F1ZSBkdXIvUGhvdG9zL0RTQ18zNDkxLmpwZw==",
+          "L0Rpc3F1ZSBkdXIvUGhvdG9zL0RTQ18zNTAwLmpwZw=="
+        ],
+        "dst": "L0Rpc3F1ZSBkdXIvUGhvdG9zL0xhdW5jaHBhZA==",
+        "mode": "overwrite"
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dst": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -4971,7 +5563,22 @@
       "response_kind": "none",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "src": "L0Rpc3F1ZSBkdXIvdGVzdC50eHQ=",
+        "dst": "plop.txt"
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string"
+          },
+          "dst": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": \"L0Rpc3F1ZSBkdXIvcGxvcC50eHQ=\" /* /Disque dur/plop.txt */\n}"
     },
@@ -5054,7 +5661,22 @@
         }
       },
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "src": "L0Rpc3F1ZSBkdXIvdGVzdHMvcGFyMi9saWNlbnNlLnR4dC5wYXIy",
+        "delete_archive": false
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string"
+          },
+          "delete_archive": {
+            "type": "boolean"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -5160,7 +5782,24 @@
         }
       },
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "files": [
+          "L0Rpc3F1ZSBkdXIvUGhvdG9zL1JvY2tldHMvRFNDXzM0OTEuanBnCg==",
+          "L0Rpc3F1ZSBkdXIvUGhvdG9zL1JvY2tldHMvRFNDXzM1MDAuanBnCg=="
+        ]
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -5208,6 +5847,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n   success: true,\n   result: [\n      {\n         curr_bytes_done: 0,\n         total_bytes: 0,\n         nfiles_done: 0,\n         started_ts: 1355834253,\n         duration: 3,\n         done_ts: 0,\n         curr_bytes: 0,\n         type: \"extract\",\n         to: \"oxygennosvg/128x128/mimetypes/application_x_nzb.png\",\n         id: 12,\n         nfiles: 0,\n         created_ts: 1355834253,\n         state: \"paused\",\n         total_bytes_done: 0,\n         from: \"/Disque dur/tests/oxygennosvg.tar.gz\",\n         rate: 0,\n         eta: 0,\n         error: \"none\",\n         progress: 0\n      },\n      {\n         id: 11,\n         curr_bytes_done: 0,\n         total_bytes: 0,\n         nfiles_done: 0,\n         started_ts: 1355834187,\n         duration: 0,\n         done_ts: 1355834187,\n         curr_bytes: 0,\n         type: \"rm\",\n         to: \"\",\n         nfiles: 0,\n         created_ts: 1355834187,\n         state: \"done\",\n         total_bytes_done: 0,\n         from: \"/Disque dur/test/testiso.1.iso\",\n         rate: 0,\n         eta: 0,\n         error: \"none\",\n         progress: 100\n      }\n   ]\n}"
     },
@@ -5234,6 +5875,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -5262,6 +5905,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n   success: true,\n   result: {\n      curr_bytes_done: 0,\n      total_bytes: 0,\n      nfiles_done: 0,\n      started_ts: 1355834253,\n      duration: 268,\n      done_ts: 0,\n      curr_bytes: 0,\n      type: \"extract\",\n      to: \"oxygennosvg/16x16/actions/format_stroke_color.png\",\n      id: 12,\n      nfiles: 0,\n      created_ts: 1355834253,\n      state: \"running\",\n      total_bytes_done: 0,\n      from: \"/Disque dur/tests/oxygennosvg.tar.gz\",\n      rate: 0,\n      eta: 0,\n      error: \"none\",\n      progress: 0\n   }\n}"
     },
@@ -5290,6 +5935,15 @@
       "example_request": {
         "state": "paused"
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -5344,6 +5998,8 @@
       },
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -5373,6 +6029,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -5410,6 +6068,15 @@
       "example_request": {
         "enabled": true
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -5441,6 +6108,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -5474,6 +6143,18 @@
         "enabled": true,
         "version": 2
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "integer"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -5504,6 +6185,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": [
@@ -5545,6 +6228,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -5569,6 +6254,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n   success: true,\n   result: [\n      {\n         name: \"pub\",\n         host_count: 3\n      }\n   ]\n}"
     },
@@ -5595,6 +6282,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": [
@@ -5688,6 +6377,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -5747,7 +6438,22 @@
       "response_kind": "object",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "id": "ether-00:24:d4:7e:00:4c",
+        "primary_name": "Freebox Tv"
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "primary_name": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -5805,6 +6511,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -5838,7 +6546,38 @@
       "response_kind": "object",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "mode": "router",
+        "ip": "192.168.69.254",
+        "name": "Freebox de r0ro",
+        "name_dns": "freebox-de-r0ro",
+        "name_mdns": "Freebox-de-r0ro",
+        "name_netbios": "Freebox_de_r0ro"
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string"
+          },
+          "ip": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_dns": {
+            "type": "string"
+          },
+          "name_mdns": {
+            "type": "string"
+          },
+          "name_netbios": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -5872,7 +6611,22 @@
       "response_kind": "none",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "mac": "00:24:d4:7e:00:4c",
+        "password": ""
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "mac": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -5899,6 +6653,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -5932,6 +6688,15 @@
       "example_request": {
         "brightness": 50
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "brightness": {
+            "type": "integer"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -5971,6 +6736,8 @@
       },
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -5993,7 +6760,7 @@
       "path_params": [],
       "query_params": [],
       "referenced_objects": [],
-      "request_object": null,
+      "request_object": "TokenRequest",
       "response_object": null,
       "response_kind": "object",
       "response_inferred_schema": {
@@ -6008,7 +6775,30 @@
         }
       },
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "app_id": "fr.freebox.testapp",
+        "app_name": "Test App",
+        "app_version": "0.0.7",
+        "device_name": "Pc de Xavier"
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "app_id": {
+            "type": "string"
+          },
+          "app_name": {
+            "type": "string"
+          },
+          "app_version": {
+            "type": "string"
+          },
+          "device_name": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -6049,6 +6839,8 @@
       },
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -6077,6 +6869,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n   \"success\": true,\n}"
     },
@@ -6093,7 +6887,7 @@
       "path_params": [],
       "query_params": [],
       "referenced_objects": [],
-      "request_object": null,
+      "request_object": "SessionStart",
       "response_object": null,
       "response_kind": "object",
       "response_inferred_schema": {
@@ -6105,7 +6899,22 @@
         }
       },
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "app_id": "fr.freebox.testapp",
+        "password": "d4da8517c2c25b1b145f2e5ba91bd0589fc0053d"
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "app_id": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "msg": "Erreur d'authentification de l'application",
         "success": false,
@@ -6138,6 +6947,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -6167,7 +6978,22 @@
       "response_kind": "object",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "enabled": true,
+        "ip": "192.168.1.42"
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "ip": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -6224,6 +7050,8 @@
       },
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": [
@@ -6281,6 +7109,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -6317,7 +7147,18 @@
       "response_kind": "object",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "in_port": 3615
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "in_port": {
+            "type": "integer"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -6351,6 +7192,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": [\n        {\n            \"enabled\": true,\n            \"comment\": \"\",\n            \"id\": 1,\n            \"host\": {\n                [ ... ]\n            },\n            \"hostname\": \"android-c5fe44a2c27be1e2\",\n            \"lan_port\": 69,\n            \"wan_port_end\": 69,\n            \"wan_port_start\": 69,\n            \"lan_ip\": \"192.168.1.22\",\n            \"ip_proto\": \"tcp\",\n            \"src_ip\": \"8.8.8.8\"\n        },\n        {\n            \"enabled\": true,\n            \"comment\": \"\",\n            \"id\": 2,\n            \"host\": {\n                [ ... ]\n            },\n            \"hostname\": \"android-c5fe44a2c27be1e2\",\n            \"lan_port\": 1337,\n            \"wan_port_end\": 1340,\n            \"wan_port_start\": 1337,\n            \"lan_ip\": \"192.168.1.22\",\n            \"ip_proto\": \"udp\",\n            \"src_ip\": \"0.0.0.0\"\n        }\n    ]\n}"
     },
@@ -6384,6 +7227,36 @@
         "ip_proto": "tcp",
         "src_ip": "0.0.0.0"
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "comment": {
+            "type": "string"
+          },
+          "lan_port": {
+            "type": "integer"
+          },
+          "wan_port_end": {
+            "type": "integer"
+          },
+          "wan_port_start": {
+            "type": "integer"
+          },
+          "lan_ip": {
+            "type": "string"
+          },
+          "ip_proto": {
+            "type": "string"
+          },
+          "src_ip": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": {\n        \"enabled\": true,\n        \"comment\": \"test\",\n        \"id\": 3,\n        \"host\": {\n            [ ... ]\n        },\n        \"hostname\": \"Mac-mini-de-Romain\",\n        \"lan_port\": 4242,\n        \"wan_port_end\": 4242,\n        \"wan_port_start\": 4242,\n        \"lan_ip\": \"192.168.1.42\",\n        \"ip_proto\": \"tcp\",\n        \"src_ip\": \"0.0.0.0\"\n    }\n}"
     },
@@ -6410,6 +7283,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -6438,6 +7313,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": {\n        \"enabled\": true,\n        \"comment\": \"\",\n        \"id\": 1,\n        \"host\": {\n            [ ... ]\n        },\n        \"hostname\": \"android-c5fe44a2c27be1e2\",\n        \"lan_port\": 69,\n        \"wan_port_end\": 69,\n        \"wan_port_start\": 69,\n        \"lan_ip\": \"192.168.1.22\",\n        \"ip_proto\": \"tcp\",\n        \"src_ip\": \"0.0.0.0\"\n    }\n\n}"
     },
@@ -6463,7 +7340,18 @@
       "response_kind": "object",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "enabled": false
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": {\n        \"enabled\": false,\n        \"comment\": \"\",\n        \"id\": 1,\n        \"host\": {\n            [ ... ]\n        },\n        \"hostname\": \"android-c5fe44a2c27be1e2\",\n        \"lan_port\": 69,\n        \"wan_port_end\": 69,\n        \"wan_port_start\": 69,\n        \"lan_ip\": \"192.168.1.22\",\n        \"ip_proto\": \"tcp\",\n        \"src_ip\": \"0.0.0.0\"\n    }\n\n}"
     },
@@ -6488,6 +7376,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -6522,6 +7412,15 @@
       "example_request": {
         "guest_allow": false
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "guest_allow": {
+            "type": "boolean"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -6554,6 +7453,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -6589,6 +7490,15 @@
       "example_request": {
         "print_share_enabled": false
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "print_share_enabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -6622,6 +7532,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -6650,7 +7562,18 @@
       "response_kind": "object",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "default_filter_mode": "denied"
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "default_filter_mode": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -6680,6 +7603,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": [
@@ -6740,7 +7665,7 @@
       "path_params": [],
       "query_params": [],
       "referenced_objects": [],
-      "request_object": null,
+      "request_object": "ParentalFilter",
       "response_object": null,
       "response_kind": "object",
       "response_inferred_schema": {
@@ -6800,6 +7725,18 @@
           "00:07:cb:00:00:42"
         ]
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "macs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -6849,6 +7786,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -6877,6 +7816,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -6929,6 +7870,18 @@
         "forced_mode": "denied",
         "forced": true
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "forced_mode": {
+            "type": "string"
+          },
+          "forced": {
+            "type": "boolean"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -6978,6 +7931,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": {\n        \"cdayranges\": [\n            \":fr_bank_holidays,:fr_school_holidays_c,\"\n         ],\n        \"resolution\": 48,\n        \"mapping\": [\n            \"allowed\",\n            \"allowed\",\n            \"allowed\",\n            \"allowed\",\n            \"allowed\",\n            \"allowed\",\n            \"allowed\",\n\n            [ ... ]\n\n            \"denied\",\n            \"denied\",\n            \"denied\",\n            \"denied\",\n            \"denied\",\n            \"denied\",\n            \"denied\",\n            \"denied\",\n            \"denied\"\n        ]\n    }\n}"
     },
@@ -7004,6 +7959,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": {\n        \"cdayranges\": [],\n        \"resolution\": 48,\n        \"mapping\": [\n            \"webonly\",\n            \"webonly\",\n            \"webonly\",\n            \"webonly\",\n            \"webonly\",\n            \"allowed\",\n            \"allowed\",\n\n            [ ... ]\n\n            \"webonly\",\n            \"webonly\",\n            \"webonly\",\n            \"webonly\",\n            \"webonly\",\n            \"webonly\"\n        ]\n    }\n}"
     },
@@ -7028,6 +7985,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -7058,6 +8017,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": null
     },
@@ -7080,6 +8041,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": [\n        {\n            \"id\": 5,\n            \"media\": \"Disque dur\",\n            \"path\": \"Enregistrements\",\n            \"filename\": \"M6 - Fier de ma maison - 27-06-2013 16h35 01h15 (5).m2ts\",\n            \"byte_size\": 4433869440,\n            \"has_record_gen\": false,\n            \"record_gen_id\": 0,\n            \"broadcast_type\": \"tv\",\n            \"channel_uuid\": \"uuid-webtv-613\",\n            \"channel_name\": \"M6\",\n            \"channel_type\": \"dvb\",\n            \"channel_quality\": \"hd\",\n            \"name\": \"Fier de ma maison\",\n            \"subname\": \"\",\n            \"start\": 1372343700,\n            \"end\": 1372348200,\n            \"state\": \"finished\",\n            \"error\": \"none\",\n            \"enabled\": true,\n            \"altered\": true,\n            \"secure\": false\n        },\n\n        [ ... ]\n\n        {\n            \"id\": 22,\n            \"media\": \"\",\n            \"path\": \"\",\n            \"filename\": \"TF1 - Nos chers voisins - 17-09-2014 15h23 01h (22).m2ts\",\n            \"byte_size\": 2421095040,\n            \"has_record_gen\": false,\n            \"record_gen_id\": 0,\n            \"broadcast_type\": \"tv\",\n            \"channel_uuid\": \"uuid-webtv-612\",\n            \"channel_name\": \"TF1\",\n            \"channel_type\": \"\",\n            \"channel_quality\": \"auto\",\n            \"name\": \"Nos chers voisins\",\n            \"subname\": \"\",\n            \"start\": 1410960180,\n            \"end\": 1410963780,\n            \"state\": \"finished\",\n            \"error\": \"none\",\n            \"enabled\": true,\n            \"altered\": true,\n            \"secure\": true\n        }\n    ]\n}"
     },
@@ -7106,6 +8069,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n}"
     },
@@ -7132,6 +8097,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -7182,7 +8149,22 @@
       "response_kind": "object",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "name": "Tout le sport",
+        "subname": "On est les champions"
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "subname": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -7230,6 +8212,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": [\n        {\n            \"media\": \"Disque dur\",\n            \"free_bytes\": 39700000000,\n            \"total_bytes\": 244950000000,\n            \"record_time\": {\n                \"dvb\":  { \"sd\": 48461, \"hd\": 35245, \"3d\": 35245 },\n                \"iptv\":  { \"ld\": 155078, \"sd\": 110770, \"hd\": 51012, \"3d\": 51012 }\n            }\n        },\n\n        [ ... ]\n\n        {\n            \"media\":  \"NO NAME\",\n            \"free_bytes\": 873930000,\n            \"total_bytes\":  7790000000,\n            \"record_time\":  {\n                \"dvb\":  { \"sd\": 1066, \"hd\": 775, \"3d\": 775 },\n                \"iptv\":  { \"ld\": 3413, \"sd\": 2438, \"hd\": 1122, \"3d\": 1122 }\n            }\n        }\n    ]\n}"
     },
@@ -7252,6 +8236,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": [\n        {\n            \"has_record_gen\": true,\n            \"channel_name\": \"France 2\",\n            \"overlap_list\": [\n                195\n            ],\n            \"end\": 1403755697,\n            \"media\": \"Disque dur\",\n            \"path\": \"Enregistrements\",\n            \"record_gen_id\": 10,\n            \"enabled\": true,\n            \"id\": 190,\n            \"start\": 1403755628,\n            \"broadcast_type\": \"tv\",\n            \"subname\": \"\",\n            \"state\": \"waiting_start_time\",\n            \"channel_type\": \"\",\n            \"name\": \"Test Repeat\",\n            \"channel_quality\": \"auto\",\n            \"conflict\": true,\n            \"channel_uuid\": \"uuid-webtv-201\",\n            \"error\": \"none\",\n            \"altered\": false\n        }\n\n        [ ... ]\n\n        {\n            \"has_record_gen\": false,\n            \"channel_name\": \"France 2\",\n            \"overlap_list\": [ ],\n            \"end\": 1403541511,\n            \"media\": \"NO NAME\",\n            \"path\": \"Enregistrements\",\n            \"record_gen_id\": 0,\n            \"enabled\": true,\n            \"id\": 236,\n            \"start\": 1403541361,\n            \"broadcast_type\": \"tv\",\n            \"subname\": \"Sub Test\",\n            \"state\": \"finished\",\n            \"channel_type\": \"iptv\",\n            \"name\": \"Test\",\n            \"channel_quality\": \"auto\",\n            \"conflict\": false,\n            \"channel_uuid\": \"uuid-webtv-201\",\n            \"error\": \"none\",\n            \"altered\": true\n        }\n    ]\n}"
     },
@@ -7276,6 +8262,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -7328,6 +8316,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n}"
     },
@@ -7354,6 +8344,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -7403,7 +8395,18 @@
       "response_kind": "object",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "name": "test 2"
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -7463,6 +8466,8 @@
       },
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -7505,6 +8510,11 @@
       },
       "templated_alternatives": [],
       "example_request": {},
+      "example_request_schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -7534,6 +8544,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": null
     },
@@ -7550,12 +8562,36 @@
       "path_params": [],
       "query_params": [],
       "referenced_objects": [],
-      "request_object": null,
+      "request_object": "RRDFetch",
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "db": "temp",
+        "fields": [
+          "temp1"
+        ],
+        "precision": 10
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "db": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "precision": {
+            "type": "integer"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": {\n        \"date_start\": 1353048060,\n        \"data\": [\n            {\n                \"temp1\": 540,\n                \"time\": 1353060840\n            },\n            {\n                \"temp1\": 545,\n                \"time\": 1353060900\n            },\n\n            [ ... ],\n\n            {\n                \"temp1\": 540,\n                \"time\": 1353069600\n            }\n        ],\n        \"date_end\": 1353069660\n    }\n}"
     },
@@ -7580,6 +8616,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n   success: true,\n   result: [\n      {\n          \"path\": \"L0Rpc3F1ZSBkdXIvUGhvdG9zL01lcyB2YWNhbmNlcyBlbiByb3Vsb3R0ZQ==\" /* /Disque dur/Photos/Mes vacances en roulotte */\n          \"name\": \"Mes vacances en roulotte\",\n          \"token\": \"gAnweF2Xg5OwcJWn\",\n          \"expire\": 1355852344,\n          \"fullurl\": \"http://13.37.42.69/api/v4/share/gAnweF2Xg5OwcJWn/\"\n      },\n      {\n          \"path\": \"L0Rpc3F1ZSBkdXIvc2hhcmVk\", /* /Disque dur/shared */\n          \"name\": \"shared\",\n          \"token\": \"s8a+4VtOQNkkQ55f\",\n          \"expire\": 1355866268,\n          \"fullurl\": \"http://13.37.42.69/api/v4/share/s8a+4VtOQNkkQ55f/\"\n      }\n   ]\n}"
     },
@@ -7603,7 +8641,26 @@
       "response_kind": "object",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "path": "L0Rpc3F1ZSBkdXIvVMOpbMOpY2hhcmdlbWVudHM=",
+        "expire": 1355932880,
+        "fullurl": ""
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "expire": {
+            "type": "integer"
+          },
+          "fullurl": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": {\n        \"path\": \"L0Rpc3F1ZSBkdXIvVMOpbMOpY2hhcmdlbWVudHM=\", /* /Disque dur/Téléchargements */\n        \"name\": \"Téléchargements\",\n        \"token\": \"6Hj57zgTfoQqb_vH\",\n        \"expire\": 1355932880,\n        \"fullurl\": \"http://13.37.42.69/api/v4/share/6Hj57zgTfoQqb_vH/\"\n    }\n}"
     },
@@ -7630,6 +8687,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -7658,6 +8717,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": {\n        \"path\": \"L0Rpc3F1ZSBkdXIvUGhvdG9zL01lcyB2YWNhbmNlcyBlbiByb3Vsb3R0ZQ==\" /* /Disque dur/Photos/Mes vacances en roulotte */\n        \"name\": \"Mes vacances en roulotte\",\n        \"token\": \"gAnweF2Xg5OwcJWn\",\n        \"expire\": 1355852344,\n        \"fullurl\": \"http://13.37.42.69/api/v4/share/gAnweF2Xg5OwcJWn/\"\n    }\n}"
     },
@@ -7682,6 +8743,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -7714,6 +8777,15 @@
       "example_request": {
         "external_pm_enabled": false
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "external_pm_enabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -7744,6 +8816,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": [
@@ -7835,6 +8909,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -7978,6 +9054,15 @@
       "example_request": {
         "state": "disabled"
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -8040,6 +9125,21 @@
         "fs_type": "vfat",
         "table_type": "msdos"
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "fs_type": {
+            "type": "string"
+          },
+          "table_type": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -8066,6 +9166,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": [
@@ -8120,6 +9222,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -8194,6 +9298,15 @@
       "example_request": {
         "state": "umounted"
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -8236,6 +9349,15 @@
       "example_request": {
         "checkmode": "ro"
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "checkmode": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -8264,6 +9386,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -8299,6 +9423,15 @@
       "example_request": {
         "speed": "10"
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "speed": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -8332,6 +9465,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -8390,6 +9525,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": [
@@ -8452,6 +9589,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -8492,6 +9631,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -8547,6 +9688,8 @@
       },
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": [
@@ -8585,6 +9728,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -8613,6 +9758,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -8641,6 +9788,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -8679,6 +9828,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -8703,6 +9854,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": null
     },
@@ -8727,6 +9880,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -8758,6 +9913,15 @@
       "example_request": {
         "enabled": false
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -8787,6 +9951,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": [
@@ -8836,6 +10002,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": [
@@ -8877,6 +10045,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -8904,6 +10074,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": null
     },
@@ -8928,6 +10100,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -8968,6 +10142,20 @@
           "cipher": "blowfish"
         }
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "conf_openvpn": {
+            "type": "object",
+            "properties": {
+              "cipher": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -9005,6 +10193,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": [
@@ -9042,7 +10232,26 @@
       "response_kind": "object",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "login": "vpnuser01",
+        "password": "thisisasecret",
+        "ip_reservation": "192.168.27.69"
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "login": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "ip_reservation": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -9076,6 +10285,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -9104,6 +10315,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -9139,6 +10352,15 @@
       "example_request": {
         "password": "donttellanyone"
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -9172,6 +10394,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -9209,6 +10433,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": [
@@ -9272,7 +10498,60 @@
       "response_kind": "object",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
+      "example_request": {
+        "type": "pptp",
+        "description": "test pptp",
+        "active": false,
+        "conf_pptp": {
+          "mppe": "require",
+          "username": "fbxtest",
+          "password": "",
+          "remote_host": "test.example.org",
+          "allowed_auth": {
+            "mschapv2": true
+          }
+        }
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "conf_pptp": {
+            "type": "object",
+            "properties": {
+              "mppe": {
+                "type": "string"
+              },
+              "username": {
+                "type": "string"
+              },
+              "password": {
+                "type": "string"
+              },
+              "remote_host": {
+                "type": "string"
+              },
+              "allowed_auth": {
+                "type": "object",
+                "properties": {
+                  "mschapv2": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -9320,6 +10599,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -9348,6 +10629,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -9396,6 +10679,15 @@
       "example_request": {
         "active": false
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": "boolean"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -9440,6 +10732,8 @@
       },
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": "2014-02-20 14:55:10 dbg: ppp: pppd: sent [ ... ] "
@@ -9467,6 +10761,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -9533,6 +10829,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": [\n        {\n            \"capabilities\": {\n                \"2d4g\": {\n                    \"shortgi20\": true,\n                    \"vht_rx_ldpc\": false,\n\n                     [ ... ]\n\n                    \"shortgi40\": true,\n                },\n                \"60g\": {\n                     [ ... ]\n                },\n                \"5g\": {\n                     [ ... ]\n                }\n            },\n            \"name\": \"2.4G\",\n            \"id\": 0,\n            \"config\": {\n                \"channel_width\": \"40\",\n                \"ht\": {\n                    \"ht_enabled\": true,\n                    \"ac_enabled\": false,\n\n                    [ ... ]\n                },\n                \"dfs_enabled\": false,\n                \"band\": \"2d4g\",\n                \"secondary_channel\": 13,\n                \"primary_channel\": 9\n            },\n            \"status\": {\n                \"channel_width\": \"20\",\n                \"primary_channel\": 9,\n                \"dfs_cac_remaining_time\": 0,\n                \"secondary_channel\": 0,\n                \"state\": \"active\"\n            }\n        }\n    ]\n}"
     },
@@ -9559,6 +10857,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": {\n         \"capabilities\": {\n             \"2d4g\": {\n                 \"shortgi20\": true,\n                 \"vht_rx_ldpc\": false,\n\n                  [ ... ]\n\n                 \"shortgi40\": true,\n             },\n             \"60g\": {\n                  [ ... ]\n             },\n             \"5g\": {\n                  [ ... ]\n             }\n         },\n         \"name\": \"2.4G\",\n         \"id\": 0,\n         \"config\": {\n             \"channel_width\": \"40\",\n             \"ht\": {\n                 \"ht_enabled\": true,\n                 \"ac_enabled\": false,\n\n                 [ ... ]\n             },\n             \"dfs_enabled\": false,\n             \"band\": \"2d4g\",\n             \"secondary_channel\": 13,\n             \"primary_channel\": 9\n         },\n         \"status\": {\n             \"channel_width\": \"20\",\n             \"primary_channel\": 9,\n             \"dfs_cac_remaining_time\": 0,\n             \"secondary_channel\": 0,\n             \"state\": \"active\"\n         }\n     }\n}"
     },
@@ -9594,6 +10894,34 @@
           "secondary_channel": 0
         }
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "config": {
+            "type": "object",
+            "properties": {
+              "channel_width": {
+                "type": "string"
+              },
+              "ht": {
+                "type": "object",
+                "properties": {
+                  "ht_enabled": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "primary_channel": {
+                "type": "integer"
+              },
+              "secondary_channel": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": {\n        \"capabilities\": [ ... ],\n        \"name\": \"2.4G\",\n        \"id\": 0,\n        \"config\": {\n            \"channel_width\": \"20\",\n            \"ht\": {\n                \"ht_enabled\": false,\n                \"ac_enabled\": false\n\n                [ ... ]\n            },\n            \"dfs_enabled\": false,\n            \"band\": \"2d4g\",\n            \"secondary_channel\": 0,\n            \"primary_channel\": 0\n        },\n        \"status\": {\n            \"channel_width\": \"20\",\n            \"primary_channel\": 0,\n            \"dfs_cac_remaining_time\": 0,\n            \"secondary_channel\": 0,\n            \"state\": \"scanning\"\n        }\n    }\n}"
     },
@@ -9620,6 +10948,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": [\n        {\n            \"channel_width\": \"20\",\n            \"dfs_cac_time\": 0,\n            \"need_dfs\": false,\n            \"primary\": 1,\n            \"band\": \"2d4g\",\n            \"secondary\": 0\n        },\n\n        [ ... ]\n\n        {\n            \"channel_width\": \"20\",\n            \"dfs_cac_time\": 0,\n            \"need_dfs\": false,\n            \"primary\": 13,\n            \"band\": \"2d4g\",\n            \"secondary\": 0\n        },\n        {\n            \"channel_width\": \"40\",\n            \"dfs_cac_time\": 0,\n            \"need_dfs\": false,\n            \"primary\": 1,\n            \"band\": \"2d4g\",\n            \"secondary\": 5\n        },\n\n        [ ... ]\n\n        {\n            \"channel_width\": \"40\",\n            \"dfs_cac_time\": 0,\n            \"need_dfs\": false,\n            \"primary\": 13,\n            \"band\": \"2d4g\",\n            \"secondary\": 9\n        }\n    ]\n}"
     },
@@ -9646,6 +10976,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": \"result\": [\n       {\n           \"band\": \"2d4g\",\n           \"noise_level\": -66,\n           \"rx_busy_percent\": 35,\n           \"channel\": 1\n       },\n\n       [ ... ]\n\n       {\n           \"band\": \"2d4g\",\n           \"noise_level\": -58,\n           \"rx_busy_percent\": 46,\n           \"channel\": 13\n       }\n   ]\n}"
     },
@@ -9672,6 +11004,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": [\n        {\n            \"channel_width\": \"20\",\n            \"capabilities\": {\n                \"legacy\": false,\n                \"vht\": false,\n                \"ht\": true\n            },\n            \"ssid\": \"FreeWifi_secure\",\n            \"channel\": 1,\n            \"band\": \"2d4g\",\n            \"bssid\": \"00:24:D4:BA:BB:EE\",\n            \"secondary_channel\": 0,\n            \"signal\": -27\n        },\n\n        [ ... ]\n\n        {\n            \"channel_width\": \"20\",\n            \"capabilities\": {\n                \"legacy\": false,\n                \"vht\": false,\n                \"ht\": true\n            },\n            \"ssid\": \"Encore une freebox\",\n            \"channel\": 1,\n            \"band\": \"2d4g\",\n            \"bssid\": \"F4:CA:E5:5E:AC:4F\",\n            \"secondary_channel\": 0,\n            \"signal\": -33\n        },\n        {\n            \"channel_width\": \"20\",\n            \"capabilities\": {\n                \"legacy\": false,\n                \"vht\": false,\n                \"ht\": true\n            },\n            \"ssid\": \"lav6-140c76670212\",\n            \"channel\": 1,\n            \"band\": \"2d4g\",\n            \"bssid\": \"00:07:CB:00:00:FD\",\n            \"secondary_channel\": 0,\n            \"signal\": -33\n        }\n    ]\n}"
     },
@@ -9696,6 +11030,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -9724,6 +11060,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": [\n        {\n            \"mac\": \"18:AF:36:15:69:42\",\n            \"last_rx\": {\n                \"bitrate\": 110,\n                \"mcs\": -1,\n                \"shortgi\": false,\n                \"vht_mcs\": -1,\n                \"width\": \"20\"\n            },\n            \"tx_bytes\": 2651,\n            \"last_tx\": {\n                \"bitrate\": 360,\n                \"mcs\": -1,\n                \"shortgi\": false,\n                \"vht_mcs\": -1,\n                \"width\": \"20\"\n            },\n            \"id\": \"00:24:D4:AC:DC:88-18:AF:36:15:69:42\",\n            \"bssid\": \"00:24:D4:AC:DC:88\",\n            \"flags\": {\n                \"vht\": false,\n                \"legacy\": false,\n                \"authorized\": true,\n                \"ht\": false\n            },\n            \"tx_rate\": 0,\n            \"host\": {\n                [ ... ]\n            },\n            \"inactive\": 168,\n            \"conn_duration\": 263,\n            \"hostname\": \"iPhone-de-r0ro\",\n            \"state\": \"authenticated\",\n            \"rx_bytes\": 781,\n            \"rx_rate\": 0,\n            \"signal\": -38\n        }\n    ]\n}"
     },
@@ -9748,6 +11086,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": [
@@ -9816,6 +11156,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -9867,6 +11209,20 @@
           "key": "c'était trop facile"
         }
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "config": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -9912,6 +11268,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -9944,6 +11302,15 @@
       "example_request": {
         "enabled": false
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -9974,6 +11341,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -10000,6 +11369,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": [\n        {\n            \"mac\": \"00:07:CB:01:02:03\",\n            \"type\": \"whitelist\",\n            \"comment\": \"test\",\n            \"hostname\": \"00:07:CB:01:02:03\",\n            \"id\": \"00:07:CB:01:02:03\"\n        },\n        {\n            \"mac\": \"00:24:D4:00:00:69\",\n            \"type\": \"blacklist\",\n            \"comment\": \"plop\",\n            \"hostname\": \"r0ro's iPad\",\n            \"id\": \"00:24:D4:00:00:69\",\n            \"host\": {\n               [ ... ]\n            }\n        }\n    ]\n}"
     },
@@ -10028,6 +11399,21 @@
         "type": "blacklist",
         "mac": "00:07:CB:CB:07:00"
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "comment": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "mac": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -10063,6 +11449,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true
       },
@@ -10091,6 +11479,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -10129,6 +11519,18 @@
         "comment": "filtre de test",
         "type": "blacklist"
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "comment": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": {
         "success": true,
         "result": {
@@ -10162,6 +11564,8 @@
       "response_inferred_schema": null,
       "templated_alternatives": [],
       "example_request": null,
+      "example_request_schema": null,
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": {\n        \"use_planning\": false,\n        \"resolution\": 48,\n        \"mapping\": [\n            \"on\",\n            \"on\",\n            \"on\",\n            \"on\",\n\n            [ ... ]\n\n            \"on\",\n            \"on\",\n            \"on\",\n            \"on\"\n        ]\n    }\n}"
     },
@@ -10188,6 +11592,15 @@
       "example_request": {
         "use_planning": true
       },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "use_planning": {
+            "type": "boolean"
+          }
+        }
+      },
+      "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": {\n        \"use_planning\": true,\n        \"resolution\": 48,\n        \"mapping\": [\n            \"on\",\n            \"on\",\n            \"on\",\n            \"on\",\n\n            [ ... ]\n\n            \"on\",\n            \"on\",\n            \"on\",\n            \"on\"\n        ]\n    }\n}"
     }

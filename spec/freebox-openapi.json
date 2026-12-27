@@ -689,7 +689,17 @@
               "type": "string"
             }
           }
-        ]
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AirMediaReceiverRequest"
+              }
+            }
+          }
+        }
       }
     },
     "/call/log/": {
@@ -3661,6 +3671,14 @@
             "application/json": {
               "schema": {
                 "type": "object",
+                "properties": {
+                  "ip": {
+                    "type": "string"
+                  },
+                  "mac": {
+                    "type": "string"
+                  }
+                },
                 "additionalProperties": true
               },
               "example": {
@@ -3923,14 +3941,11 @@
           }
         ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "additionalProperties": true
-              },
-              "example": {
-                "comment": "Mon PC"
+                "$ref": "#/components/schemas/DhcpStaticLease"
               }
             }
           }
@@ -4715,6 +4730,31 @@
               "description": "Error accessing task context file"
             }
           ]
+        },
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "download_url_list": {
+                    "type": "string"
+                  },
+                  "download_dir": {
+                    "type": "string"
+                  },
+                  "download_url": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true
+              },
+              "example": {
+                "download_url": "http://cdimage.debian.org/debian-cd/6.0.6/amd64/bt-cd/debian-6.0.6-amd64-CD-1.iso.torrent",
+                "download_dir": "L0Rpc3F1ZSBkdXIvVMOpbMOpY2hhcmdlbWVudHMv"
+              }
+            }
+          }
         }
       }
     },
@@ -5117,6 +5157,16 @@
               "description": "Error accessing task context file"
             }
           ]
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DownloadBlacklistEntry"
+              }
+            }
+          }
         }
       }
     },
@@ -9552,7 +9602,17 @@
               "type": "string"
             }
           }
-        ]
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DownloadFile"
+              }
+            }
+          }
+        }
       }
     },
     "/downloads/{task_id}/peers": {
@@ -11164,7 +11224,17 @@
               "type": "string"
             }
           }
-        ]
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DownloadTracker"
+              }
+            }
+          }
+        }
       }
     },
     "/downloads/{task_id}/trackers/{announce}": {
@@ -11960,7 +12030,17 @@
               "type": "string"
             }
           }
-        ]
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DownloadTracker"
+              }
+            }
+          }
+        }
       }
     },
     "/downloads/config/": {
@@ -13479,6 +13559,34 @@
               "description": "Failed to create a symbolic link"
             }
           ]
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "dst": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true
+              },
+              "example": {
+                "files": [
+                  "L0Rpc3F1ZSBkdXIvUGhvdG9zL0xhdW5jaHBhZC9EU0NfMzQ5MS5qcGc=",
+                  "L0Rpc3F1ZSBkdXIvUGhvdG9zL0xhdW5jaHBhZC9EU0NfMzUwMC5qcGc="
+                ],
+                "dst": "L0Rpc3F1ZSBkdXIvUGhvdG9zL3JvY2tldHMuemlw"
+              }
+            }
+          }
         }
       }
     },
@@ -13738,6 +13846,50 @@
               "description": "Failed to create a symbolic link"
             }
           ]
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "dst": {
+                    "type": "string"
+                  },
+                  "multi_volumes": {
+                    "type": "boolean"
+                  },
+                  "delete_files": {
+                    "type": "boolean"
+                  },
+                  "append": {
+                    "type": "boolean"
+                  },
+                  "overwrite": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": true
+              },
+              "example": {
+                "files": [
+                  "L0Rpc3F1ZSBkdXIvZmlsZTE=",
+                  "L0Rpc3F1ZSBkdXIvZmlsZTI="
+                ],
+                "dst": "L0Rpc3F1ZSBkdXIvZmlsZTEy",
+                "multi_volumes": false,
+                "delete_files": false,
+                "append": true,
+                "overwrite": false
+              }
+            }
+          }
         }
       }
     },
@@ -13997,6 +14149,38 @@
               "description": "Failed to create a symbolic link"
             }
           ]
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "dst": {
+                    "type": "string"
+                  },
+                  "mode": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true
+              },
+              "example": {
+                "files": [
+                  "L0Rpc3F1ZSBkdXIvUGhvdG9zL0xhdW5jaHBhZC9EU0NfMzQ5MS5qcGcK",
+                  "L0Rpc3F1ZSBkdXIvUGhvdG9zL0xhdW5jaHBhZC9EU0NfMzUwMC5qcGcK"
+                ],
+                "dst": "L0Rpc3F1ZSBkdXIvUGhvdG9zL1JvY2tldHMK",
+                "mode": "both"
+              }
+            }
+          }
         }
       }
     },
@@ -14256,6 +14440,40 @@
               "description": "Failed to create a symbolic link"
             }
           ]
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "src": {
+                    "type": "string"
+                  },
+                  "dst": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "delete_archive": {
+                    "type": "boolean"
+                  },
+                  "overwrite": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": true
+              },
+              "example": {
+                "src": "L0Rpc3F1ZSBkdXIvb2xkX2hkZC90ZXN0aXNvLjEuaXNv",
+                "dst": "L0Rpc3F1ZSBkdXIvb2xkX2hkZA==",
+                "password": "",
+                "delete_archive": false,
+                "overwrite": true
+              }
+            }
+          }
         }
       }
     },
@@ -14515,6 +14733,28 @@
               "description": "Failed to create a symbolic link"
             }
           ]
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "src": {
+                    "type": "string"
+                  },
+                  "hash_type": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true
+              },
+              "example": {
+                "src": "L0Rpc3F1ZSBkdXIvbXlfZmlsZQ==",
+                "hash_type": "md5"
+              }
+            }
+          }
         }
       }
     },
@@ -15160,6 +15400,28 @@
               "description": "Failed to create a symbolic link"
             }
           ]
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "parent": {
+                    "type": "string"
+                  },
+                  "dirname": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true
+              },
+              "example": {
+                "parent": "L0Rpc3F1ZSBkdXI=",
+                "dirname": "Test"
+              }
+            }
+          }
         }
       }
     },
@@ -15419,6 +15681,38 @@
               "description": "Failed to create a symbolic link"
             }
           ]
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "dst": {
+                    "type": "string"
+                  },
+                  "mode": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true
+              },
+              "example": {
+                "files": [
+                  "L0Rpc3F1ZSBkdXIvUGhvdG9zL0RTQ18zNDkxLmpwZw==",
+                  "L0Rpc3F1ZSBkdXIvUGhvdG9zL0RTQ18zNTAwLmpwZw=="
+                ],
+                "dst": "L0Rpc3F1ZSBkdXIvUGhvdG9zL0xhdW5jaHBhZA==",
+                "mode": "overwrite"
+              }
+            }
+          }
         }
       }
     },
@@ -15612,6 +15906,28 @@
               "description": "Failed to create a symbolic link"
             }
           ]
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "src": {
+                    "type": "string"
+                  },
+                  "dst": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true
+              },
+              "example": {
+                "src": "L0Rpc3F1ZSBkdXIvdGVzdC50eHQ=",
+                "dst": "plop.txt"
+              }
+            }
+          }
         }
       }
     },
@@ -15871,6 +16187,28 @@
               "description": "Failed to create a symbolic link"
             }
           ]
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "src": {
+                    "type": "string"
+                  },
+                  "delete_archive": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": true
+              },
+              "example": {
+                "src": "L0Rpc3F1ZSBkdXIvdGVzdHMvcGFyMi9saWNlbnNlLnR4dC5wYXIy",
+                "delete_archive": false
+              }
+            }
+          }
         }
       }
     },
@@ -16130,6 +16468,30 @@
               "description": "Failed to create a symbolic link"
             }
           ]
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "additionalProperties": true
+              },
+              "example": {
+                "files": [
+                  "L0Rpc3F1ZSBkdXIvUGhvdG9zL1JvY2tldHMvRFNDXzM0OTEuanBnCg==",
+                  "L0Rpc3F1ZSBkdXIvUGhvdG9zL1JvY2tldHMvRFNDXzM1MDAuanBnCg=="
+                ]
+              }
+            }
+          }
         }
       }
     },
@@ -18098,7 +18460,29 @@
               "type": "string"
             }
           }
-        ]
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mac": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true
+              },
+              "example": {
+                "mac": "00:24:d4:7e:00:4c",
+                "password": ""
+              }
+            }
+          }
+        }
       }
     },
     "/lcd/config/": {
@@ -18386,6 +18770,16 @@
               "description": "Internal error"
             }
           ]
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenRequest"
+              }
+            }
+          }
         }
       }
     },
@@ -18642,6 +19036,16 @@
               "description": "Internal error"
             }
           ]
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionStart"
+              }
+            }
+          }
         }
       }
     },
@@ -19790,17 +20194,11 @@
           ]
         },
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "additionalProperties": true
-              },
-              "example": {
-                "macs": [
-                  "00:07:cb:00:00:69",
-                  "00:07:cb:00:00:42"
-                ]
+                "$ref": "#/components/schemas/ParentalFilter"
               }
             }
           }
@@ -22146,6 +22544,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
+                "properties": {},
                 "additionalProperties": true
               },
               "example": {}
@@ -22220,6 +22619,16 @@
           "doc_version_prefix": "v4",
           "envelope": true,
           "error_codes": []
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RRDFetch"
+              }
+            }
+          }
         }
       }
     },
@@ -22911,6 +23320,11 @@
             "application/json": {
               "schema": {
                 "type": "object",
+                "properties": {
+                  "state": {
+                    "type": "string"
+                  }
+                },
                 "additionalProperties": true
               },
               "example": {
@@ -23269,6 +23683,11 @@
             "application/json": {
               "schema": {
                 "type": "object",
+                "properties": {
+                  "state": {
+                    "type": "string"
+                  }
+                },
                 "additionalProperties": true
               },
               "example": {

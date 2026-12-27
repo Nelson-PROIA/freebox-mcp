@@ -14,7 +14,7 @@ import re
 import time
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from .common import (
     DOC_BASE_URL,
@@ -43,7 +43,7 @@ def _fetch(url: str) -> bytes:
     for attempt in range(ATTEMPTS):
         try:
             req = urllib.request.Request(url, headers=headers)
-            with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:  # noqa: S310 (trusted host)
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
                 return resp.read()
         except Exception as exc:  # noqa: BLE001
             last_exc = exc
@@ -127,7 +127,7 @@ def main() -> int:
         {
             "doc_base_url": base,
             "doc_version": version,
-            "scraped_at": datetime.now(timezone.utc).isoformat(),
+            "scraped_at": datetime.now(UTC).isoformat(),
             "section_slugs": sections,
             "files": files,
         },
