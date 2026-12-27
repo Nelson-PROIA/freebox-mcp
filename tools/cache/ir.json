@@ -1430,7 +1430,7 @@
       "doc_version_prefix": "v4",
       "page": "airmedia",
       "anchor": "get--api-v4-airmedia-config-",
-      "summary": "Returns the current AirMediaConfig",
+      "summary": "Get the current AirMedia configuration",
       "description": "Returns the current AirMediaConfig",
       "path_params": [],
       "query_params": [],
@@ -1442,7 +1442,8 @@
       "response_object": "AirMediaConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -1457,7 +1458,7 @@
       "doc_version_prefix": "v4",
       "page": "airmedia",
       "anchor": "put--api-v4-airmedia-config-",
-      "summary": "Update the current AirMediaConfig",
+      "summary": "Update the current AirMedia configuration",
       "description": "Update the current AirMediaConfig",
       "path_params": [],
       "query_params": [],
@@ -1469,7 +1470,8 @@
       "response_object": "AirMediaConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "enabled": true,
         "password": "3615"
@@ -1478,10 +1480,16 @@
         "type": "object",
         "properties": {
           "enabled": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              true
+            ]
           },
           "password": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "3615"
+            ]
           }
         }
       },
@@ -1497,7 +1505,7 @@
       "doc_version_prefix": "v4",
       "page": "airmedia",
       "anchor": "get--api-v4-airmedia-receivers-",
-      "summary": "Get the list of AirMediaReceiver connected to the Freebox Server",
+      "summary": "Get the list of available AirMedia receivers",
       "description": "Get the list of AirMediaReceiver connected to the Freebox Server",
       "path_params": [],
       "query_params": [],
@@ -1509,7 +1517,8 @@
       "response_object": "AirMediaReceiver",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -1524,7 +1533,7 @@
       "doc_version_prefix": "v4",
       "page": "airmedia",
       "anchor": "post--api-v4-airmedia-receviers-receiver_name-",
-      "summary": "",
+      "summary": "Sending a new request to an AirMedia receiver",
       "description": "",
       "path_params": [
         "receiver_name"
@@ -1536,7 +1545,8 @@
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "action": "start",
         "media_type": "photo",
@@ -1547,16 +1557,28 @@
         "type": "object",
         "properties": {
           "action": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "start"
+            ]
           },
           "media_type": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "photo"
+            ]
           },
           "media": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "L0Rpc3F1ZSBkdXIvUGhvdG9zL1JvY2tldHMvRFNDXzM0OTEuanBn"
+            ]
           },
           "password": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "1111"
+            ]
           }
         }
       },
@@ -1572,7 +1594,7 @@
       "doc_version_prefix": "v4",
       "page": "call",
       "anchor": "get--api-v4-call-log-",
-      "summary": "Returns the collection of all CallEntry call entries",
+      "summary": "List every calls",
       "description": "Returns the collection of all CallEntry call entries",
       "path_params": [],
       "query_params": [],
@@ -1584,7 +1606,8 @@
       "response_object": "CallEntry",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -1599,7 +1622,7 @@
       "doc_version_prefix": "v4",
       "page": "call",
       "anchor": "post--api-v4-call-log-delete_all-",
-      "summary": "Remove all CallEntry call entries",
+      "summary": "Delete every calls",
       "description": "Remove all CallEntry call entries",
       "path_params": [],
       "query_params": [],
@@ -1607,11 +1630,12 @@
       "referenced_objects": [
         "CallEntry"
       ],
-      "request_object": "CallEntry",
+      "request_object": null,
       "response_object": "CallEntry",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -1626,7 +1650,7 @@
       "doc_version_prefix": "v4",
       "page": "call",
       "anchor": "post--api-v4-call-log-mark_all_as_read-",
-      "summary": "Mark all CallEntry call entries as read",
+      "summary": "Mark every calls as read",
       "description": "Mark all CallEntry call entries as read",
       "path_params": [],
       "query_params": [],
@@ -1634,11 +1658,12 @@
       "referenced_objects": [
         "CallEntry"
       ],
-      "request_object": "CallEntry",
+      "request_object": null,
       "response_object": "CallEntry",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -1653,7 +1678,7 @@
       "doc_version_prefix": "v4",
       "page": "call",
       "anchor": "delete--api-v4-call-log-id",
-      "summary": "Deletes the CallEntry with the given id.",
+      "summary": "Delete a call",
       "description": "Deletes the CallEntry with the given id.",
       "path_params": [
         "id"
@@ -1667,7 +1692,10 @@
       "response_object": "CallEntry",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "69"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -1684,7 +1712,7 @@
       "doc_version_prefix": "v4",
       "page": "call",
       "anchor": "get--api-v4-call-log-id",
-      "summary": "Returns the CallEntry task with the given id",
+      "summary": "Access a given call entry",
       "description": "Returns the CallEntry task with the given id",
       "path_params": [
         "id"
@@ -1698,7 +1726,10 @@
       "response_object": "CallEntry",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "69"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -1713,7 +1744,7 @@
       "doc_version_prefix": "v4",
       "page": "call",
       "anchor": "put--api-v4-call-log-id",
-      "summary": "Updates the CallEntry task with the given id",
+      "summary": "Update a call entry",
       "description": "Updates the CallEntry task with the given id",
       "path_params": [
         "id"
@@ -1727,7 +1758,10 @@
       "response_object": "CallEntry",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "69"
+      },
       "example_request": {
         "new": "false"
       },
@@ -1735,7 +1769,10 @@
         "type": "object",
         "properties": {
           "new": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "false"
+            ]
           }
         }
       },
@@ -1751,7 +1788,7 @@
       "doc_version_prefix": "v4",
       "page": "connection",
       "anchor": "get--api-v4-connection-",
-      "summary": "Returns the current ConnectionStatus",
+      "summary": "Get the current Connection status",
       "description": "Returns the current ConnectionStatus",
       "path_params": [],
       "query_params": [],
@@ -1763,7 +1800,8 @@
       "response_object": "ConnectionStatus",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -1793,7 +1831,7 @@
       "doc_version_prefix": "v4",
       "page": "connection",
       "anchor": "get--api-v4-connection-config-",
-      "summary": "Returns the current ConnectionConfiguration",
+      "summary": "Get the current Connection configuration",
       "description": "Returns the current ConnectionConfiguration",
       "path_params": [],
       "query_params": [],
@@ -1805,7 +1843,8 @@
       "response_object": "ConnectionConfiguration",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -1834,7 +1873,7 @@
       "doc_version_prefix": "v4",
       "page": "connection",
       "anchor": "put--api-v4-connection-config-",
-      "summary": "Updates the ConnectionConfiguration",
+      "summary": "Update the Connection configuration",
       "description": "Updates the ConnectionConfiguration",
       "path_params": [],
       "query_params": [],
@@ -1846,7 +1885,8 @@
       "response_object": "ConnectionConfiguration",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "ping": true,
         "wol": false
@@ -1855,10 +1895,16 @@
         "type": "object",
         "properties": {
           "ping": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              true
+            ]
           },
           "wol": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              false
+            ]
           }
         }
       },
@@ -1888,7 +1934,7 @@
       "doc_version_prefix": "v4",
       "page": "connection",
       "anchor": "get--api-v4-connection-ddns-provider-",
-      "summary": "Returns the current DDNSConfig",
+      "summary": "Get the config of a DynDNS service",
       "description": "Returns the current DDNSConfig",
       "path_params": [
         "provider"
@@ -1902,7 +1948,10 @@
       "response_object": "DDNSConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "provider": "dyndns"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -1924,7 +1973,7 @@
       "doc_version_prefix": "v4",
       "page": "connection",
       "anchor": "put--api-v4-connection-ddns-provider-",
-      "summary": "Set the DDNSConfig",
+      "summary": "Set the config of a DynDNS service",
       "description": "Set the DDNSConfig",
       "path_params": [
         "provider"
@@ -1938,7 +1987,10 @@
       "response_object": "DDNSConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "provider": "dyndns"
+      },
       "example_request": {
         "enabled": false,
         "user": "test",
@@ -1949,16 +2001,28 @@
         "type": "object",
         "properties": {
           "enabled": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              false
+            ]
           },
           "user": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "test"
+            ]
           },
           "password": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "ssss"
+            ]
           },
           "hostname": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "ttt"
+            ]
           }
         }
       },
@@ -1981,7 +2045,7 @@
       "doc_version_prefix": "v4",
       "page": "connection",
       "anchor": "get--api-v4-connection-ddns-provider-status-",
-      "summary": "Returns the current DDNSStatus",
+      "summary": "Get the status of a DynDNS service",
       "description": "Returns the current DDNSStatus",
       "path_params": [
         "provider"
@@ -1995,7 +2059,10 @@
       "response_object": "DDNSStatus",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "provider": "dyndns"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -2019,7 +2086,7 @@
       "doc_version_prefix": "v4",
       "page": "connection",
       "anchor": "get--api-v4-connection-ftth-",
-      "summary": "Returns the current FtthStatus",
+      "summary": "Get the current FTTH status",
       "description": "Returns the current FtthStatus",
       "path_params": [],
       "query_params": [],
@@ -2031,7 +2098,8 @@
       "response_object": "FtthStatus",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -2060,7 +2128,7 @@
       "doc_version_prefix": "v4",
       "page": "connection",
       "anchor": "get--api-v4-connection-ipv6-config-",
-      "summary": "Returns the current ConnectionIpv6Configuration",
+      "summary": "Get the current IPv6 Connection configuration",
       "description": "Returns the current ConnectionIpv6Configuration",
       "path_params": [],
       "query_params": [],
@@ -2072,7 +2140,8 @@
       "response_object": "ConnectionIpv6Configuration",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -2126,7 +2195,7 @@
       "doc_version_prefix": "v4",
       "page": "connection",
       "anchor": "put--api-v4-connection-ipv6-config-",
-      "summary": "Updates the ConnectionIpv6Configuration",
+      "summary": "Update the IPv6 Connection configuration",
       "description": "Updates the ConnectionIpv6Configuration",
       "path_params": [],
       "query_params": [],
@@ -2138,7 +2207,8 @@
       "response_object": "ConnectionIpv6Configuration",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "delegations": [
           {
@@ -2162,7 +2232,15 @@
                   "type": "string"
                 }
               }
-            }
+            },
+            "examples": [
+              [
+                {
+                  "prefix": "2a01:e30:d252:a2a2::/64",
+                  "next_hop": "fe80::be30:5bff:feb5:fcc7"
+                }
+              ]
+            ]
           }
         }
       },
@@ -2218,7 +2296,7 @@
       "doc_version_prefix": "v4",
       "page": "connection",
       "anchor": "get--api-v4-connection-xdsl-",
-      "summary": "Returns the current XdslInfos",
+      "summary": "Get the current xDSL infos",
       "description": "Returns the current XdslInfos",
       "path_params": [],
       "query_params": [],
@@ -2230,7 +2308,8 @@
       "response_object": "XdslInfos",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -2287,7 +2366,7 @@
       "doc_version_prefix": "v4",
       "page": "contacts",
       "anchor": "post--api-v4-[number,address,url,email]-",
-      "summary": "Creates the ContactNumber",
+      "summary": "Create a contact number",
       "description": "Creates the ContactNumber",
       "path_params": [],
       "query_params": [],
@@ -2299,12 +2378,13 @@
       "response_object": "ContactNumber",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [
-        "number/",
-        "address/",
-        "url/",
-        "email/"
-      ],
+      "templated_alternatives": {
+        "number/": "number",
+        "address/": "address",
+        "url/": "url",
+        "email/": "email"
+      },
+      "path_examples": {},
       "example_request": {
         "contact_id": 9,
         "number": "0144456789",
@@ -2314,13 +2394,22 @@
         "type": "object",
         "properties": {
           "contact_id": {
-            "type": "integer"
+            "type": "integer",
+            "examples": [
+              9
+            ]
           },
           "number": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "0144456789"
+            ]
           },
           "type": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "fixed"
+            ]
           }
         }
       },
@@ -2346,7 +2435,7 @@
       "doc_version_prefix": "v4",
       "page": "contacts",
       "anchor": "delete--api-v4-[number,address,url,email]-id",
-      "summary": "Deletes the ContactNumber with the given id.",
+      "summary": "Delete a contact number",
       "description": "Deletes the ContactNumber with the given id.",
       "path_params": [
         "id"
@@ -2360,12 +2449,13 @@
       "response_object": "ContactNumber",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [
-        "number/{id}",
-        "address/{id}",
-        "url/{id}",
-        "email/{id}"
-      ],
+      "templated_alternatives": {
+        "number/{id}": "number",
+        "address/{id}": "address",
+        "url/{id}": "url",
+        "email/{id}": "email"
+      },
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -2382,7 +2472,7 @@
       "doc_version_prefix": "v4",
       "page": "contacts",
       "anchor": "get--api-v4-[number,address,url,email]-id",
-      "summary": "Returns the ContactNumber with the given id",
+      "summary": "Access a given contact number",
       "description": "Returns the ContactNumber with the given id",
       "path_params": [
         "id"
@@ -2396,12 +2486,13 @@
       "response_object": "ContactNumber",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [
-        "number/{id}",
-        "address/{id}",
-        "url/{id}",
-        "email/{id}"
-      ],
+      "templated_alternatives": {
+        "number/{id}": "number",
+        "address/{id}": "address",
+        "url/{id}": "url",
+        "email/{id}": "email"
+      },
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -2426,7 +2517,7 @@
       "doc_version_prefix": "v4",
       "page": "contacts",
       "anchor": "put--api-v4-[number,address,url,email]-id",
-      "summary": "Updates the ContactNumber with the given id",
+      "summary": "Update a contact number",
       "description": "Updates the ContactNumber with the given id",
       "path_params": [
         "id"
@@ -2440,12 +2531,13 @@
       "response_object": "ContactNumber",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [
-        "number/{id}",
-        "address/{id}",
-        "url/{id}",
-        "email/{id}"
-      ],
+      "templated_alternatives": {
+        "number/{id}": "number",
+        "address/{id}": "address",
+        "url/{id}": "url",
+        "email/{id}": "email"
+      },
+      "path_examples": {},
       "example_request": {
         "number": "0655667788",
         "type": "mobile"
@@ -2454,10 +2546,16 @@
         "type": "object",
         "properties": {
           "number": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "0655667788"
+            ]
           },
           "type": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "mobile"
+            ]
           }
         }
       },
@@ -2483,7 +2581,7 @@
       "doc_version_prefix": "v4",
       "page": "contacts",
       "anchor": "get--api-v4-contact-",
-      "summary": "Returns the collection of all ContactEntry",
+      "summary": "Get a list of contacts",
       "description": "Returns the collection of all ContactEntry",
       "path_params": [],
       "query_params": [],
@@ -2535,7 +2633,8 @@
       "response_object": "ContactEntry",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -2550,7 +2649,7 @@
       "doc_version_prefix": "v4",
       "page": "contacts",
       "anchor": "post--api-v4-contact-",
-      "summary": "Creates a new ContactEntry",
+      "summary": "Create a contact",
       "description": "Creates a new ContactEntry",
       "path_params": [],
       "query_params": [],
@@ -2562,7 +2661,8 @@
       "response_object": "ContactEntry",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "display_name": "Sandy Kilo",
         "first_name": "Sandy",
@@ -2572,13 +2672,22 @@
         "type": "object",
         "properties": {
           "display_name": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "Sandy Kilo"
+            ]
           },
           "first_name": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "Sandy"
+            ]
           },
           "last_name": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "Kilo"
+            ]
           }
         }
       },
@@ -2607,7 +2716,7 @@
       "doc_version_prefix": "v4",
       "page": "contacts",
       "anchor": "get--api-v4-contact-contact_id-[numbers|addresses|urls|emails]-",
-      "summary": "Returns the collection of all ContactNumber for a given contact",
+      "summary": "Get the list of numbers for a given contact",
       "description": "Returns the collection of all ContactNumber for a given contact",
       "path_params": [
         "contact_id"
@@ -2621,7 +2730,13 @@
       "response_object": "ContactNumber",
       "response_kind": "array",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {
+        "contact/{contact_id}/numbers/": "numbers",
+        "contact/{contact_id}/addresses/": "addresses",
+        "contact/{contact_id}/urls/": "urls",
+        "contact/{contact_id}/emails/": "emails"
+      },
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -2656,7 +2771,7 @@
       "doc_version_prefix": "v4",
       "page": "contacts",
       "anchor": "delete--api-v4-contact-id",
-      "summary": "Deletes the ContactEntry with the given id.",
+      "summary": "Delete a contact",
       "description": "Deletes the ContactEntry with the given id.",
       "path_params": [
         "id"
@@ -2670,7 +2785,10 @@
       "response_object": "ContactEntry",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "1"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -2687,7 +2805,7 @@
       "doc_version_prefix": "v4",
       "page": "contacts",
       "anchor": "get--api-v4-contact-id",
-      "summary": "Returns the ContactEntry with the given id",
+      "summary": "Access a given contact entry",
       "description": "Returns the ContactEntry with the given id",
       "path_params": [
         "id"
@@ -2701,7 +2819,10 @@
       "response_object": "ContactEntry",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "1"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -2768,7 +2889,7 @@
       "doc_version_prefix": "v4",
       "page": "contacts",
       "anchor": "put--api-v4-contact-id",
-      "summary": "Updates the ContactEntry with the given id",
+      "summary": "Update a contact entry",
       "description": "Updates the ContactEntry with the given id",
       "path_params": [
         "id"
@@ -2782,7 +2903,10 @@
       "response_object": "ContactEntry",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "4"
+      },
       "example_request": {
         "company": "Freebox"
       },
@@ -2790,7 +2914,10 @@
         "type": "object",
         "properties": {
           "company": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "Freebox"
+            ]
           }
         }
       },
@@ -2827,7 +2954,7 @@
       "doc_version_prefix": "v4",
       "page": "dhcp",
       "anchor": "get--api-v4-dhcp-config-",
-      "summary": "Returns the current DhcpConfig",
+      "summary": "Get the current DHCP configuration",
       "description": "Returns the current DhcpConfig",
       "path_params": [],
       "query_params": [],
@@ -2839,7 +2966,8 @@
       "response_object": "DhcpConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -2872,7 +3000,7 @@
       "doc_version_prefix": "v4",
       "page": "dhcp",
       "anchor": "put--api-v4-dhcp-config-",
-      "summary": "Update the current DhcpConfig",
+      "summary": "Update the current DHCP configuration",
       "description": "Update the current DhcpConfig",
       "path_params": [],
       "query_params": [],
@@ -2884,7 +3012,8 @@
       "response_object": "DhcpConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "enabled": false
       },
@@ -2892,7 +3021,10 @@
         "type": "object",
         "properties": {
           "enabled": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              false
+            ]
           }
         }
       },
@@ -2926,7 +3058,7 @@
       "doc_version_prefix": "v4",
       "page": "dhcp",
       "anchor": "get--api-v4-dhcp-dynamic_lease-",
-      "summary": "",
+      "summary": "Get the list of DHCP dynamic leases",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -2936,7 +3068,8 @@
       "response_object": null,
       "response_kind": "unknown",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -2951,7 +3084,7 @@
       "doc_version_prefix": "v4",
       "page": "dhcp",
       "anchor": "get--api-v4-dhcp-static_lease-",
-      "summary": "",
+      "summary": "Get the list of DHCP static leases",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -2961,7 +3094,8 @@
       "response_object": null,
       "response_kind": "unknown",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -2976,7 +3110,7 @@
       "doc_version_prefix": "v4",
       "page": "dhcp",
       "anchor": "post--api-v4-dhcp-static_lease-",
-      "summary": "",
+      "summary": "Add a DHCP static lease",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -3005,7 +3139,8 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "ip": "192.168.1.222",
         "mac": "00:00:00:11:11:11"
@@ -3014,10 +3149,16 @@
         "type": "object",
         "properties": {
           "ip": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "192.168.1.222"
+            ]
           },
           "mac": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "00:00:00:11:11:11"
+            ]
           }
         }
       },
@@ -3042,7 +3183,7 @@
       "doc_version_prefix": "v4",
       "page": "dhcp",
       "anchor": "delete--api-v4-dhcp-static_lease-id",
-      "summary": "",
+      "summary": "Delete a DHCP static lease",
       "description": "",
       "path_params": [
         "id"
@@ -3054,7 +3195,10 @@
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "00:DE:AD:B0:0B:55"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -3069,7 +3213,7 @@
       "doc_version_prefix": "v4",
       "page": "dhcp",
       "anchor": "get--api-v4-dhcp-static_lease-id",
-      "summary": "",
+      "summary": "Get a given DHCP static lease",
       "description": "",
       "path_params": [
         "id"
@@ -3081,7 +3225,10 @@
       "response_object": null,
       "response_kind": "unknown",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "00:DE:AD:B0:0B:55"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -3096,7 +3243,7 @@
       "doc_version_prefix": "v4",
       "page": "dhcp",
       "anchor": "put--api-v4-dhcp-static_lease-id",
-      "summary": "",
+      "summary": "Update DHCP static lease",
       "description": "",
       "path_params": [
         "id"
@@ -3108,7 +3255,10 @@
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "00:DE:AD:B0:0B:55"
+      },
       "example_request": {
         "comment": "Mon PC"
       },
@@ -3116,7 +3266,10 @@
         "type": "object",
         "properties": {
           "comment": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "Mon PC"
+            ]
           }
         }
       },
@@ -3132,7 +3285,7 @@
       "doc_version_prefix": "v4",
       "page": "download",
       "anchor": "get--api-v4-downloads-",
-      "summary": "Returns the collection of all Download tasks",
+      "summary": "Retrieve a Download task",
       "description": "Returns the collection of all Download tasks",
       "path_params": [],
       "query_params": [],
@@ -3144,7 +3297,8 @@
       "response_object": "Download",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -3184,7 +3338,7 @@
       "doc_version_prefix": "v4",
       "page": "download",
       "anchor": "post--api-v4-downloads-add",
-      "summary": "NOTE: instead of passing password and username you can include them in the URL.",
+      "summary": "Adding by URL",
       "description": "NOTE: instead of passing password and username you can include them in the URL.",
       "path_params": [],
       "query_params": [],
@@ -3306,7 +3460,8 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "download_url": "http://cdimage.debian.org/debian-cd/6.0.6/amd64/bt-cd/debian-6.0.6-amd64-CD-1.iso.torrent",
         "download_dir": "L0Rpc3F1ZSBkdXIvVMOpbMOpY2hhcmdlbWVudHMv"
@@ -3315,13 +3470,22 @@
         "type": "object",
         "properties": {
           "download_url_list": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "ftp://test-debit.free.fr/1024.rnd\nhttp://test-debit.free.fr/4096.rnd\nhttp://test-debit.free.fr/32768.rnd"
+            ]
           },
           "download_dir": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "L0Rpc3F1ZSBkdXIvVMOpbMOpY2hhcmdlbWVudHMv"
+            ]
           },
           "download_url": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "http://cdimage.debian.org/debian-cd/6.0.6/amd64/bt-cd/debian-6.0.6-amd64-CD-1.iso.torrent"
+            ]
           }
         }
       },
@@ -3342,7 +3506,7 @@
       "doc_version_prefix": "v4",
       "page": "download",
       "anchor": "post--api-v4-downloads-blacklist",
-      "summary": "",
+      "summary": "Add a blacklist entry",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -3368,7 +3532,8 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "host": "8.8.8.8",
         "expire": 3600
@@ -3377,10 +3542,16 @@
         "type": "object",
         "properties": {
           "host": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "8.8.8.8"
+            ]
           },
           "expire": {
-            "type": "integer"
+            "type": "integer",
+            "examples": [
+              3600
+            ]
           }
         }
       },
@@ -3404,7 +3575,7 @@
       "doc_version_prefix": "v4",
       "page": "download",
       "anchor": "delete--api-v4-downloads-blacklist-host",
-      "summary": "",
+      "summary": "Delete a particular blacklist entry",
       "description": "",
       "path_params": [
         "host"
@@ -3416,7 +3587,8 @@
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -3433,7 +3605,7 @@
       "doc_version_prefix": "v4",
       "page": "download",
       "anchor": "get--api-v4-downloads-stats",
-      "summary": "",
+      "summary": "Get the Download Stats",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -3509,7 +3681,8 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -3549,7 +3722,7 @@
       "doc_version_prefix": "v4",
       "page": "download",
       "anchor": "delete--api-v4-downloads-id",
-      "summary": "Deletes the Download task with the given id, without erasing the downloaded files If the task was not done it is stopped",
+      "summary": "Delete a Download task",
       "description": "Deletes the Download task with the given id, without erasing the downloaded files If the task was not done it is stopped You can call this method to remove done tasks from the task list.",
       "path_params": [
         "id"
@@ -3563,7 +3736,10 @@
       "response_object": "Download",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "16"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -3580,7 +3756,7 @@
       "doc_version_prefix": "v4",
       "page": "download",
       "anchor": "get--api-v4-downloads-id",
-      "summary": "Returns the Download task with the given id",
+      "summary": "Retrieve a Download task",
       "description": "Returns the Download task with the given id",
       "path_params": [
         "id"
@@ -3594,7 +3770,10 @@
       "response_object": "Download",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "16"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -3609,7 +3788,7 @@
       "doc_version_prefix": "v4",
       "page": "download",
       "anchor": "put--api-v4-downloads-id",
-      "summary": "Updates the Download task with the given id",
+      "summary": "Update a Download task",
       "description": "Updates the Download task with the given id",
       "path_params": [
         "id"
@@ -3623,7 +3802,10 @@
       "response_object": "Download",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "16"
+      },
       "example_request": {
         "io_priority": "high",
         "status": "stopped"
@@ -3632,10 +3814,16 @@
         "type": "object",
         "properties": {
           "io_priority": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "high"
+            ]
           },
           "status": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "stopped"
+            ]
           }
         }
       },
@@ -3651,7 +3839,7 @@
       "doc_version_prefix": "v4",
       "page": "download",
       "anchor": "delete--api-v4-downloads-id-erase",
-      "summary": "Same as previous, but erases the downloaded files",
+      "summary": "Delete a Download task",
       "description": "Same as previous, but erases the downloaded files",
       "path_params": [
         "id"
@@ -3663,7 +3851,8 @@
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -3678,7 +3867,7 @@
       "doc_version_prefix": "v4",
       "page": "download",
       "anchor": "get--api-v4-downloads-id-log",
-      "summary": "Get the log.",
+      "summary": "Get download log",
       "description": "Get the log.",
       "path_params": [
         "id"
@@ -3692,7 +3881,10 @@
       "response_inferred_schema": {
         "type": "string"
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "16"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -3710,7 +3902,7 @@
       "doc_version_prefix": "v4",
       "page": "download",
       "anchor": "get--api-v4-downloads-task_id-blacklist",
-      "summary": "",
+      "summary": "Get the list of blacklist entries for a given download",
       "description": "",
       "path_params": [
         "task_id"
@@ -3741,7 +3933,8 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -3784,7 +3977,7 @@
       "doc_version_prefix": "v4",
       "page": "download",
       "anchor": "delete--api-v4-downloads-task_id-blacklist-empty",
-      "summary": "",
+      "summary": "Empty the blacklist for a given download",
       "description": "",
       "path_params": [
         "task_id"
@@ -3796,7 +3989,8 @@
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -3813,7 +4007,7 @@
       "doc_version_prefix": "v4",
       "page": "download",
       "anchor": "get--api-v4-downloads-task_id-files",
-      "summary": "",
+      "summary": "Get the list of files for a given Download",
       "description": "",
       "path_params": [
         "task_id"
@@ -3825,7 +4019,10 @@
       "response_object": null,
       "response_kind": "unknown",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "task_id": "37"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -3840,7 +4037,7 @@
       "doc_version_prefix": "v4",
       "page": "download",
       "anchor": "put--api-v4-downloads-task_id-files-file_id",
-      "summary": "",
+      "summary": "Change the priority of a Download File",
       "description": "",
       "path_params": [
         "task_id",
@@ -3880,7 +4077,11 @@
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "task_id": "37",
+        "file_id": "37-4"
+      },
       "example_request": {
         "priority": "high"
       },
@@ -3888,7 +4089,10 @@
         "type": "object",
         "properties": {
           "priority": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "high"
+            ]
           }
         }
       },
@@ -3906,7 +4110,7 @@
       "doc_version_prefix": "v4",
       "page": "download",
       "anchor": "get--api-v4-downloads-task_id-peers",
-      "summary": "",
+      "summary": "Get the list of peers for a given Download",
       "description": "",
       "path_params": [
         "task_id"
@@ -3918,7 +4122,10 @@
       "response_object": null,
       "response_kind": "unknown",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "task_id": "42"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -3933,7 +4140,7 @@
       "doc_version_prefix": "v4",
       "page": "download",
       "anchor": "get--api-v4-downloads-task_id-pieces",
-      "summary": "",
+      "summary": "Get the pieces status a given download",
       "description": "",
       "path_params": [
         "task_id"
@@ -3947,7 +4154,8 @@
       "response_inferred_schema": {
         "type": "string"
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -3965,7 +4173,7 @@
       "doc_version_prefix": "v4",
       "page": "download",
       "anchor": "get--api-v4-downloads-task_id-trackers",
-      "summary": "",
+      "summary": "Get the list of trackers for a given Download",
       "description": "",
       "path_params": [
         "task_id"
@@ -4008,7 +4216,8 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -4037,7 +4246,7 @@
       "doc_version_prefix": "v4",
       "page": "download",
       "anchor": "post--api-v4-downloads-task_id-trackers",
-      "summary": "",
+      "summary": "Add a new tracker",
       "description": "",
       "path_params": [
         "task_id"
@@ -4049,7 +4258,8 @@
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "announce": "udp://tracker.openbittorrent.com:80"
       },
@@ -4057,7 +4267,10 @@
         "type": "object",
         "properties": {
           "announce": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "udp://tracker.openbittorrent.com:80"
+            ]
           }
         }
       },
@@ -4075,7 +4288,7 @@
       "doc_version_prefix": "v4",
       "page": "download",
       "anchor": "delete--api-v4-downloads-task_id-trackers-announce",
-      "summary": "",
+      "summary": "Remove a tracker",
       "description": "",
       "path_params": [
         "task_id",
@@ -4088,7 +4301,8 @@
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "announce": "udp://tracker.openbittorrent.com:80"
       },
@@ -4096,7 +4310,10 @@
         "type": "object",
         "properties": {
           "announce": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "udp://tracker.openbittorrent.com:80"
+            ]
           }
         }
       },
@@ -4114,7 +4331,7 @@
       "doc_version_prefix": "v4",
       "page": "download",
       "anchor": "put--api-v4-downloads-task_id-trackers-announce",
-      "summary": "",
+      "summary": "Update a tracker",
       "description": "",
       "path_params": [
         "task_id",
@@ -4127,7 +4344,8 @@
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "announce": "udp://tracker.openbittorrent.com:80",
         "is_enabled": true
@@ -4136,10 +4354,16 @@
         "type": "object",
         "properties": {
           "announce": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "udp://tracker.openbittorrent.com:80"
+            ]
           },
           "is_enabled": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              true
+            ]
           }
         }
       },
@@ -4157,7 +4381,7 @@
       "doc_version_prefix": "v4",
       "page": "download_config",
       "anchor": "get--api-v4-downloads-config-",
-      "summary": "Returns the current DownloadConfiguration",
+      "summary": "Get the current Download configuration",
       "description": "Returns the current DownloadConfiguration",
       "path_params": [],
       "query_params": [],
@@ -4169,7 +4393,8 @@
       "response_object": "DownloadConfiguration",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -4184,7 +4409,7 @@
       "doc_version_prefix": "v4",
       "page": "download_config",
       "anchor": "put--api-v4-downloads-config-",
-      "summary": "Updates the DownloadConfiguration",
+      "summary": "Update the Download configuration",
       "description": "Updates the DownloadConfiguration",
       "path_params": [],
       "query_params": [],
@@ -4196,7 +4421,8 @@
       "response_object": "DownloadConfiguration",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "throttling": {
           "normal": {
@@ -4280,19 +4506,54 @@
                   "type": "string"
                 }
               }
-            }
+            },
+            "examples": [
+              {
+                "normal": {
+                  "rx_rate": 512,
+                  "tx_rate": 40
+                },
+                "slow": {
+                  "rx_rate": 128,
+                  "tx_rate": 10
+                },
+                "mode": "normal",
+                "schedule": [
+                  "slow",
+                  "normal",
+                  "normal",
+                  "normal",
+                  "normal",
+                  "normal",
+                  "normal",
+                  "slow"
+                ]
+              }
+            ]
           },
           "max_downloading_tasks": {
-            "type": "integer"
+            "type": "integer",
+            "examples": [
+              5
+            ]
           },
           "download_dir": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "L0Rpc3F1ZSBkdXIvVMOpbMOpY2hhcmdlbWVudHMv"
+            ]
           },
           "use_watch_dir": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              true
+            ]
           },
           "watch_dir": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "L0Rpc3F1ZSBkdXIvLnF1ZXVl"
+            ]
           },
           "news": {
             "type": "object",
@@ -4324,7 +4585,20 @@
               "erase_tmp": {
                 "type": "boolean"
               }
-            }
+            },
+            "examples": [
+              {
+                "server": "news.free.fr",
+                "port": "119",
+                "ssl": false,
+                "nthreads": 1,
+                "user": "",
+                "lazy_par2": true,
+                "auto_repair": true,
+                "auto_extract": true,
+                "erase_tmp": true
+              }
+            ]
           },
           "bt": {
             "type": "object",
@@ -4338,7 +4612,14 @@
               "crypto_support": {
                 "type": "string"
               }
-            }
+            },
+            "examples": [
+              {
+                "max_peers": 50,
+                "stop_ratio": 150,
+                "crypto_support": "allowed"
+              }
+            ]
           },
           "feed": {
             "type": "object",
@@ -4346,7 +4627,12 @@
               "fetch_interval": {
                 "type": "integer"
               }
-            }
+            },
+            "examples": [
+              {
+                "fetch_interval": 60
+              }
+            ]
           }
         }
       },
@@ -4362,7 +4648,7 @@
       "doc_version_prefix": "v4",
       "page": "download_config",
       "anchor": "put--api-v4-downloads-throttling",
-      "summary": "You can force the throttling mode using this method. You can use any of the throttling modes defined in DlThrottlingConfig . Setting to schedule will automatically set correct throttling mode. Other values will force the throttling mode until you set it back to schedule.",
+      "summary": "Updating the current Throttling mode",
       "description": "You can force the throttling mode using this method. You can use any of the throttling modes defined in DlThrottlingConfig . Setting to schedule will automatically set correct throttling mode. Other values will force the throttling mode until you set it back to schedule.",
       "path_params": [],
       "query_params": [],
@@ -4374,7 +4660,8 @@
       "response_object": "DlThrottlingConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "throttling": "slow"
       },
@@ -4382,7 +4669,10 @@
         "type": "object",
         "properties": {
           "throttling": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "slow"
+            ]
           }
         }
       },
@@ -4404,7 +4694,7 @@
       "doc_version_prefix": "v4",
       "page": "download_feeds",
       "anchor": "get--api-v4-downloads-feeds-",
-      "summary": "Returns the collection of all DownloadFeed feeds",
+      "summary": "Get the list of all download Feeds",
       "description": "Returns the collection of all DownloadFeed feeds",
       "path_params": [],
       "query_params": [],
@@ -4416,7 +4706,8 @@
       "response_object": "DownloadFeed",
       "response_kind": "array",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -4463,7 +4754,7 @@
       "doc_version_prefix": "v4",
       "page": "download_feeds",
       "anchor": "post--api-v4-downloads-feeds-",
-      "summary": "Creates a new DownloadFeed .",
+      "summary": "Add a Download Feed",
       "description": "Creates a new DownloadFeed .",
       "path_params": [],
       "query_params": [],
@@ -4475,7 +4766,8 @@
       "response_object": "DownloadFeed",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "url": "http://www.nzb-rss.com/rss/Debian-unstable.rss"
       },
@@ -4483,7 +4775,10 @@
         "type": "object",
         "properties": {
           "url": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "http://www.nzb-rss.com/rss/Debian-unstable.rss"
+            ]
           }
         }
       },
@@ -4515,7 +4810,7 @@
       "doc_version_prefix": "v4",
       "page": "download_feeds",
       "anchor": "post--api-v4-downloads-feeds-fetch",
-      "summary": "Remotely fetches all the RSS feeds.",
+      "summary": "Refresh all Download Feeds",
       "description": "Remotely fetches all the RSS feeds.",
       "path_params": [],
       "query_params": [],
@@ -4525,7 +4820,8 @@
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -4542,8 +4838,8 @@
       "doc_version_prefix": "v4",
       "page": "download_feeds",
       "anchor": "get--api-v4-downloads-feeds-feed_id-items-",
-      "summary": "Returns the collection of all DownloadFeedItems for a given DownloadFeed",
-      "description": "Returns the collection of all DownloadFeedItems for a given DownloadFeed",
+      "summary": "Get the items of a given RSS feed",
+      "description": "",
       "path_params": [
         "feed_id"
       ],
@@ -4556,7 +4852,10 @@
       "response_object": "DownloadFeed",
       "response_kind": "array",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "feed_id": "2"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -4597,7 +4896,7 @@
       "doc_version_prefix": "v4",
       "page": "download_feeds",
       "anchor": "post--api-v4-downloads-feeds-feed_id-items-mark_all_as_read",
-      "summary": "This method will mark each items as read",
+      "summary": "Mark all items as read",
       "description": "This method will mark each items as read",
       "path_params": [
         "feed_id"
@@ -4609,7 +4908,10 @@
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "feed_id": "2"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -4626,8 +4928,8 @@
       "doc_version_prefix": "v4",
       "page": "download_feeds",
       "anchor": "put--api-v4-downloads-feeds-feed_id-items-item_id",
-      "summary": "Returns the collection of all DownloadFeedItems for a given DownloadFeed",
-      "description": "Returns the collection of all DownloadFeedItems for a given DownloadFeed",
+      "summary": "Update a feed item",
+      "description": "",
       "path_params": [
         "feed_id",
         "item_id"
@@ -4641,7 +4943,11 @@
       "response_object": "DownloadFeed",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "feed_id": "2",
+        "item_id": "2846"
+      },
       "example_request": {
         "is_read": true
       },
@@ -4649,7 +4955,10 @@
         "type": "object",
         "properties": {
           "is_read": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              true
+            ]
           }
         }
       },
@@ -4667,7 +4976,7 @@
       "doc_version_prefix": "v4",
       "page": "download_feeds",
       "anchor": "post--api-v4-downloads-feeds-feed_id-items-item_id-download",
-      "summary": "This method will enqueue the RSS item to the download list",
+      "summary": "Download a feed item",
       "description": "This method will enqueue the RSS item to the download list",
       "path_params": [
         "feed_id",
@@ -4680,7 +4989,11 @@
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "feed_id": "2",
+        "item_id": "2846"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -4697,7 +5010,7 @@
       "doc_version_prefix": "v4",
       "page": "download_feeds",
       "anchor": "delete--api-v4-downloads-feeds-id",
-      "summary": "Deletes the DownloadFeed and all the associated items.",
+      "summary": "Delete Download Feed",
       "description": "Deletes the DownloadFeed and all the associated items. This will not alter the Download tasks.",
       "path_params": [
         "id"
@@ -4712,7 +5025,10 @@
       "response_object": "DownloadFeed",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "1"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -4729,7 +5045,7 @@
       "doc_version_prefix": "v4",
       "page": "download_feeds",
       "anchor": "get--api-v4-downloads-feeds-id",
-      "summary": "Gets the DownloadFeed with the given id",
+      "summary": "Get a download Feed",
       "description": "Gets the DownloadFeed with the given id",
       "path_params": [
         "id"
@@ -4743,7 +5059,10 @@
       "response_object": "DownloadFeed",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "2"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -4774,7 +5093,7 @@
       "doc_version_prefix": "v4",
       "page": "download_feeds",
       "anchor": "put--api-v4-downloads-feeds-id",
-      "summary": "Updates the DownloadFeed task with the given id",
+      "summary": "Update a Download Feed",
       "description": "Updates the DownloadFeed task with the given id",
       "path_params": [
         "id"
@@ -4788,7 +5107,10 @@
       "response_object": "DownloadFeed",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "2"
+      },
       "example_request": {
         "auto_download": true
       },
@@ -4796,7 +5118,10 @@
         "type": "object",
         "properties": {
           "auto_download": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              true
+            ]
           }
         }
       },
@@ -4828,7 +5153,7 @@
       "doc_version_prefix": "v4",
       "page": "download_feeds",
       "anchor": "post--api-v4-downloads-feeds-id-fetch",
-      "summary": "Remotely fetches the RSS feed and updates it.",
+      "summary": "Refresh a Download Feed",
       "description": "Remotely fetches the RSS feed and updates it. Note that if the remote feed specifies a TTL, trying to update before the ttl will result in feed_is_recent error",
       "path_params": [
         "id"
@@ -4840,7 +5165,10 @@
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "2"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -4857,7 +5185,7 @@
       "doc_version_prefix": "v4",
       "page": "freeplug",
       "anchor": "get--api-v4-freeplug-",
-      "summary": "Returns the list of FreeplugNetwork",
+      "summary": "Get the current Freeplugs networks",
       "description": "Returns the list of FreeplugNetwork",
       "path_params": [],
       "query_params": [],
@@ -4869,7 +5197,8 @@
       "response_object": "FreeplugNetwork",
       "response_kind": "array",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -4935,7 +5264,7 @@
       "doc_version_prefix": "v4",
       "page": "freeplug",
       "anchor": "get--api-v4-freeplug-id-",
-      "summary": "Returns the list of Freeplug",
+      "summary": "Get a particular Freeplug information",
       "description": "Returns the list of Freeplug",
       "path_params": [
         "id"
@@ -4949,7 +5278,10 @@
       "response_object": "Freeplug",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "F4:CA:E5:1D:46:AE"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -4980,7 +5312,7 @@
       "doc_version_prefix": "v4",
       "page": "freeplug",
       "anchor": "post--api-v4-freeplug-id-reset-",
-      "summary": "reset the given Freeplug",
+      "summary": "Reset a Freeplug",
       "description": "reset the given Freeplug",
       "path_params": [
         "id"
@@ -4990,11 +5322,14 @@
       "referenced_objects": [
         "Freeplug"
       ],
-      "request_object": "Freeplug",
+      "request_object": null,
       "response_object": "Freeplug",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "F4:CA:E5:1D:46:AE"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -5009,7 +5344,7 @@
       "doc_version_prefix": "v4",
       "page": "fs",
       "anchor": "get--api-v4-dl-path",
-      "summary": "",
+      "summary": "Download a file",
       "description": "",
       "path_params": [
         "path"
@@ -5021,7 +5356,10 @@
       "response_object": null,
       "response_kind": "unknown",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "path": "L0Rpc3F1ZSBkdXIvUGhvdG9zL1BsYW5zIHNlY3JldHMuanBn"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -5036,7 +5374,7 @@
       "doc_version_prefix": "v4",
       "page": "fs",
       "anchor": "post--api-v4-fs-archive-",
-      "summary": "",
+      "summary": "Create an archive",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -5138,7 +5476,8 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "files": [
           "L0Rpc3F1ZSBkdXIvUGhvdG9zL0xhdW5jaHBhZC9EU0NfMzQ5MS5qcGc=",
@@ -5153,10 +5492,19 @@
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "examples": [
+              [
+                "L0Rpc3F1ZSBkdXIvUGhvdG9zL0xhdW5jaHBhZC9EU0NfMzQ5MS5qcGc=",
+                "L0Rpc3F1ZSBkdXIvUGhvdG9zL0xhdW5jaHBhZC9EU0NfMzUwMC5qcGc="
+              ]
+            ]
           },
           "dst": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "L0Rpc3F1ZSBkdXIvUGhvdG9zL3JvY2tldHMuemlw"
+            ]
           }
         }
       },
@@ -5195,7 +5543,7 @@
       "doc_version_prefix": "v4",
       "page": "fs",
       "anchor": "post--api-v4-fs-cat-",
-      "summary": "",
+      "summary": "Cat files",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -5349,7 +5697,8 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "files": [
           "L0Rpc3F1ZSBkdXIvZmlsZTE=",
@@ -5368,22 +5717,43 @@
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "examples": [
+              [
+                "L0Rpc3F1ZSBkdXIvZmlsZTE=",
+                "L0Rpc3F1ZSBkdXIvZmlsZTI="
+              ]
+            ]
           },
           "dst": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "L0Rpc3F1ZSBkdXIvZmlsZTEy"
+            ]
           },
           "multi_volumes": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              false
+            ]
           },
           "delete_files": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              false
+            ]
           },
           "append": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              true
+            ]
           },
           "overwrite": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              false
+            ]
           }
         }
       },
@@ -5422,7 +5792,7 @@
       "doc_version_prefix": "v4",
       "page": "fs",
       "anchor": "post--api-v4-fs-cp-",
-      "summary": "",
+      "summary": "Copy files",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -5537,7 +5907,8 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "files": [
           "L0Rpc3F1ZSBkdXIvUGhvdG9zL0xhdW5jaHBhZC9EU0NfMzQ5MS5qcGcK",
@@ -5553,13 +5924,25 @@
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "examples": [
+              [
+                "L0Rpc3F1ZSBkdXIvUGhvdG9zL0xhdW5jaHBhZC9EU0NfMzQ5MS5qcGcK",
+                "L0Rpc3F1ZSBkdXIvUGhvdG9zL0xhdW5jaHBhZC9EU0NfMzUwMC5qcGcK"
+              ]
+            ]
           },
           "dst": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "L0Rpc3F1ZSBkdXIvUGhvdG9zL1JvY2tldHMK"
+            ]
           },
           "mode": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "both"
+            ]
           }
         }
       },
@@ -5598,7 +5981,7 @@
       "doc_version_prefix": "v4",
       "page": "fs",
       "anchor": "post--api-v4-fs-extract-",
-      "summary": "",
+      "summary": "Extract a file",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -5735,7 +6118,8 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "src": "L0Rpc3F1ZSBkdXIvb2xkX2hkZC90ZXN0aXNvLjEuaXNv",
         "dst": "L0Rpc3F1ZSBkdXIvb2xkX2hkZA==",
@@ -5747,19 +6131,31 @@
         "type": "object",
         "properties": {
           "src": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "L0Rpc3F1ZSBkdXIvb2xkX2hkZC90ZXN0aXNvLjEuaXNv"
+            ]
           },
           "dst": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "L0Rpc3F1ZSBkdXIvb2xkX2hkZA=="
+            ]
           },
           "password": {
             "type": "string"
           },
           "delete_archive": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              false
+            ]
           },
           "overwrite": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              true
+            ]
           }
         }
       },
@@ -5798,7 +6194,7 @@
       "doc_version_prefix": "v4",
       "page": "fs",
       "anchor": "post--api-v4-fs-hash-",
-      "summary": "",
+      "summary": "Hash a file",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -5896,7 +6292,8 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "src": "L0Rpc3F1ZSBkdXIvbXlfZmlsZQ==",
         "hash_type": "md5"
@@ -5905,10 +6302,16 @@
         "type": "object",
         "properties": {
           "src": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "L0Rpc3F1ZSBkdXIvbXlfZmlsZQ=="
+            ]
           },
           "hash_type": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "md5"
+            ]
           }
         }
       },
@@ -5947,7 +6350,7 @@
       "doc_version_prefix": "v4",
       "page": "fs",
       "anchor": "get--api-v4-fs-info-path",
-      "summary": "Returns the FileInfos for the given path",
+      "summary": "Get file information",
       "description": "Returns the FileInfos for the given path",
       "path_params": [
         "path"
@@ -5993,7 +6396,10 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "path": "L0Rpc3F1ZSBkdXIvdG90bw=="
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -6022,7 +6428,7 @@
       "doc_version_prefix": "v4",
       "page": "fs",
       "anchor": "get--api-v4-fs-ls-path",
-      "summary": "Returns the list of FileInfos for the given path",
+      "summary": "List files",
       "description": "Returns the list of FileInfos for the given path",
       "path_params": [
         "path"
@@ -6074,7 +6480,10 @@
       "response_object": null,
       "response_kind": "unknown",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "path": "L0Rpc3F1ZSBkdXI="
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -6089,7 +6498,7 @@
       "doc_version_prefix": "v4",
       "page": "fs",
       "anchor": "post--api-v4-fs-mkdir-",
-      "summary": "",
+      "summary": "Create a directory",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -6126,7 +6535,8 @@
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "parent": "L0Rpc3F1ZSBkdXI=",
         "dirname": "Test"
@@ -6135,10 +6545,16 @@
         "type": "object",
         "properties": {
           "parent": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "L0Rpc3F1ZSBkdXI="
+            ]
           },
           "dirname": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "Test"
+            ]
           }
         }
       },
@@ -6156,7 +6572,7 @@
       "doc_version_prefix": "v4",
       "page": "fs",
       "anchor": "post--api-v4-fs-mv-",
-      "summary": "",
+      "summary": "Move files",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -6271,7 +6687,8 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "files": [
           "L0Rpc3F1ZSBkdXIvUGhvdG9zL0RTQ18zNDkxLmpwZw==",
@@ -6287,13 +6704,25 @@
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "examples": [
+              [
+                "L0Rpc3F1ZSBkdXIvUGhvdG9zL0RTQ18zNDkxLmpwZw==",
+                "L0Rpc3F1ZSBkdXIvUGhvdG9zL0RTQ18zNTAwLmpwZw=="
+              ]
+            ]
           },
           "dst": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "L0Rpc3F1ZSBkdXIvUGhvdG9zL0xhdW5jaHBhZA=="
+            ]
           },
           "mode": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "overwrite"
+            ]
           }
         }
       },
@@ -6332,7 +6761,7 @@
       "doc_version_prefix": "v4",
       "page": "fs",
       "anchor": "post--api-v4-fs-rename-",
-      "summary": "",
+      "summary": "Rename a file/folder",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -6369,7 +6798,8 @@
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "src": "L0Rpc3F1ZSBkdXIvdGVzdC50eHQ=",
         "dst": "plop.txt"
@@ -6378,10 +6808,16 @@
         "type": "object",
         "properties": {
           "src": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "L0Rpc3F1ZSBkdXIvdGVzdC50eHQ="
+            ]
           },
           "dst": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "plop.txt"
+            ]
           }
         }
       },
@@ -6397,7 +6833,7 @@
       "doc_version_prefix": "v4",
       "page": "fs",
       "anchor": "post--api-v4-fs-repair-",
-      "summary": "",
+      "summary": "Repair a file",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -6495,7 +6931,8 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "src": "L0Rpc3F1ZSBkdXIvdGVzdHMvcGFyMi9saWNlbnNlLnR4dC5wYXIy",
         "delete_archive": false
@@ -6504,10 +6941,16 @@
         "type": "object",
         "properties": {
           "src": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "L0Rpc3F1ZSBkdXIvdGVzdHMvcGFyMi9saWNlbnNlLnR4dC5wYXIy"
+            ]
           },
           "delete_archive": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              false
+            ]
           }
         }
       },
@@ -6546,7 +6989,7 @@
       "doc_version_prefix": "v4",
       "page": "fs",
       "anchor": "post--api-v4-fs-rm-",
-      "summary": "",
+      "summary": "Remove files",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -6635,7 +7078,8 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "files": [
           "L0Rpc3F1ZSBkdXIvUGhvdG9zL1JvY2tldHMvRFNDXzM0OTEuanBnCg==",
@@ -6649,7 +7093,13 @@
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "examples": [
+              [
+                "L0Rpc3F1ZSBkdXIvUGhvdG9zL1JvY2tldHMvRFNDXzM0OTEuanBnCg==",
+                "L0Rpc3F1ZSBkdXIvUGhvdG9zL1JvY2tldHMvRFNDXzM1MDAuanBnCg=="
+              ]
+            ]
           }
         }
       },
@@ -6688,7 +7138,7 @@
       "doc_version_prefix": "v4",
       "page": "fs",
       "anchor": "get--api-v4-fs-tasks-",
-      "summary": "Returns the collection of all FsTask tasks",
+      "summary": "List every tasks",
       "description": "Returns the collection of all FsTask tasks",
       "path_params": [],
       "query_params": [],
@@ -6700,7 +7150,8 @@
       "response_object": "FsTask",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -6715,7 +7166,7 @@
       "doc_version_prefix": "v4",
       "page": "fs",
       "anchor": "delete--api-v4-fs-tasks-id",
-      "summary": "Deletes the FsTask task with the given id, if the task was running, stop it.",
+      "summary": "Delete a task",
       "description": "Deletes the FsTask task with the given id, if the task was running, stop it. No rollback is done, if a file as already been processed it will be left as is.",
       "path_params": [
         "id"
@@ -6729,7 +7180,10 @@
       "response_object": "FsTask",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "12"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -6746,7 +7200,7 @@
       "doc_version_prefix": "v4",
       "page": "fs",
       "anchor": "get--api-v4-fs-tasks-id",
-      "summary": "Returns the FsTask task with the given id",
+      "summary": "List a task",
       "description": "Returns the FsTask task with the given id",
       "path_params": [
         "id"
@@ -6760,7 +7214,10 @@
       "response_object": "FsTask",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "12"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -6775,7 +7232,7 @@
       "doc_version_prefix": "v4",
       "page": "fs",
       "anchor": "put--api-v4-fs-tasks-id",
-      "summary": "Updates the FsTask task with the given id",
+      "summary": "Update a task",
       "description": "Updates the FsTask task with the given id",
       "path_params": [
         "id"
@@ -6789,7 +7246,10 @@
       "response_object": "FsTask",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "15"
+      },
       "example_request": {
         "state": "paused"
       },
@@ -6797,7 +7257,10 @@
         "type": "object",
         "properties": {
           "state": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "paused"
+            ]
           }
         }
       },
@@ -6836,7 +7299,7 @@
       "doc_version_prefix": "v4",
       "page": "fs",
       "anchor": "get--api-v4-fs-tasks-id-hash",
-      "summary": "",
+      "summary": "Get the hash value",
       "description": "",
       "path_params": [
         "id"
@@ -6855,7 +7318,10 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "50"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -6875,7 +7341,7 @@
       "doc_version_prefix": "v4",
       "page": "ftp",
       "anchor": "get--api-v4-ftp-config-",
-      "summary": "Get the FtpConfig",
+      "summary": "Get the current Ftp configuration",
       "description": "Get the FtpConfig",
       "path_params": [],
       "query_params": [],
@@ -6887,7 +7353,8 @@
       "response_object": "FtpConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -6913,7 +7380,7 @@
       "doc_version_prefix": "v4",
       "page": "ftp",
       "anchor": "put--api-v4-ftp-config-",
-      "summary": "Update the FtpConfig",
+      "summary": "Update the FTP configuration",
       "description": "Update the FtpConfig",
       "path_params": [],
       "query_params": [],
@@ -6925,7 +7392,8 @@
       "response_object": "FtpConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "enabled": true
       },
@@ -6933,7 +7401,10 @@
         "type": "object",
         "properties": {
           "enabled": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              true
+            ]
           }
         }
       },
@@ -6956,7 +7427,7 @@
       "doc_version_prefix": "v4",
       "page": "igd",
       "anchor": "get--api-v4-upnpigd-config-",
-      "summary": "Get the UPnPIGDConfig",
+      "summary": "Get the current UPnP IGD configuration",
       "description": "Get the UPnPIGDConfig",
       "path_params": [],
       "query_params": [],
@@ -6968,7 +7439,8 @@
       "response_object": "UPnPIGDConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -6989,7 +7461,7 @@
       "doc_version_prefix": "v4",
       "page": "igd",
       "anchor": "put--api-v4-upnpigd-config-",
-      "summary": "Update the UPnPIGDConfig",
+      "summary": "Update the UPnP IGD configuration",
       "description": "Update the UPnPIGDConfig",
       "path_params": [],
       "query_params": [],
@@ -7001,7 +7473,8 @@
       "response_object": "UPnPIGDConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "enabled": true,
         "version": 2
@@ -7010,10 +7483,16 @@
         "type": "object",
         "properties": {
           "enabled": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              true
+            ]
           },
           "version": {
-            "type": "integer"
+            "type": "integer",
+            "examples": [
+              2
+            ]
           }
         }
       },
@@ -7035,7 +7514,7 @@
       "doc_version_prefix": "v4",
       "page": "igd",
       "anchor": "get--api-v4-upnpigd-redir-",
-      "summary": "Get the list of UPnPRedir redirections",
+      "summary": "Get the list of current redirection",
       "description": "Get the list of UPnPRedir redirections",
       "path_params": [],
       "query_params": [],
@@ -7047,7 +7526,8 @@
       "response_object": "UPnPRedir",
       "response_kind": "array",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -7077,7 +7557,7 @@
       "doc_version_prefix": "v4",
       "page": "igd",
       "anchor": "delete--api-v4-upnpigd-redir-id",
-      "summary": "Deletes the given UPnPRedir",
+      "summary": "Delete a redirection",
       "description": "Deletes the given UPnPRedir",
       "path_params": [
         "id"
@@ -7091,7 +7571,10 @@
       "response_object": "UPnPRedir",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "0.0.0.0-53644-udp"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -7108,7 +7591,7 @@
       "doc_version_prefix": "v4",
       "page": "lan",
       "anchor": "get--api-v4-lan-browser-interfaces-",
-      "summary": "",
+      "summary": "Getting the list of browsable LAN interfaces",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -7118,7 +7601,8 @@
       "response_object": null,
       "response_kind": "unknown",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -7133,7 +7617,7 @@
       "doc_version_prefix": "v4",
       "page": "lan",
       "anchor": "get--api-v4-lan-browser-interface-",
-      "summary": "Returns the list of LanHost on this interface",
+      "summary": "Getting the list of hosts on a given interface",
       "description": "Returns the list of LanHost on this interface",
       "path_params": [
         "interface"
@@ -7147,7 +7631,10 @@
       "response_object": "LanHost",
       "response_kind": "array",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "interface": "pub"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -7228,7 +7715,7 @@
       "doc_version_prefix": "v4",
       "page": "lan",
       "anchor": "get--api-v4-lan-browser-interface-hostid-",
-      "summary": "Returns the requested LanHost properties",
+      "summary": "Getting an host information",
       "description": "Returns the requested LanHost properties",
       "path_params": [
         "interface",
@@ -7243,7 +7730,11 @@
       "response_object": "LanHost",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "interface": "pub",
+        "hostid": "ether-00:24:d4:7e:00:4c"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -7291,7 +7782,7 @@
       "doc_version_prefix": "v4",
       "page": "lan",
       "anchor": "put--api-v4-lan-browser-interface-hostid-",
-      "summary": "Update a LanHost properties",
+      "summary": "Updating an host information",
       "description": "Update a LanHost properties",
       "path_params": [
         "interface",
@@ -7306,7 +7797,11 @@
       "response_object": "LanHost",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "interface": "pub",
+        "hostid": "ether-00:24:d4:7e:00:4c"
+      },
       "example_request": {
         "id": "ether-00:24:d4:7e:00:4c",
         "primary_name": "Freebox Tv"
@@ -7315,10 +7810,16 @@
         "type": "object",
         "properties": {
           "id": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "ether-00:24:d4:7e:00:4c"
+            ]
           },
           "primary_name": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "Freebox Tv"
+            ]
           }
         }
       },
@@ -7367,7 +7868,7 @@
       "doc_version_prefix": "v4",
       "page": "lan",
       "anchor": "get--api-v4-lan-config-",
-      "summary": "Returns the current LanConfig",
+      "summary": "Get the current Lan configuration",
       "description": "Returns the current LanConfig",
       "path_params": [],
       "query_params": [],
@@ -7379,7 +7880,8 @@
       "response_object": "LanConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -7404,8 +7906,8 @@
       "doc_version_prefix": "v4",
       "page": "lan",
       "anchor": "put--api-v4-lan-config-",
-      "summary": "Update the current LanConfig",
-      "description": "Update the current LanConfig",
+      "summary": "Update the current Lan configuration",
+      "description": "",
       "path_params": [],
       "query_params": [],
       "listed_parameters": [],
@@ -7416,7 +7918,8 @@
       "response_object": "LanConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "mode": "router",
         "ip": "192.168.69.254",
@@ -7429,22 +7932,40 @@
         "type": "object",
         "properties": {
           "mode": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "router"
+            ]
           },
           "ip": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "192.168.69.254"
+            ]
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "Freebox de r0ro"
+            ]
           },
           "name_dns": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "freebox-de-r0ro"
+            ]
           },
           "name_mdns": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "Freebox-de-r0ro"
+            ]
           },
           "name_netbios": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "Freebox_de_r0ro"
+            ]
           }
         }
       },
@@ -7470,7 +7991,7 @@
       "doc_version_prefix": "v4",
       "page": "lan",
       "anchor": "post--api-v4-lan-wol-interface-",
-      "summary": "Send a wake on LAN packet to the specified host with an optional password",
+      "summary": "Send Wake ok Lan packet to an host",
       "description": "Send a wake on LAN packet to the specified host with an optional password",
       "path_params": [
         "interface"
@@ -7482,7 +8003,10 @@
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "interface": "pub"
+      },
       "example_request": {
         "mac": "00:24:d4:7e:00:4c",
         "password": ""
@@ -7491,7 +8015,10 @@
         "type": "object",
         "properties": {
           "mac": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "00:24:d4:7e:00:4c"
+            ]
           },
           "password": {
             "type": "string"
@@ -7512,7 +8039,7 @@
       "doc_version_prefix": "v4",
       "page": "lcd",
       "anchor": "get--api-v4-lcd-config-",
-      "summary": "Get the LcdConfig",
+      "summary": "Get the current LCD configuration",
       "description": "Get the LcdConfig",
       "path_params": [],
       "query_params": [],
@@ -7524,7 +8051,8 @@
       "response_object": "LcdConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -7546,7 +8074,7 @@
       "doc_version_prefix": "v4",
       "page": "lcd",
       "anchor": "put--api-v4-lcd-config-",
-      "summary": "Update the LcdConfig",
+      "summary": "Update the lcd configuration",
       "description": "Update the LcdConfig",
       "path_params": [],
       "query_params": [],
@@ -7558,7 +8086,8 @@
       "response_object": "LcdConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "brightness": 50
       },
@@ -7566,7 +8095,10 @@
         "type": "object",
         "properties": {
           "brightness": {
-            "type": "integer"
+            "type": "integer",
+            "examples": [
+              50
+            ]
           }
         }
       },
@@ -7589,7 +8121,7 @@
       "doc_version_prefix": "v4",
       "page": "login",
       "anchor": "get--api-v4-login-",
-      "summary": "",
+      "summary": "Getting the challenge value",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -7609,7 +8141,8 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -7630,7 +8163,7 @@
       "doc_version_prefix": "v4",
       "page": "login",
       "anchor": "post--api-v4-login-authorize-",
-      "summary": "",
+      "summary": "Request authorization",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -7650,7 +8183,8 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "app_id": "fr.freebox.testapp",
         "app_name": "Test App",
@@ -7661,16 +8195,28 @@
         "type": "object",
         "properties": {
           "app_id": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "fr.freebox.testapp"
+            ]
           },
           "app_name": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "Test App"
+            ]
           },
           "app_version": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "0.0.7"
+            ]
           },
           "device_name": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "Pc de Xavier"
+            ]
           }
         }
       },
@@ -7692,7 +8238,7 @@
       "doc_version_prefix": "v4",
       "page": "login",
       "anchor": "get--api-v4-login-authorize-track_id",
-      "summary": "",
+      "summary": "Track authorization progress",
       "description": "",
       "path_params": [
         "track_id"
@@ -7714,7 +8260,10 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "track_id": "42"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -7735,7 +8284,7 @@
       "doc_version_prefix": "v4",
       "page": "login",
       "anchor": "post--api-v4-login-logout-",
-      "summary": "",
+      "summary": "Closing the current session",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -7745,7 +8294,8 @@
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -7760,7 +8310,7 @@
       "doc_version_prefix": "v4",
       "page": "login",
       "anchor": "post--api-v4-login-session-",
-      "summary": "",
+      "summary": "Opening a session",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -7777,7 +8327,8 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "app_id": "fr.freebox.testapp",
         "password": "d4da8517c2c25b1b145f2e5ba91bd0589fc0053d"
@@ -7786,10 +8337,16 @@
         "type": "object",
         "properties": {
           "app_id": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "fr.freebox.testapp"
+            ]
           },
           "password": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "d4da8517c2c25b1b145f2e5ba91bd0589fc0053d"
+            ]
           }
         }
       },
@@ -7813,7 +8370,7 @@
       "doc_version_prefix": "v4",
       "page": "nat",
       "anchor": "get--api-v4-fw-dmz-",
-      "summary": "Returns the current DmzConfig",
+      "summary": "Get the current Dmz configuration",
       "description": "Returns the current DmzConfig",
       "path_params": [],
       "query_params": [],
@@ -7825,7 +8382,8 @@
       "response_object": "DmzConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -7846,8 +8404,8 @@
       "doc_version_prefix": "v4",
       "page": "nat",
       "anchor": "put--api-v4-fw-dmz-",
-      "summary": "Update the current LanConfig",
-      "description": "Update the current LanConfig",
+      "summary": "Update the current Dmz configuration",
+      "description": "",
       "path_params": [],
       "query_params": [],
       "listed_parameters": [],
@@ -7858,7 +8416,8 @@
       "response_object": "LanConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "enabled": true,
         "ip": "192.168.1.42"
@@ -7867,10 +8426,16 @@
         "type": "object",
         "properties": {
           "enabled": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              true
+            ]
           },
           "ip": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "192.168.1.42"
+            ]
           }
         }
       },
@@ -7892,7 +8457,7 @@
       "doc_version_prefix": "v4",
       "page": "nat",
       "anchor": "get--api-v4-fw-incoming-",
-      "summary": "",
+      "summary": "Getting the list of incoming ports",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -7930,7 +8495,8 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -7976,7 +8542,7 @@
       "doc_version_prefix": "v4",
       "page": "nat",
       "anchor": "get--api-v4-fw-incoming-port_id",
-      "summary": "Returns the requested IncomingPortConfig properties",
+      "summary": "Getting a specific incoming port",
       "description": "Returns the requested IncomingPortConfig properties",
       "path_params": [
         "port_id"
@@ -7990,7 +8556,10 @@
       "response_object": "IncomingPortConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "port_id": "bittorrent-main"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -8016,7 +8585,7 @@
       "doc_version_prefix": "v4",
       "page": "nat",
       "anchor": "put--api-v4-fw-incoming-port_id",
-      "summary": "Update a IncomingPortConfig properties",
+      "summary": "Updating an incoming port",
       "description": "Update a IncomingPortConfig properties",
       "path_params": [
         "port_id"
@@ -8030,7 +8599,8 @@
       "response_object": "IncomingPortConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "in_port": 3615
       },
@@ -8038,7 +8608,10 @@
         "type": "object",
         "properties": {
           "in_port": {
-            "type": "integer"
+            "type": "integer",
+            "examples": [
+              3615
+            ]
           }
         }
       },
@@ -8065,7 +8638,7 @@
       "doc_version_prefix": "v4",
       "page": "nat",
       "anchor": "get--api-v4-fw-redir-",
-      "summary": "",
+      "summary": "Getting the list of port forwarding",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -8075,7 +8648,8 @@
       "response_object": null,
       "response_kind": "unknown",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -8090,7 +8664,7 @@
       "doc_version_prefix": "v4",
       "page": "nat",
       "anchor": "post--api-v4-fw-redir-",
-      "summary": "Create a PortForwardingConfig",
+      "summary": "Add a port forwarding",
       "description": "Create a PortForwardingConfig",
       "path_params": [],
       "query_params": [],
@@ -8102,7 +8676,8 @@
       "response_object": "PortForwardingConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "enabled": true,
         "comment": "test",
@@ -8117,28 +8692,52 @@
         "type": "object",
         "properties": {
           "enabled": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              true
+            ]
           },
           "comment": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "test"
+            ]
           },
           "lan_port": {
-            "type": "integer"
+            "type": "integer",
+            "examples": [
+              4242
+            ]
           },
           "wan_port_end": {
-            "type": "integer"
+            "type": "integer",
+            "examples": [
+              4242
+            ]
           },
           "wan_port_start": {
-            "type": "integer"
+            "type": "integer",
+            "examples": [
+              4242
+            ]
           },
           "lan_ip": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "192.168.1.42"
+            ]
           },
           "ip_proto": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "tcp"
+            ]
           },
           "src_ip": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "0.0.0.0"
+            ]
           }
         }
       },
@@ -8154,7 +8753,7 @@
       "doc_version_prefix": "v4",
       "page": "nat",
       "anchor": "delete--api-v4-fw-redir-redir_id",
-      "summary": "Delete a PortForwardingConfig",
+      "summary": "Delete a port forwarding",
       "description": "Delete a PortForwardingConfig",
       "path_params": [
         "redir_id"
@@ -8168,7 +8767,10 @@
       "response_object": "PortForwardingConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "redir_id": "3"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -8185,7 +8787,7 @@
       "doc_version_prefix": "v4",
       "page": "nat",
       "anchor": "get--api-v4-fw-redir-redir_id",
-      "summary": "Returns the requested PortForwardingConfig properties",
+      "summary": "Getting a specific port forwarding",
       "description": "Returns the requested PortForwardingConfig properties",
       "path_params": [
         "redir_id"
@@ -8199,7 +8801,10 @@
       "response_object": "PortForwardingConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "redir_id": "1"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -8214,7 +8819,7 @@
       "doc_version_prefix": "v4",
       "page": "nat",
       "anchor": "put--api-v4-fw-redir-redir_id",
-      "summary": "Update a PortForwardingConfig properties",
+      "summary": "Updating a port forwarding",
       "description": "Update a PortForwardingConfig properties",
       "path_params": [
         "redir_id"
@@ -8228,7 +8833,10 @@
       "response_object": "PortForwardingConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "redir_id": "1"
+      },
       "example_request": {
         "enabled": false
       },
@@ -8236,7 +8844,10 @@
         "type": "object",
         "properties": {
           "enabled": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              false
+            ]
           }
         }
       },
@@ -8252,7 +8863,7 @@
       "doc_version_prefix": "v4",
       "page": "network_share",
       "anchor": "get--api-v4-netshare-afp-",
-      "summary": "Get the AfpConfig",
+      "summary": "Get the current Afp configuration",
       "description": "Get the AfpConfig",
       "path_params": [],
       "query_params": [],
@@ -8264,7 +8875,8 @@
       "response_object": "AfpConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -8287,7 +8899,7 @@
       "doc_version_prefix": "v4",
       "page": "network_share",
       "anchor": "put--api-v4-netshare-afp-",
-      "summary": "Update the AfpConfig",
+      "summary": "Update the Afp configuration",
       "description": "Update the AfpConfig",
       "path_params": [],
       "query_params": [],
@@ -8299,7 +8911,8 @@
       "response_object": "AfpConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "guest_allow": false
       },
@@ -8307,7 +8920,10 @@
         "type": "object",
         "properties": {
           "guest_allow": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              false
+            ]
           }
         }
       },
@@ -8331,7 +8947,7 @@
       "doc_version_prefix": "v4",
       "page": "network_share",
       "anchor": "get--api-v4-netshare-samba-",
-      "summary": "Get the SambaConfig",
+      "summary": "Get the current Samba configuration",
       "description": "Get the SambaConfig",
       "path_params": [],
       "query_params": [],
@@ -8343,7 +8959,8 @@
       "response_object": "SambaConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -8367,7 +8984,7 @@
       "doc_version_prefix": "v4",
       "page": "network_share",
       "anchor": "put--api-v4-netshare-samba-",
-      "summary": "Update the SambaConfig",
+      "summary": "Update the Samba configuration",
       "description": "Update the SambaConfig",
       "path_params": [],
       "query_params": [],
@@ -8379,7 +8996,8 @@
       "response_object": "SambaConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "print_share_enabled": false
       },
@@ -8387,7 +9005,10 @@
         "type": "object",
         "properties": {
           "print_share_enabled": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              false
+            ]
           }
         }
       },
@@ -8412,7 +9033,7 @@
       "doc_version_prefix": "v4",
       "page": "parental",
       "anchor": "get--api-v4-parental-config-",
-      "summary": "Get the ParentalFilterConfig",
+      "summary": "Get parental filter config",
       "description": "Get the ParentalFilterConfig",
       "path_params": [],
       "query_params": [],
@@ -8424,7 +9045,8 @@
       "response_object": "ParentalFilterConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -8444,7 +9066,7 @@
       "doc_version_prefix": "v4",
       "page": "parental",
       "anchor": "put--api-v4-parental-config-",
-      "summary": "Update the ParentalFilterConfig",
+      "summary": "Update parental filter config",
       "description": "Update the ParentalFilterConfig",
       "path_params": [],
       "query_params": [],
@@ -8456,7 +9078,8 @@
       "response_object": "ParentalFilterConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "default_filter_mode": "denied"
       },
@@ -8464,7 +9087,10 @@
         "type": "object",
         "properties": {
           "default_filter_mode": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "denied"
+            ]
           }
         }
       },
@@ -8485,7 +9111,7 @@
       "doc_version_prefix": "v4",
       "page": "parental",
       "anchor": "get--api-v4-parental-filter-",
-      "summary": "Returns the collection of all ParentalFilter rules.",
+      "summary": "Retrieve all Parental Filter rules",
       "description": "Returns the collection of all ParentalFilter rules.",
       "path_params": [],
       "query_params": [],
@@ -8497,7 +9123,8 @@
       "response_object": "ParentalFilter",
       "response_kind": "array",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -8556,7 +9183,7 @@
       "doc_version_prefix": "v4",
       "page": "parental",
       "anchor": "post--api-v4-parental-filter-",
-      "summary": "Add a parental filter rule",
+      "summary": "Add a Parental Filter rule",
       "description": "Add a parental filter rule",
       "path_params": [],
       "query_params": [],
@@ -8615,7 +9242,8 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "macs": [
           "00:07:cb:00:00:69",
@@ -8629,7 +9257,13 @@
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "examples": [
+              [
+                "00:07:cb:00:00:69",
+                "00:07:cb:00:00:42"
+              ]
+            ]
           }
         }
       },
@@ -8668,7 +9302,7 @@
       "doc_version_prefix": "v4",
       "page": "parental",
       "anchor": "delete--api-v4-parental-filter-id",
-      "summary": "Deletes the ParentalFilter rule with the given id",
+      "summary": "Delete a Parental Filter rule",
       "description": "Deletes the ParentalFilter rule with the given id",
       "path_params": [
         "id"
@@ -8682,7 +9316,10 @@
       "response_object": "ParentalFilter",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "4"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -8699,7 +9336,7 @@
       "doc_version_prefix": "v4",
       "page": "parental",
       "anchor": "get--api-v4-parental-filter-id",
-      "summary": "Returns the ParentalFilter rule with the given id",
+      "summary": "Retrieve a Parental Filter rule",
       "description": "Returns the ParentalFilter rule with the given id",
       "path_params": [
         "id"
@@ -8713,7 +9350,10 @@
       "response_object": "ParentalFilter",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "4"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -8751,7 +9391,7 @@
       "doc_version_prefix": "v4",
       "page": "parental",
       "anchor": "put--api-v4-parental-filter-id",
-      "summary": "Updates the ParentalFilter rule with the given id",
+      "summary": "Update a Parental Filter rule",
       "description": "Updates the ParentalFilter rule with the given id",
       "path_params": [
         "id"
@@ -8765,7 +9405,10 @@
       "response_object": "ParentalFilter",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "4"
+      },
       "example_request": {
         "forced_mode": "denied",
         "forced": true
@@ -8774,10 +9417,16 @@
         "type": "object",
         "properties": {
           "forced_mode": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "denied"
+            ]
           },
           "forced": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              true
+            ]
           }
         }
       },
@@ -8816,7 +9465,7 @@
       "doc_version_prefix": "v4",
       "page": "parental",
       "anchor": "get--api-v4-parental-filter-id-planning",
-      "summary": "Returns the ParentalFilterPlanning for the filter with the given id",
+      "summary": "Get a parental filter Planning",
       "description": "Returns the ParentalFilterPlanning for the filter with the given id",
       "path_params": [
         "id"
@@ -8830,7 +9479,10 @@
       "response_object": "ParentalFilterPlanning",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "4"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -8845,7 +9497,7 @@
       "doc_version_prefix": "v4",
       "page": "parental",
       "anchor": "put--api-v4-parental-filter-id-planning",
-      "summary": "Update the ParentalFilterPlanning for the parental filter rule with the given id",
+      "summary": "Update a parental filter Planning",
       "description": "Update the ParentalFilterPlanning for the parental filter rule with the given id",
       "path_params": [
         "id"
@@ -8859,7 +9511,10 @@
       "response_object": "ParentalFilterPlanning",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "4"
+      },
       "example_request": {
         "cdayranges": [],
         "resolution": 48,
@@ -8890,13 +9545,36 @@
             "items": {}
           },
           "resolution": {
-            "type": "integer"
+            "type": "integer",
+            "examples": [
+              48
+            ]
           },
           "mapping": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "examples": [
+              [
+                "webonly",
+                "webonly",
+                "webonly",
+                "webonly",
+                "webonly",
+                "allowed",
+                "allowed",
+                "allowed",
+                "allowed",
+                "allowed",
+                "allowed",
+                "allowed",
+                "webonly",
+                "webonly",
+                "webonly",
+                "webonly"
+              ]
+            ]
           }
         }
       },
@@ -8912,7 +9590,7 @@
       "doc_version_prefix": "v4",
       "page": "pvr",
       "anchor": "get--api-v4-pvr-config-",
-      "summary": "Returns the current PvrConfig",
+      "summary": "Get the current PVR configuration",
       "description": "Returns the current PvrConfig",
       "path_params": [],
       "query_params": [],
@@ -8924,7 +9602,8 @@
       "response_object": "PvrConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -8945,7 +9624,7 @@
       "doc_version_prefix": "v4",
       "page": "pvr",
       "anchor": "put--api-v4-pvr-config-",
-      "summary": "Update the current PvrConfig",
+      "summary": "Update the current PVR configuration",
       "description": "Update the current PvrConfig",
       "path_params": [],
       "query_params": [],
@@ -8957,7 +9636,8 @@
       "response_object": "PvrConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -8972,7 +9652,7 @@
       "doc_version_prefix": "v4",
       "page": "pvr",
       "anchor": "get--api-v4-pvr-finished-",
-      "summary": "",
+      "summary": "Getting the list of frecords",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -8982,7 +9662,8 @@
       "response_object": null,
       "response_kind": "unknown",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -8997,7 +9678,7 @@
       "doc_version_prefix": "v4",
       "page": "pvr",
       "anchor": "delete--api-v4-pvr-finished-id",
-      "summary": "Delete a Frecord and associated files",
+      "summary": "Delete an frecord",
       "description": "Delete a Frecord and associated files",
       "path_params": [
         "id"
@@ -9011,7 +9692,10 @@
       "response_object": "Frecord",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "236"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -9026,7 +9710,7 @@
       "doc_version_prefix": "v4",
       "page": "pvr",
       "anchor": "get--api-v4-pvr-finished-id",
-      "summary": "Returns the requested Frecord",
+      "summary": "Getting a specific frecord",
       "description": "Returns the requested Frecord",
       "path_params": [
         "id"
@@ -9040,7 +9724,10 @@
       "response_object": "Frecord",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "236"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -9080,7 +9767,7 @@
       "doc_version_prefix": "v4",
       "page": "pvr",
       "anchor": "put--api-v4-pvr-finished-id",
-      "summary": "Update a Frecord properties",
+      "summary": "Updating an frecord",
       "description": "Update a Frecord properties",
       "path_params": [
         "id"
@@ -9094,7 +9781,10 @@
       "response_object": "Frecord",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "236"
+      },
       "example_request": {
         "name": "Tout le sport",
         "subname": "On est les champions"
@@ -9103,10 +9793,16 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "Tout le sport"
+            ]
           },
           "subname": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "On est les champions"
+            ]
           }
         }
       },
@@ -9147,7 +9843,7 @@
       "doc_version_prefix": "v4",
       "page": "pvr",
       "anchor": "get--api-v4-pvr-media-",
-      "summary": "",
+      "summary": "Getting the list of media",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -9157,7 +9853,8 @@
       "response_object": null,
       "response_kind": "unknown",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -9172,7 +9869,7 @@
       "doc_version_prefix": "v4",
       "page": "pvr",
       "anchor": "get--api-v4-pvr-programmed-",
-      "summary": "",
+      "summary": "Getting the list of precords",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -9182,7 +9879,8 @@
       "response_object": null,
       "response_kind": "unknown",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -9197,7 +9895,7 @@
       "doc_version_prefix": "v4",
       "page": "pvr",
       "anchor": "post--api-v4-pvr-programmed-",
-      "summary": "Create a new Precord",
+      "summary": "Create a precord",
       "description": "Create a new Precord ** Example request**: ** Example response**:",
       "path_params": [],
       "query_params": [],
@@ -9209,7 +9907,8 @@
       "response_object": "Precord",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -9250,7 +9949,7 @@
       "doc_version_prefix": "v4",
       "page": "pvr",
       "anchor": "delete--api-v4-pvr-programmed-id",
-      "summary": "Delete a Precord",
+      "summary": "Delete a precord",
       "description": "Delete a Precord",
       "path_params": [
         "id"
@@ -9264,7 +9963,10 @@
       "response_object": "Precord",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "236"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -9279,7 +9981,7 @@
       "doc_version_prefix": "v4",
       "page": "pvr",
       "anchor": "get--api-v4-pvr-programmed-id",
-      "summary": "Returns the requested Precord",
+      "summary": "Getting a specific precord",
       "description": "Returns the requested Precord",
       "path_params": [
         "id"
@@ -9293,7 +9995,10 @@
       "response_object": "Precord",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "236"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -9332,7 +10037,7 @@
       "doc_version_prefix": "v4",
       "page": "pvr",
       "anchor": "put--api-v4-pvr-programmed-id",
-      "summary": "Update a Precord properties",
+      "summary": "Updating a precord",
       "description": "Update a Precord properties",
       "path_params": [
         "id"
@@ -9346,7 +10051,10 @@
       "response_object": "Precord",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "236"
+      },
       "example_request": {
         "name": "test 2"
       },
@@ -9354,7 +10062,10 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "test 2"
+            ]
           }
         }
       },
@@ -9394,7 +10105,7 @@
       "doc_version_prefix": "v4",
       "page": "pvr",
       "anchor": "get--api-v4-pvr-quota-",
-      "summary": "",
+      "summary": "Getting the current quota info",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -9417,7 +10128,8 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -9439,7 +10151,7 @@
       "doc_version_prefix": "v4",
       "page": "pvr",
       "anchor": "put--api-v4-pvr-quota-",
-      "summary": "Request next quota threshold. You don’t have to provide any arguments, the quota will be adjusted automatically if needed.",
+      "summary": "Request next quota threshold",
       "description": "Request next quota threshold. You don’t have to provide any arguments, the quota will be adjusted automatically if needed.",
       "path_params": [],
       "query_params": [],
@@ -9462,7 +10174,8 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {},
       "example_request_schema": {
         "type": "object",
@@ -9487,7 +10200,7 @@
       "doc_version_prefix": "v4",
       "page": "rrd",
       "anchor": "get--api-v4-rrd-",
-      "summary": "Same as post request, but allowed without ‘settings’ permission",
+      "summary": "Get RRD stats [UNSTABLE]",
       "description": "Same as post request, but allowed without ‘settings’ permission",
       "path_params": [],
       "query_params": [],
@@ -9497,7 +10210,8 @@
       "response_object": null,
       "response_kind": "unknown",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -9512,7 +10226,7 @@
       "doc_version_prefix": "v4",
       "page": "rrd",
       "anchor": "post--api-v4-rrd-",
-      "summary": "",
+      "summary": "Get RRD stats [UNSTABLE]",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -9522,7 +10236,8 @@
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "db": "temp",
         "fields": [
@@ -9534,16 +10249,27 @@
         "type": "object",
         "properties": {
           "db": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "temp"
+            ]
           },
           "fields": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "examples": [
+              [
+                "temp1"
+              ]
+            ]
           },
           "precision": {
-            "type": "integer"
+            "type": "integer",
+            "examples": [
+              10
+            ]
           }
         }
       },
@@ -9559,7 +10285,7 @@
       "doc_version_prefix": "v4",
       "page": "share",
       "anchor": "get--api-v4-share_link-",
-      "summary": "Returns the collection of all ShareLink",
+      "summary": "Retrieve a File Sharing link",
       "description": "Returns the collection of all ShareLink",
       "path_params": [],
       "query_params": [],
@@ -9571,7 +10297,8 @@
       "response_object": "ShareLink",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -9586,7 +10313,7 @@
       "doc_version_prefix": "v4",
       "page": "share",
       "anchor": "post--api-v4-share_link-",
-      "summary": "Create a new ShareLink",
+      "summary": "Create a File Sharing link",
       "description": "Create a new ShareLink",
       "path_params": [],
       "query_params": [],
@@ -9598,7 +10325,8 @@
       "response_object": "ShareLink",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "path": "L0Rpc3F1ZSBkdXIvVMOpbMOpY2hhcmdlbWVudHM=",
         "expire": 1355932880,
@@ -9608,10 +10336,16 @@
         "type": "object",
         "properties": {
           "path": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "L0Rpc3F1ZSBkdXIvVMOpbMOpY2hhcmdlbWVudHM="
+            ]
           },
           "expire": {
-            "type": "integer"
+            "type": "integer",
+            "examples": [
+              1355932880
+            ]
           },
           "fullurl": {
             "type": "string"
@@ -9630,7 +10364,7 @@
       "doc_version_prefix": "v4",
       "page": "share",
       "anchor": "delete--api-v4-share_link-token",
-      "summary": "Deletes the ShareLink task with the given token, if the task was running, stop it.",
+      "summary": "Delete a File Sharing link",
       "description": "Deletes the ShareLink task with the given token, if the task was running, stop it. No rollback is done, if a file as already been processed it will be left as is.",
       "path_params": [
         "token"
@@ -9644,7 +10378,10 @@
       "response_object": "ShareLink",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "token": "gAnweF2Xg5OwcJWn"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -9661,7 +10398,7 @@
       "doc_version_prefix": "v4",
       "page": "share",
       "anchor": "get--api-v4-share_link-token",
-      "summary": "Returns the ShareLink task with the given id",
+      "summary": "Retrieve a File Sharing link",
       "description": "Returns the ShareLink task with the given id",
       "path_params": [
         "token"
@@ -9675,7 +10412,10 @@
       "response_object": "ShareLink",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "token": "gAnweF2Xg5OwcJWn"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -9690,7 +10430,7 @@
       "doc_version_prefix": "v4",
       "page": "storage",
       "anchor": "get--api-v4-storage-config-",
-      "summary": "Get the StorageConfig",
+      "summary": "Get the current storage configuration",
       "description": "Get the StorageConfig",
       "path_params": [],
       "query_params": [],
@@ -9702,7 +10442,8 @@
       "response_object": "StorageConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -9723,7 +10464,7 @@
       "doc_version_prefix": "v4",
       "page": "storage",
       "anchor": "put--api-v4-storage-config-",
-      "summary": "Update the StorageConfig",
+      "summary": "Update the External Storage configuration",
       "description": "Update the StorageConfig",
       "path_params": [],
       "query_params": [],
@@ -9735,7 +10476,8 @@
       "response_object": "StorageConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "external_pm_enabled": false
       },
@@ -9743,7 +10485,10 @@
         "type": "object",
         "properties": {
           "external_pm_enabled": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              false
+            ]
           }
         }
       },
@@ -9765,7 +10510,7 @@
       "doc_version_prefix": "v4",
       "page": "storage",
       "anchor": "get--api-v4-storage-disk-",
-      "summary": "Returns the collection of all StorageDisk",
+      "summary": "Get the list of disks",
       "description": "Returns the collection of all StorageDisk",
       "path_params": [],
       "query_params": [],
@@ -9777,7 +10522,8 @@
       "response_object": "StorageDisk",
       "response_kind": "array",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -9857,7 +10603,7 @@
       "doc_version_prefix": "v4",
       "page": "storage",
       "anchor": "get--api-v4-storage-disk-id",
-      "summary": "Returns the StorageDisk with the given id",
+      "summary": "Get a given disk info",
       "description": "Returns the StorageDisk with the given id",
       "path_params": [
         "id"
@@ -9871,7 +10617,10 @@
       "response_object": "StorageDisk",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "1"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -9919,7 +10668,7 @@
       "doc_version_prefix": "v4",
       "page": "storage",
       "anchor": "put--api-v4-storage-disk-id",
-      "summary": "Enable/Disable a disk",
+      "summary": "Update a disk state",
       "description": "Enable/Disable a disk",
       "path_params": [
         "id"
@@ -10015,7 +10764,10 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "1"
+      },
       "example_request": {
         "state": "disabled"
       },
@@ -10023,7 +10775,10 @@
         "type": "object",
         "properties": {
           "state": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "disabled"
+            ]
           }
         }
       },
@@ -10071,7 +10826,7 @@
       "doc_version_prefix": "v4",
       "page": "storage",
       "anchor": "put--api-v4-storage-disk-id-format-",
-      "summary": "Format the disk with the given id",
+      "summary": "Format a disk",
       "description": "Format the disk with the given id To be able to format a disk you need to provide the following parameters (JSON encoded). There will be one partition using all the available space on disk. All previous data will be lost. This parameters will be ignored if you format the Freebox internal disk NOTE: once started you can monitor the format process getting the disk information (see StorageDisk operation_pct field)",
       "path_params": [
         "id"
@@ -10125,7 +10880,8 @@
       "response_object": "StorageDisk",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "label": "freebox",
         "fs_type": "vfat",
@@ -10135,13 +10891,22 @@
         "type": "object",
         "properties": {
           "label": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "freebox"
+            ]
           },
           "fs_type": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "vfat"
+            ]
           },
           "table_type": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "msdos"
+            ]
           }
         }
       },
@@ -10159,7 +10924,7 @@
       "doc_version_prefix": "v4",
       "page": "storage",
       "anchor": "get--api-v4-storage-partition-",
-      "summary": "Returns the collection of all DiskPartition",
+      "summary": "Get the list of partitions",
       "description": "Returns the collection of all DiskPartition",
       "path_params": [],
       "query_params": [],
@@ -10171,7 +10936,8 @@
       "response_object": "DiskPartition",
       "response_kind": "array",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -10214,7 +10980,7 @@
       "doc_version_prefix": "v4",
       "page": "storage",
       "anchor": "get--api-v4-storage-partition-id",
-      "summary": "Returns the DiskPartition with the given id",
+      "summary": "Get a given partition info",
       "description": "Returns the DiskPartition with the given id",
       "path_params": [
         "id"
@@ -10228,7 +10994,10 @@
       "response_object": "DiskPartition",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "1002"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -10257,7 +11026,7 @@
       "doc_version_prefix": "v4",
       "page": "storage",
       "anchor": "put--api-v4-storage-partition-id",
-      "summary": "Enable/Disable a partition",
+      "summary": "Update a partition state",
       "description": "Enable/Disable a partition",
       "path_params": [
         "id"
@@ -10303,7 +11072,10 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "1"
+      },
       "example_request": {
         "state": "umounted"
       },
@@ -10311,7 +11083,10 @@
         "type": "object",
         "properties": {
           "state": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "umounted"
+            ]
           }
         }
       },
@@ -10341,7 +11116,7 @@
       "doc_version_prefix": "v4",
       "page": "storage",
       "anchor": "put--api-v4-storage-partition-id-check-",
-      "summary": "Checks the partition with the given id",
+      "summary": "Check a partition",
       "description": "Checks the partition with the given id To be able to check a partition you need to provide the following parameters (JSON encoded): NOTE: once started you can monitor the fsck process getting the partition information (see DiskPartition operation_pct field)",
       "path_params": [
         "id"
@@ -10369,7 +11144,8 @@
       "response_object": "DiskPartition",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "checkmode": "ro"
       },
@@ -10377,7 +11153,10 @@
         "type": "object",
         "properties": {
           "checkmode": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "ro"
+            ]
           }
         }
       },
@@ -10395,7 +11174,7 @@
       "doc_version_prefix": "v4",
       "page": "switch",
       "anchor": "get--api-v4-switch-port-id",
-      "summary": "Get the SwitchPortConfig for the given port id",
+      "summary": "Get a port configuration",
       "description": "Get the SwitchPortConfig for the given port id",
       "path_params": [
         "id"
@@ -10409,7 +11188,10 @@
       "response_object": "SwitchPortConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "1"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -10431,7 +11213,7 @@
       "doc_version_prefix": "v4",
       "page": "switch",
       "anchor": "put--api-v4-switch-port-id",
-      "summary": "Update the SwitchPortConfig for the given port id",
+      "summary": "Update a port configuration",
       "description": "Update the SwitchPortConfig for the given port id",
       "path_params": [
         "id"
@@ -10445,7 +11227,10 @@
       "response_object": "SwitchPortConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "1"
+      },
       "example_request": {
         "speed": "10"
       },
@@ -10453,7 +11238,10 @@
         "type": "object",
         "properties": {
           "speed": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "10"
+            ]
           }
         }
       },
@@ -10476,7 +11264,7 @@
       "doc_version_prefix": "v4",
       "page": "switch",
       "anchor": "get--api-v4-switch-port-id-stats",
-      "summary": "Get the SwitchPortStats for the given port id",
+      "summary": "Get a port stats",
       "description": "Get the SwitchPortStats for the given port id",
       "path_params": [
         "id"
@@ -10490,7 +11278,10 @@
       "response_object": "SwitchPortStats",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "4"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -10539,7 +11330,7 @@
       "doc_version_prefix": "v4",
       "page": "switch",
       "anchor": "get--api-v4-switch-status-",
-      "summary": "Return the list of swith port status SwitchPortStatus",
+      "summary": "Get the current switch status",
       "description": "Return the list of swith port status SwitchPortStatus",
       "path_params": [],
       "query_params": [],
@@ -10551,7 +11342,8 @@
       "response_object": "SwitchPortStatus",
       "response_kind": "array",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -10604,7 +11396,7 @@
       "doc_version_prefix": "v4",
       "page": "system",
       "anchor": "get--api-v4-system-",
-      "summary": "Get the SystemConfig",
+      "summary": "Get the current system info [UNSTABLE]",
       "description": "Get the SystemConfig",
       "path_params": [],
       "query_params": [],
@@ -10616,7 +11408,8 @@
       "response_object": "SystemConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -10649,7 +11442,7 @@
       "doc_version_prefix": "v4",
       "page": "system",
       "anchor": "post--api-v4-system-reboot-",
-      "summary": "Reboot the Freebox",
+      "summary": "Reboot the system",
       "description": "Reboot the Freebox",
       "path_params": [],
       "query_params": [],
@@ -10659,7 +11452,8 @@
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -10676,7 +11470,7 @@
       "doc_version_prefix": "v4",
       "page": "upload",
       "anchor": "get--api-v4-upload-",
-      "summary": "",
+      "summary": "Get the list of uploads",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -10717,7 +11511,8 @@
           }
         }
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -10746,7 +11541,7 @@
       "doc_version_prefix": "v4",
       "page": "upload",
       "anchor": "delete--api-v4-upload-clean",
-      "summary": "Deletes all the FileUpload not in_progress",
+      "summary": "Cleanup all terminated uploads",
       "description": "Deletes all the FileUpload not in_progress",
       "path_params": [],
       "query_params": [],
@@ -10758,7 +11553,8 @@
       "response_object": "FileUpload",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -10775,7 +11571,7 @@
       "doc_version_prefix": "v4",
       "page": "upload",
       "anchor": "delete--api-v4-upload-id",
-      "summary": "Delete the given FileUpload closing the connection if needed",
+      "summary": "Delete an upload",
       "description": "Delete the given FileUpload closing the connection if needed",
       "path_params": [
         "id"
@@ -10789,7 +11585,10 @@
       "response_object": "FileUpload",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "136419941"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -10806,7 +11605,7 @@
       "doc_version_prefix": "v4",
       "page": "upload",
       "anchor": "get--api-v4-upload-id",
-      "summary": "With this API you can track the progress of your FileUpload task",
+      "summary": "Track an upload status",
       "description": "With this API you can track the progress of your FileUpload task",
       "path_params": [
         "id"
@@ -10820,7 +11619,10 @@
       "response_object": "FileUpload",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "1678139709"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -10847,7 +11649,7 @@
       "doc_version_prefix": "v4",
       "page": "upload",
       "anchor": "delete--api-v4-upload-id-cancel",
-      "summary": "Cancel the given FileUpload closing the connection The upload status must be in_progress",
+      "summary": "Cancel an upload",
       "description": "Cancel the given FileUpload closing the connection The upload status must be in_progress",
       "path_params": [
         "id"
@@ -10861,7 +11663,10 @@
       "response_object": "FileUpload",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "136419941"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -10878,7 +11683,7 @@
       "doc_version_prefix": "v4",
       "page": "upload",
       "anchor": "get--api-v4-ws-upload",
-      "summary": "Start the WebSocket handshake :",
+      "summary": "File Upload example",
       "description": "Start the WebSocket handshake : Handshake response : Start upload : Start upload response : Start upload with overwrite force mode : Start upload response : Send data chunk : Receive upload response : This will be received for each sent data chunk Send upload finalize : Receive upload finalize confirmation :",
       "path_params": [],
       "query_params": [],
@@ -10888,7 +11693,8 @@
       "response_object": null,
       "response_kind": "unknown",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -10903,7 +11709,7 @@
       "doc_version_prefix": "v4",
       "page": "upnpav",
       "anchor": "get--api-v4-upnpav-config-",
-      "summary": "Get the UPnPAVConfig",
+      "summary": "Get the current UPnP AV configuration",
       "description": "Get the UPnPAVConfig",
       "path_params": [],
       "query_params": [],
@@ -10915,7 +11721,8 @@
       "response_object": "UPnPAVConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -10935,7 +11742,7 @@
       "doc_version_prefix": "v4",
       "page": "upnpav",
       "anchor": "put--api-v4-upnpav-config-",
-      "summary": "Update the UPnPAVConfig",
+      "summary": "Update the UPnP AV configuration",
       "description": "Update the UPnPAVConfig",
       "path_params": [],
       "query_params": [],
@@ -10947,7 +11754,8 @@
       "response_object": "UPnPAVConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "enabled": false
       },
@@ -10955,7 +11763,10 @@
         "type": "object",
         "properties": {
           "enabled": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              false
+            ]
           }
         }
       },
@@ -10976,7 +11787,7 @@
       "doc_version_prefix": "v4",
       "page": "vpn",
       "anchor": "get--api-v4-vpn-",
-      "summary": "Get the list of VPNServer",
+      "summary": "VPN Server List API",
       "description": "Get the list of VPNServer",
       "path_params": [],
       "query_params": [],
@@ -10988,7 +11799,8 @@
       "response_object": "VPNServer",
       "response_kind": "array",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -11028,8 +11840,8 @@
       "doc_version_prefix": "v4",
       "page": "vpn",
       "anchor": "get--api-v4-vpn-connection-",
-      "summary": "Get the list of VPNUser",
-      "description": "Get the list of VPNUser",
+      "summary": "Get the list of connections",
+      "description": "",
       "path_params": [],
       "query_params": [],
       "listed_parameters": [],
@@ -11040,7 +11852,8 @@
       "response_object": "VPNUser",
       "response_kind": "array",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -11070,8 +11883,8 @@
       "doc_version_prefix": "v4",
       "page": "vpn",
       "anchor": "delete--api-v4-vpn-connection-id",
-      "summary": "Deletes the VPNUser",
-      "description": "Deletes the VPNUser",
+      "summary": "Close a given connection",
+      "description": "",
       "path_params": [
         "id"
       ],
@@ -11084,7 +11897,10 @@
       "response_object": "VPNUser",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "pptp-2"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -11101,7 +11917,7 @@
       "doc_version_prefix": "v4",
       "page": "vpn",
       "anchor": "get--api-v4-vpn-download_config-server_name-login",
-      "summary": "Download an OpenVPN configuration file for the given server and login",
+      "summary": "Donwload a user configuration file",
       "description": "Download an OpenVPN configuration file for the given server and login WARNING: each time you download a new configuration file for a particular user, you invalidate previous configuration file emitted for this user",
       "path_params": [
         "server_name",
@@ -11114,7 +11930,8 @@
       "response_object": null,
       "response_kind": "unknown",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -11129,8 +11946,8 @@
       "doc_version_prefix": "v4",
       "page": "vpn",
       "anchor": "get--api-v4-vpn-ip_pool-",
-      "summary": "Gets the VPNUser with the given login",
-      "description": "Gets the VPNUser with the given login",
+      "summary": "Get the VPN server IP pool reservations",
+      "description": "",
       "path_params": [],
       "query_params": [],
       "listed_parameters": [],
@@ -11141,7 +11958,8 @@
       "response_object": "VPNUser",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -11168,8 +11986,8 @@
       "doc_version_prefix": "v4",
       "page": "vpn",
       "anchor": "put--api-v4-vpn-openvpn_routed-config-",
-      "summary": "Update the VPNServerConfig",
-      "description": "Update the VPNServerConfig",
+      "summary": "Update the VPN configuration",
+      "description": "",
       "path_params": [],
       "query_params": [],
       "listed_parameters": [],
@@ -11180,7 +11998,8 @@
       "response_object": "VPNServerConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "conf_openvpn": {
           "cipher": "blowfish"
@@ -11195,7 +12014,12 @@
               "cipher": {
                 "type": "string"
               }
-            }
+            },
+            "examples": [
+              {
+                "cipher": "blowfish"
+              }
+            ]
           }
         }
       },
@@ -11224,8 +12048,8 @@
       "doc_version_prefix": "v4",
       "page": "vpn",
       "anchor": "get--api-v4-vpn-user-",
-      "summary": "Get the list of VPNUser",
-      "description": "Get the list of VPNUser",
+      "summary": "VPN Server User List",
+      "description": "",
       "path_params": [],
       "query_params": [],
       "listed_parameters": [],
@@ -11236,7 +12060,8 @@
       "response_object": "VPNUser",
       "response_kind": "array",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -11265,7 +12090,7 @@
       "doc_version_prefix": "v4",
       "page": "vpn",
       "anchor": "post--api-v4-vpn-user-",
-      "summary": "Creates a new VPNUser .",
+      "summary": "Add a VPN User",
       "description": "Creates a new VPNUser .",
       "path_params": [],
       "query_params": [],
@@ -11277,7 +12102,8 @@
       "response_object": "VPNUser",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "login": "vpnuser01",
         "password": "thisisasecret",
@@ -11287,13 +12113,22 @@
         "type": "object",
         "properties": {
           "login": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "vpnuser01"
+            ]
           },
           "password": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "thisisasecret"
+            ]
           },
           "ip_reservation": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "192.168.27.69"
+            ]
           }
         }
       },
@@ -11316,8 +12151,8 @@
       "doc_version_prefix": "v4",
       "page": "vpn",
       "anchor": "delete--api-v4-vpn-user-login",
-      "summary": "Deletes the VPNUser",
-      "description": "Deletes the VPNUser",
+      "summary": "Delete a VPN User",
+      "description": "",
       "path_params": [
         "login"
       ],
@@ -11330,7 +12165,10 @@
       "response_object": "VPNUser",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "login": "vpnuser01"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -11347,8 +12185,8 @@
       "doc_version_prefix": "v4",
       "page": "vpn",
       "anchor": "get--api-v4-vpn-user-login",
-      "summary": "Gets the VPNUser with the given login",
-      "description": "Gets the VPNUser with the given login",
+      "summary": "Get a VPN user",
+      "description": "",
       "path_params": [
         "login"
       ],
@@ -11361,7 +12199,10 @@
       "response_object": "VPNUser",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "login": "test-1392677633-np"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -11383,7 +12224,7 @@
       "doc_version_prefix": "v4",
       "page": "vpn",
       "anchor": "put--api-v4-vpn-user-login",
-      "summary": "Updates the VPNUser task with the given login",
+      "summary": "Update a VPN User",
       "description": "Updates the VPNUser task with the given login",
       "path_params": [
         "login"
@@ -11397,7 +12238,10 @@
       "response_object": "VPNUser",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "login": "test-1392677633-np"
+      },
       "example_request": {
         "password": "donttellanyone"
       },
@@ -11405,7 +12249,10 @@
         "type": "object",
         "properties": {
           "password": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "donttellanyone"
+            ]
           }
         }
       },
@@ -11428,7 +12275,7 @@
       "doc_version_prefix": "v4",
       "page": "vpn",
       "anchor": "get--api-v4-vpn-vpn_id-config-",
-      "summary": "Get the VPNServerConfig",
+      "summary": "Get a VPN config",
       "description": "Get the VPNServerConfig",
       "path_params": [
         "vpn_id"
@@ -11442,7 +12289,10 @@
       "response_object": "VPNServerConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "vpn_id": "openvpn_routed"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -11470,7 +12320,7 @@
       "doc_version_prefix": "v4",
       "page": "vpn_client",
       "anchor": "get--api-v4-vpn_client-config-",
-      "summary": "Get the list of VPNClientConfig",
+      "summary": "Get VPN Client configuration list",
       "description": "Get the list of VPNClientConfig",
       "path_params": [],
       "query_params": [],
@@ -11482,7 +12332,8 @@
       "response_object": "VPNClientConfig",
       "response_kind": "array",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -11537,7 +12388,7 @@
       "doc_version_prefix": "v4",
       "page": "vpn_client",
       "anchor": "post--api-v4-vpn_client-config-",
-      "summary": "Creates a new VPNClientConfig .",
+      "summary": "Add a VPN client configuration",
       "description": "Creates a new VPNClientConfig .",
       "path_params": [],
       "query_params": [],
@@ -11549,7 +12400,8 @@
       "response_object": "VPNClientConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "type": "pptp",
         "description": "test pptp",
@@ -11568,13 +12420,22 @@
         "type": "object",
         "properties": {
           "type": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "pptp"
+            ]
           },
           "description": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "test pptp"
+            ]
           },
           "active": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              false
+            ]
           },
           "conf_pptp": {
             "type": "object",
@@ -11599,7 +12460,18 @@
                   }
                 }
               }
-            }
+            },
+            "examples": [
+              {
+                "mppe": "require",
+                "username": "fbxtest",
+                "password": "",
+                "remote_host": "test.example.org",
+                "allowed_auth": {
+                  "mschapv2": true
+                }
+              }
+            ]
           }
         }
       },
@@ -11636,7 +12508,7 @@
       "doc_version_prefix": "v4",
       "page": "vpn_client",
       "anchor": "delete--api-v4-vpn_client-config-id",
-      "summary": "Deletes the VPNClientConfig",
+      "summary": "Delete a VPN client Configuration",
       "description": "Deletes the VPNClientConfig",
       "path_params": [
         "id"
@@ -11650,7 +12522,10 @@
       "response_object": "VPNClientConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "vpn2"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -11667,7 +12542,7 @@
       "doc_version_prefix": "v4",
       "page": "vpn_client",
       "anchor": "get--api-v4-vpn_client-config-id",
-      "summary": "Get the VPNClientConfig",
+      "summary": "Get a VPN client config",
       "description": "Get the VPNClientConfig",
       "path_params": [
         "id"
@@ -11681,7 +12556,10 @@
       "response_object": "VPNClientConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "vpn0"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -11716,8 +12594,8 @@
       "doc_version_prefix": "v4",
       "page": "vpn_client",
       "anchor": "put--api-v4-vpn_client-config-id",
-      "summary": "Update the VPNServerConfig",
-      "description": "Update the VPNServerConfig",
+      "summary": "Update the VPN client configuration",
+      "description": "",
       "path_params": [
         "id"
       ],
@@ -11730,7 +12608,10 @@
       "response_object": "VPNServerConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "vpn0"
+      },
       "example_request": {
         "active": false
       },
@@ -11738,7 +12619,10 @@
         "type": "object",
         "properties": {
           "active": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              false
+            ]
           }
         }
       },
@@ -11774,7 +12658,7 @@
       "doc_version_prefix": "v4",
       "page": "vpn_client",
       "anchor": "get--api-v4-vpn_client-log",
-      "summary": "",
+      "summary": "Get the VPN client logs",
       "description": "",
       "path_params": [],
       "query_params": [],
@@ -11786,7 +12670,8 @@
       "response_inferred_schema": {
         "type": "string"
       },
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -11804,7 +12689,7 @@
       "doc_version_prefix": "v4",
       "page": "vpn_client",
       "anchor": "get--api-v4-vpn_client-status",
-      "summary": "Get the VPNClientStatus",
+      "summary": "Get the VPN client status",
       "description": "Get the VPNClientStatus",
       "path_params": [],
       "query_params": [],
@@ -11816,7 +12701,8 @@
       "response_object": "VPNClientStatus",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -11873,7 +12759,7 @@
       "doc_version_prefix": "v2",
       "page": "wifi",
       "anchor": "get--api-v2-wifi-ap-",
-      "summary": "Get the list of Freebox Access Points WifiAp",
+      "summary": "Get the ap list",
       "description": "Get the list of Freebox Access Points WifiAp",
       "path_params": [],
       "query_params": [],
@@ -11885,7 +12771,8 @@
       "response_object": "WifiAp",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -11900,7 +12787,7 @@
       "doc_version_prefix": "v2",
       "page": "wifi",
       "anchor": "get--api-v2-wifi-ap-id",
-      "summary": "Get the WifiAp with the requested id",
+      "summary": "Get a particular AP",
       "description": "Get the WifiAp with the requested id",
       "path_params": [
         "id"
@@ -11914,7 +12801,10 @@
       "response_object": "WifiAp",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "0"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -11929,8 +12819,8 @@
       "doc_version_prefix": "v2",
       "page": "wifi",
       "anchor": "put--api-v2-wifi-ap-id",
-      "summary": "Update the WifiAp",
-      "description": "Update the WifiAp",
+      "summary": "Update an AP",
+      "description": "",
       "path_params": [
         "id"
       ],
@@ -11943,7 +12833,10 @@
       "response_object": "WifiAp",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "0"
+      },
       "example_request": {
         "config": {
           "channel_width": "20",
@@ -11977,7 +12870,17 @@
               "secondary_channel": {
                 "type": "integer"
               }
-            }
+            },
+            "examples": [
+              {
+                "channel_width": "20",
+                "ht": {
+                  "ht_enabled": false
+                },
+                "primary_channel": 0,
+                "secondary_channel": 0
+              }
+            ]
           }
         }
       },
@@ -11993,7 +12896,7 @@
       "doc_version_prefix": "v2",
       "page": "wifi",
       "anchor": "get--api-v2-wifi-ap-id-allowed_channel_comb",
-      "summary": "Get the WifiAllowedComb for the given ap id",
+      "summary": "Wi-Fi AP allowed channels",
       "description": "Get the WifiAllowedComb for the given ap id",
       "path_params": [
         "id"
@@ -12007,7 +12910,10 @@
       "response_object": "WifiAllowedComb",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "0"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -12022,8 +12928,8 @@
       "doc_version_prefix": "v2",
       "page": "wifi",
       "anchor": "get--api-v2-wifi-ap-id-channel_usage-",
-      "summary": "Get the list of WifiChannelUsage for the given AP",
-      "description": "Get the list of WifiChannelUsage for the given AP",
+      "summary": "List Wi-Fi channels usage",
+      "description": "",
       "path_params": [
         "id"
       ],
@@ -12036,7 +12942,10 @@
       "response_object": "WifiChannelUsage",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "0"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -12051,7 +12960,7 @@
       "doc_version_prefix": "v2",
       "page": "wifi",
       "anchor": "get--api-v2-wifi-ap-id-neighbors-",
-      "summary": "Get the list of WifiNeighbor seen by the AP",
+      "summary": "List AP neighbors",
       "description": "Get the list of WifiNeighbor seen by the AP",
       "path_params": [
         "id"
@@ -12065,7 +12974,10 @@
       "response_object": "WifiNeighbor",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "0"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -12080,7 +12992,7 @@
       "doc_version_prefix": "v2",
       "page": "wifi",
       "anchor": "post--api-v2-wifi-ap-id-neighbors-scan",
-      "summary": "Launch a wifi scan on given ap",
+      "summary": "Refresh radar informations",
       "description": "Launch a wifi scan on given ap",
       "path_params": [
         "id"
@@ -12092,7 +13004,10 @@
       "response_object": null,
       "response_kind": "none",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "0"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -12109,7 +13024,7 @@
       "doc_version_prefix": "v2",
       "page": "wifi",
       "anchor": "get--api-v2-wifi-ap-id-stations-",
-      "summary": "Get the list of WifiStation associated to the AP",
+      "summary": "Get Wi-Fi Stations List",
       "description": "Get the list of WifiStation associated to the AP",
       "path_params": [
         "id"
@@ -12123,7 +13038,10 @@
       "response_object": "WifiStation",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "0"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -12138,7 +13056,7 @@
       "doc_version_prefix": "v2",
       "page": "wifi",
       "anchor": "get--api-v2-wifi-bss-",
-      "summary": "Get the list of Freebox Access Points WifiBss",
+      "summary": "Get the bss list",
       "description": "Get the list of Freebox Access Points WifiBss",
       "path_params": [],
       "query_params": [],
@@ -12150,7 +13068,8 @@
       "response_object": "WifiBss",
       "response_kind": "array",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -12207,7 +13126,7 @@
       "doc_version_prefix": "v2",
       "page": "wifi",
       "anchor": "get--api-v2-wifi-bss-id",
-      "summary": "Get the WifiBss with the requested id",
+      "summary": "Get a particular BSS",
       "description": "Get the WifiBss with the requested id",
       "path_params": [
         "id"
@@ -12221,7 +13140,10 @@
       "response_object": "WifiBss",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "id": "00:24:D4:AA:BB:CC"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -12257,8 +13179,8 @@
       "doc_version_prefix": "v2",
       "page": "wifi",
       "anchor": "put--api-v2-wifi-bss-id",
-      "summary": "Update the WifiAp",
-      "description": "Update the WifiAp",
+      "summary": "Update an BSS",
+      "description": "",
       "path_params": [
         "id"
       ],
@@ -12267,11 +13189,12 @@
       "referenced_objects": [
         "WifiAp"
       ],
-      "request_object": "WifiAp",
+      "request_object": "WifiBss",
       "response_object": "WifiAp",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "config": {
           "key": "c'était trop facile"
@@ -12286,7 +13209,12 @@
               "key": {
                 "type": "string"
               }
-            }
+            },
+            "examples": [
+              {
+                "key": "c'était trop facile"
+              }
+            ]
           }
         }
       },
@@ -12323,7 +13251,7 @@
       "doc_version_prefix": "v2",
       "page": "wifi",
       "anchor": "get--api-v2-wifi-config-",
-      "summary": "Get the WifiGlobalConfig",
+      "summary": "Get the current Wi-Fi global configuration",
       "description": "Get the WifiGlobalConfig",
       "path_params": [],
       "query_params": [],
@@ -12335,7 +13263,8 @@
       "response_object": "WifiGlobalConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -12356,7 +13285,7 @@
       "doc_version_prefix": "v2",
       "page": "wifi",
       "anchor": "put--api-v2-wifi-config-",
-      "summary": "Update the WifiGlobalConfig",
+      "summary": "Update the Wi-Fi global configuration",
       "description": "Update the WifiGlobalConfig",
       "path_params": [],
       "query_params": [],
@@ -12368,7 +13297,8 @@
       "response_object": "WifiGlobalConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "enabled": false
       },
@@ -12376,7 +13306,10 @@
         "type": "object",
         "properties": {
           "enabled": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              false
+            ]
           }
         }
       },
@@ -12398,19 +13331,20 @@
       "doc_version_prefix": "v2",
       "page": "wifi",
       "anchor": "post--api-v2-wifi-config-reset-",
-      "summary": "Crate a new the WifiMacFilter",
-      "description": "Crate a new the WifiMacFilter",
+      "summary": "Wifi Config reset",
+      "description": "",
       "path_params": [],
       "query_params": [],
       "listed_parameters": [],
       "referenced_objects": [
         "WifiMacFilter"
       ],
-      "request_object": "WifiMacFilter",
+      "request_object": null,
       "response_object": "WifiMacFilter",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -12427,7 +13361,7 @@
       "doc_version_prefix": "v2",
       "page": "wifi",
       "anchor": "get--api-v2-wifi-mac_filter-",
-      "summary": "Get the list of WifiMacFilter",
+      "summary": "Get the MAC filter list",
       "description": "Get the list of WifiMacFilter",
       "path_params": [],
       "query_params": [],
@@ -12439,7 +13373,8 @@
       "response_object": "WifiMacFilter",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -12454,8 +13389,8 @@
       "doc_version_prefix": "v2",
       "page": "wifi",
       "anchor": "post--api-v2-wifi-mac_filter-",
-      "summary": "Crate a new the WifiMacFilter",
-      "description": "Crate a new the WifiMacFilter",
+      "summary": "Create a new MAC filter",
+      "description": "",
       "path_params": [],
       "query_params": [],
       "listed_parameters": [],
@@ -12466,7 +13401,8 @@
       "response_object": "WifiMacFilter",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "comment": "filtre de test",
         "type": "blacklist",
@@ -12476,13 +13412,22 @@
         "type": "object",
         "properties": {
           "comment": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "filtre de test"
+            ]
           },
           "type": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "blacklist"
+            ]
           },
           "mac": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "00:07:CB:CB:07:00"
+            ]
           }
         }
       },
@@ -12507,7 +13452,7 @@
       "doc_version_prefix": "v2",
       "page": "wifi",
       "anchor": "delete--api-v2-wifi-mac_filter-filter_id",
-      "summary": "Delete the WifiMacFilter with the given id",
+      "summary": "Delete a MAC filter",
       "description": "Delete the WifiMacFilter with the given id",
       "path_params": [
         "filter_id"
@@ -12521,7 +13466,10 @@
       "response_object": "WifiMacFilter",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "filter_id": "00:07:CB:01:02:03"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -12538,7 +13486,7 @@
       "doc_version_prefix": "v2",
       "page": "wifi",
       "anchor": "get--api-v2-wifi-mac_filter-filter_id",
-      "summary": "Returns the requested WifiMacFilter properties",
+      "summary": "Getting a particular MAC filter",
       "description": "Returns the requested WifiMacFilter properties",
       "path_params": [
         "filter_id"
@@ -12552,7 +13500,10 @@
       "response_object": "WifiMacFilter",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {
+        "filter_id": "00:07:CB:01:02:03"
+      },
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -12576,7 +13527,7 @@
       "doc_version_prefix": "v2",
       "page": "wifi",
       "anchor": "put--api-v2-wifi-mac_filter-filter_id",
-      "summary": "Update a WifiMacFilter properties",
+      "summary": "Updating a MAC filter",
       "description": "Update a WifiMacFilter properties",
       "path_params": [
         "filter_id"
@@ -12590,7 +13541,8 @@
       "response_object": "WifiMacFilter",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "comment": "filtre de test",
         "type": "blacklist"
@@ -12599,10 +13551,16 @@
         "type": "object",
         "properties": {
           "comment": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "filtre de test"
+            ]
           },
           "type": {
-            "type": "string"
+            "type": "string",
+            "examples": [
+              "blacklist"
+            ]
           }
         }
       },
@@ -12627,8 +13585,8 @@
       "doc_version_prefix": "v2",
       "page": "wifi",
       "anchor": "get--api-v2-wifi-planning-",
-      "summary": "Get the list of WifiChannelUsage for the given AP",
-      "description": "Get the list of WifiChannelUsage for the given AP",
+      "summary": "Get Wi-Fi Planning",
+      "description": "",
       "path_params": [],
       "query_params": [],
       "listed_parameters": [],
@@ -12639,7 +13597,8 @@
       "response_object": "WifiChannelUsage",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": null,
       "example_request_schema": null,
       "example_request_form": false,
@@ -12654,8 +13613,8 @@
       "doc_version_prefix": "v2",
       "page": "wifi",
       "anchor": "put--api-v2-wifi-planning-",
-      "summary": "Get the list of WifiChannelUsage for the given AP",
-      "description": "Get the list of WifiChannelUsage for the given AP",
+      "summary": "Update Wi-Fi Planning",
+      "description": "",
       "path_params": [],
       "query_params": [],
       "listed_parameters": [],
@@ -12666,7 +13625,8 @@
       "response_object": "WifiChannelUsage",
       "response_kind": "object",
       "response_inferred_schema": null,
-      "templated_alternatives": [],
+      "templated_alternatives": {},
+      "path_examples": {},
       "example_request": {
         "use_planning": true
       },
@@ -12674,7 +13634,10 @@
         "type": "object",
         "properties": {
           "use_planning": {
-            "type": "boolean"
+            "type": "boolean",
+            "examples": [
+              true
+            ]
           }
         }
       },
@@ -16335,7 +17298,7 @@
             "raw": "string",
             "json_type": "string"
           },
-          "description": "",
+          "description": "file download priority inside the download task",
           "readonly": false,
           "writeonly": false,
           "optional": false,
@@ -17848,7 +18811,7 @@
             "raw": "enum",
             "json_type": "string"
           },
-          "description": "",
+          "description": "Freeplug network role",
           "readonly": true,
           "writeonly": false,
           "optional": false,
@@ -19284,7 +20247,7 @@
             "raw": "string",
             "json_type": "string"
           },
-          "description": "",
+          "description": "Type of layer 2 address",
           "readonly": true,
           "writeonly": false,
           "optional": false,
@@ -20836,7 +21799,7 @@
           "optional": false,
           "enum": [
             {
-              "value": "‘’ (empty string)",
+              "value": "",
               "description": "auto"
             },
             {
@@ -21241,7 +22204,7 @@
           "optional": false,
           "enum": [
             {
-              "value": "‘’ (empty string)",
+              "value": "",
               "description": "auto"
             },
             {
@@ -24857,7 +25820,7 @@
             "raw": "int",
             "json_type": "integer"
           },
-          "description": "effective channel width (in MHz) primary_channel int Read-only ¶ effective primary channel secondary_channel int Read-only ¶ effective secondary channel dfs_cac_remaining_time int Read-only ¶ time left in dfs state",
+          "description": "effective channel width (in MHz)",
           "readonly": true,
           "writeonly": false,
           "optional": false,
@@ -25647,7 +26610,7 @@
             "raw": "int",
             "json_type": "integer"
           },
-          "description": "number of stations for this bss authorized_sta_count int Read-only ¶ number of authenticated stations for this bss is_main_bss bool Read-only ¶ if bss is main bs, its configuration will be reused for other bss with attribute use_default_config set as true. This can be used to apply the same configuration to 2 bss on 2 AP operating on different wifi bands.",
+          "description": "number of stations for this bss",
           "readonly": true,
           "writeonly": false,
           "optional": false,
@@ -25706,40 +26669,11 @@
             "raw": "bool",
             "json_type": "boolean"
           },
-          "description": "",
+          "description": "if true, share the configuration with the main bss",
           "readonly": false,
           "writeonly": false,
           "optional": false,
-          "enum": [
-            {
-              "value": "wep",
-              "description": "wep (should not use)"
-            },
-            {
-              "value": "wpa_psk_auto",
-              "description": "wpa/psk auto"
-            },
-            {
-              "value": "wpa_psk_tkip",
-              "description": "wpa/psk tkip"
-            },
-            {
-              "value": "wpa_psk_ccmp",
-              "description": "wpa/psk ccmp"
-            },
-            {
-              "value": "wpa2_psk_auto",
-              "description": "wpa2/psk auto"
-            },
-            {
-              "value": "wpa2_psk_tkip",
-              "description": "wpa2/psk tkip"
-            },
-            {
-              "value": "wpa2_psk_ccmp",
-              "description": "wpa2/psk ccmp"
-            }
-          ]
+          "enum": []
         },
         {
           "name": "ssid",

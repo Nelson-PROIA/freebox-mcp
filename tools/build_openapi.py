@@ -20,6 +20,7 @@ Design notes
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 from typing import Any
 
@@ -31,6 +32,7 @@ from .common import (
     read_json,
     write_json,
 )
+from .parse import operation_id
 
 
 def _ref(name: str) -> dict:
@@ -73,15 +75,19 @@ def property_schema(prop: dict, known: set[str]) -> dict:
         desc_parts.append(prop["description"])
     if prop.get("enum"):
         values = [e["value"] for e in prop["enum"]]
+        is_container = sch.get("type") in ("array", "object")
         if sch.get("type") == "integer" and all(v.lstrip("-").isdigit() for v in values):
             sch["enum"] = [int(v) for v in values]
-        else:
+        elif not is_container:
             sch["enum"] = values
-        labelled = [
-            f"`{e['value']}`: {e['description']}" for e in prop["enum"] if e.get("description")
+        meanings = {e["value"] or '""': e.get("description") for e in prop["enum"]}
+        explained = [
+            f"`{value}`: {meaning}" if meaning else f"`{value}`"
+            for value, meaning in meanings.items()
+            if meaning or is_container
         ]
-        if labelled:
-            desc_parts.append("Values: " + "; ".join(labelled))
+        if explained:
+            desc_parts.append("Values: " + "; ".join(explained))
     if desc_parts:
         existing = sch.pop("description", None)
         if existing:
@@ -169,26 +175,22 @@ def request_schema(op: dict, ir: dict) -> dict | None:
     if op.get("example_request_form"):
         listed = {name: url_encoded(value) for name, value in listed.items()}
     sent = example.get("properties", {})
+    inputs: dict[str, dict] = {**sent, **listed}
+    for name in sent.keys() & listed.keys():
+        if sent[name].get("type") == listed[name].get("type"):
+            inputs[name] = {**sent[name], **listed[name]}
     if op.get("request_object") in known:
         added = {
-            name: {
-                key: value
-                for key, value in documented.get(name, listed.get(name, inferred)).items()
-                if key != "readOnly"
-            }
-            for name, inferred in sent.items()
-            if name not in documented or "readOnly" in documented[name]
+            name: {k: v for k, v in documented.get(name, shown).items() if k != "readOnly"}
+            for name, shown in inputs.items()
+            if name not in documented or (name in sent and "readOnly" in documented[name])
         }
         if not added:
             return _ref(op["request_object"])
         return {"type": "object", "properties": {**documented, **added}}
     if not example and not listed:
         return None
-    return {
-        "type": "object",
-        "properties": {**sent, **listed},
-        "additionalProperties": True,
-    }
+    return {"type": "object", "properties": inputs, "additionalProperties": True}
 
 
 def operation_object(op: dict, ir: dict) -> dict:
@@ -202,9 +204,10 @@ def operation_object(op: dict, ir: dict) -> dict:
         seen_params.add(name)
         # The docs don't state path-param types; a URL segment is a string. We don't
         # guess (e.g. "id" -> integer) — that would be inventing data Free didn't give.
-        parameters.append(
-            {"name": name, "in": "path", "required": True, "schema": {"type": "string"}}
-        )
+        value: dict[str, Any] = {"type": "string"}
+        if name in op.get("path_examples", {}):
+            value["examples"] = [op["path_examples"][name]]
+        parameters.append({"name": name, "in": "path", "required": True, "schema": value})
     for name in op.get("query_params", []):
         if name in seen_params:
             continue
@@ -213,7 +216,7 @@ def operation_object(op: dict, ir: dict) -> dict:
             {"name": name, "in": "query", "required": False, "schema": {"type": "string"}}
         )
 
-    request_body = None
+    request_body: dict[str, Any] | None = None
     takes_body = op["method"] in ("post", "put")
     schema = request_schema(op, ir) if takes_body else None
     if schema is not None:
@@ -256,7 +259,8 @@ def operation_object(op: dict, ir: dict) -> dict:
 
     summary = op.get("summary") or op["operation_id"]
     err_codes = section.get("error_codes", [])
-    desc_parts = [op.get("description") or ""]
+    prose = op.get("description") or ""
+    desc_parts = [prose] if prose.lower().startswith(summary.lower()) else [summary, prose]
     if err_codes:
         desc_parts.append("Error codes: " + ", ".join(f"`{e['code']}`" for e in err_codes[:30]))
 
@@ -283,20 +287,46 @@ def operation_object(op: dict, ir: dict) -> dict:
     return obj
 
 
+def object_for(word: str, documented: str | None, schemas: dict) -> str | None:
+    """The object one alternative works with, e.g. ContactEmail for ``emails``.
+
+    Free documents such operations once, with the object of the first alternative.
+    """
+    family = re.sub(r"[A-Z][a-z]*$", "", documented or "")
+    for other in schemas if family else ():
+        kind = other.removeprefix(family)
+        if kind not in ("", other) and word.lower().startswith(kind.lower()):
+            return other
+    return documented
+
+
+def alternatives(op: dict, ir: dict) -> list[dict]:
+    """One operation for each path that Free documents as one, e.g. ``[number,address]/{id}``."""
+    paths = op.get("templated_alternatives")
+    if not paths:
+        return [op]
+    first = next(iter(paths.values()))
+    found = []
+    for path, word in paths.items():
+        one = {**op, "path": path, "operation_id": operation_id(op["method"], path)}
+        for role in ("request_object", "response_object"):
+            one[role] = object_for(word, op.get(role), ir["schemas"])
+            for text in ("summary", "description") if one[role] else ():
+                one[text] = one[text].replace(op[role], one[role])
+        for text in ("summary", "description"):
+            one[text] = re.sub(rf"\b{re.escape(first)}\b", word, one[text])
+        if one["request_object"] != op.get("request_object"):
+            one["example_request"] = one["example_request_schema"] = None
+        found.append(one)
+    return found
+
+
 def expand_paths(ir: dict) -> dict:
     paths: dict[str, Any] = {}
-    for op in ir["operations"]:
-        targets = op.get("templated_alternatives") or [op["path"]]
-        for raw_path in targets:
-            path = "/" + raw_path.lstrip("/")
-            opobj = operation_object(op, ir)
-            if len(targets) > 1:
-                suffix = raw_path.strip("/").split("/")[0]
-                opobj = dict(opobj)
-                opobj["operationId"] = (
-                    f"{op['method']}_{suffix}_{op['operation_id'].split('_', 1)[-1]}"
-                )
-            paths.setdefault(path, {})[op["method"]] = opobj
+    for documented in ir["operations"]:
+        for op in alternatives(documented, ir):
+            path = "/" + op["path"].lstrip("/")
+            paths.setdefault(path, {})[op["method"]] = operation_object(op, ir)
     return paths
 
 

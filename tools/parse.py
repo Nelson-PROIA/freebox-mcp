@@ -12,9 +12,9 @@ from __future__ import annotations
 
 import json
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass, field
-from urllib.parse import parse_qsl
+from urllib.parse import parse_qsl, unquote
 
 from bs4 import BeautifulSoup, Tag
 
@@ -50,7 +50,9 @@ _RST_OBJ = re.compile(r":json:object:`(\w+)`")
 _FIXED_ARRAY = re.compile(r"^(.*?)\[(\d+)\]$")
 _OPEN_ARRAY = re.compile(r"^(.*?)\[\]$")
 _STRING = r'"(?:\\.|[^"\\])*"'
-_REQUEST_LINE = re.compile(r"^(?:GET|POST|PUT|PATCH|DELETE) \S+ HTTP/\d")
+_REQUEST_LINE = re.compile(r"^(?:GET|POST|PUT|PATCH|DELETE) (\S+) HTTP/\d")
+_HEADING = re.compile(r"^h[1-6]$")
+_EMPTY_QUOTES = re.compile(r"^(?:\u2018\u2019|\u201c\u201d|\"\"|'')(?=\s|$).*")
 
 
 @dataclass
@@ -123,7 +125,9 @@ class Operation:
     #   object | array | primitive | none | unknown
     response_kind: str = "unknown"
     response_inferred_schema: dict | None = None
-    templated_alternatives: list[str] = field(default_factory=list)
+    # Path of each alternative -> the word it stands for, e.g. "email/{id}" -> "email".
+    templated_alternatives: dict[str, str] = field(default_factory=dict)
+    path_examples: dict[str, str] = field(default_factory=dict)
     example_request: object = None
     example_request_schema: dict | None = None
     example_request_form: bool = False
@@ -139,6 +143,18 @@ def _clean_text(node: Tag | None) -> str:
         return ""
     txt = node.get_text(" ", strip=True)
     return re.sub(r"\s+", " ", txt).strip()
+
+
+def _own_text(dd: Tag) -> str:
+    """The text of a property, without the properties and tables nested under it."""
+    nested = ("dl", "table")
+    own = [el for el in dd.children if not (isinstance(el, Tag) and el.name in nested)]
+    return re.sub(r"\s+", " ", " ".join(el.get_text(" ", strip=True) for el in own)).strip()
+
+
+def _linked_name(link: Tag) -> str:
+    """The object a link points at: the part of its address after the ``#``."""
+    return str(link.get("href") or "").partition("#")[2]
 
 
 def operation_id(method: str, path: str) -> str:
@@ -158,6 +174,26 @@ def strip_version(path_doc: str) -> tuple[str, str | None]:
 
 def path_param_names(path: str) -> list[str]:
     return re.findall(r"\{([^}]+)\}", path)
+
+
+def path_alternatives(path: str) -> dict[str, str]:
+    """The paths that Free documents as one, e.g. ``[number,address]/{id}``, and their words."""
+    choice = re.search(r"\[([^\]]+[,|][^\]]+)\]", path)
+    if not choice:
+        return {}
+    words = [word.strip() for word in re.split(r"[,|]", choice.group(1))]
+    return {path.replace(choice.group(0), word): word for word in words}
+
+
+def path_examples(path: str, targets: list[str]) -> dict[str, str]:
+    """What an example request puts in place of each ``{name}``, if it really is for this path."""
+    shape = re.sub(r"\\\{\w+\\\}", "([^/]+)", re.escape(path.strip("/")))
+    for target in targets:
+        shown = strip_version(target)[0].partition("?")[0].strip("/")
+        if found := re.fullmatch(shape, shown):
+            values = [unquote(value) for value in found.groups()]
+            return dict(zip(path_param_names(path), values, strict=True))
+    return {}
 
 
 def infer_schema(value: object, depth: int = 0) -> dict:
@@ -182,6 +218,19 @@ def infer_schema(value: object, depth: int = 0) -> dict:
         props = {k: infer_schema(v, depth + 1) for k, v in value.items()}
         return {"type": "object", "properties": props}
     return {}
+
+
+def infer_inputs(body: object) -> dict:
+    """The same for a request example, in which every field keeps the value that Free shows.
+
+    It is often the only place where the documentation tells what a value looks like, for
+    instance that the path of a file is written in base64.
+    """
+    schema = infer_schema(body)
+    for name, value in body.items() if isinstance(body, dict) else ():
+        if value not in ("", [], {}, None):
+            schema["properties"][name]["examples"] = [value]
+    return schema
 
 
 # --------------------------------------------------------------------------- #
@@ -228,9 +277,7 @@ def parse_property_type(dt: Tag, known_objects: set[str]) -> TypeSpec:
             if el.name == "em" and "property" in cls:
                 continue  # modifier, handled separately below
             if el.name == "a" and "reference" in cls:
-                href = el.get("href", "")
-                frag = href.split("#")[-1] if "#" in href else _clean_text(el)
-                link_refs.append(frag)
+                link_refs.append(_linked_name(el) or _clean_text(el))
                 type_parts.append(el.get_text())
                 continue
             text = el.get_text()
@@ -292,10 +339,11 @@ def _modifiers(dt: Tag) -> tuple[bool, bool, bool]:
 
 
 def _enum_table(dd: Tag | None) -> list[EnumValue]:
+    """The allowed values of a property, from its own table and not from one nested deeper."""
     if dd is None:
         return []
     out: list[EnumValue] = []
-    table = dd.find("table")
+    table = next((table for table in dd.find_all("table") if table.find_parent("dd") is dd), None)
     if not table:
         return out
     for tr in table.select("tbody tr"):
@@ -305,6 +353,7 @@ def _enum_table(dd: Tag | None) -> list[EnumValue]:
         value = _clean_text(cells[0])
         desc = _clean_text(cells[1]) if len(cells) > 1 else ""
         if value:
+            value = _EMPTY_QUOTES.sub("", value)
             out.append(EnumValue(value=value, description=desc))
     return out
 
@@ -321,13 +370,10 @@ def parse_property(dl: Tag, known_objects: set[str]) -> Property:
     )
     readonly, writeonly, optional = _modifiers(dt) if dt else (False, False, False)
     enums = _enum_table(dd)
-    # description = dd text minus any enum table content
     desc = ""
     if dd:
         p = dd.find("p", recursive=False)
-        desc = _clean_text(p) if p else ""
-        if not desc and not enums:
-            desc = _clean_text(dd)
+        desc = _clean_text(p) if p else _own_text(dd)
     return Property(
         name=name,
         type=tspec.to_dict(),
@@ -362,7 +408,8 @@ def extract_error_codes(soup: BeautifulSoup) -> list[dict]:
 def parse_object(dl: Tag, page: str, known_objects: set[str]) -> Schema:
     dt = dl.find("dt", recursive=False)
     dd = dl.find("dd", recursive=False)
-    name = dt.get("id") if dt and dt.get("id") else _clean_text(dt.find("code") if dt else None)
+    name = str(dt.get("id") or "") if dt else ""
+    name = name or _clean_text(dt.find("code") if dt else None)
     # Object-level description: a <p> immediately preceding the dl, if any.
     desc = ""
     prev = dl.find_previous_sibling("p")
@@ -442,6 +489,8 @@ class Examples:
     """What the examples of one operation show: every request body, and the first response."""
 
     requests: list[object] = field(default_factory=list)
+    targets: list[str] = field(default_factory=list)
+    has_body: bool = False
     form: bool = False
     response: object = None
     response_raw: str | None = None
@@ -449,6 +498,11 @@ class Examples:
     @property
     def request(self) -> object:
         return self.requests[0] if self.requests else None
+
+    @property
+    def without_body(self) -> bool:
+        """Whether Free shows this request being sent, and shows it empty."""
+        return bool(self.targets) and not self.has_body
 
     @property
     def request_fields(self) -> dict:
@@ -491,12 +545,16 @@ def _example_blocks(dd: Tag) -> Examples:
             continue
         raw = pre.get_text()
         if "highlight-http" in cls:
+            if request_line := _REQUEST_LINE.match(raw.strip()):
+                examples.targets.append(request_line.group(1))
+                examples.has_body |= "\n\n" in raw.strip()
             body, is_form = request_body_in_http(raw)
             if body is not None:
                 examples.requests.append(body)
                 examples.form = examples.form or is_form
         elif "highlight-javascript" in cls or "highlight-json" in cls:
             if mode == "request":
+                examples.has_body = True
                 body = load_example(raw)
                 if body is not None:
                     examples.requests.append(body)
@@ -550,14 +608,17 @@ def object_with_every_field(
 
     Fields are compared by name and by shape. The prose usually links to the object, but some
     operations link to another one in passing, and others follow one described right above them
-    without linking to it. When several have every field, it is the one that also has every
-    field of the answer.
+    without linking to it. So the examples decide when a single object has every field of both
+    the request and its answer. The link does otherwise, if that object has what is sent.
     """
-    if linked and sent.items() <= objects.get(linked, {}).items():
+    if not sent:
         return linked
-    matches = [name for name, fields in objects.items() if sent and sent.items() <= fields.items()]
-    if len(matches) > 1:
-        matches = [name for name in matches if returned.items() <= objects[name].items()]
+    matches = [name for name, fields in objects.items() if sent.items() <= fields.items()]
+    exact = [name for name in matches if returned.items() <= objects[name].items()]
+    if len(exact) == 1:
+        return exact[0]
+    if linked in matches:
+        return linked
     return matches[0] if len(matches) == 1 else None
 
 
@@ -570,7 +631,7 @@ def _referenced_objects(dd: Tag, known_objects: set[str]) -> list[str]:
             if "highlight-http" in cls or "highlight-javascript" in cls:
                 break
             if el.name == "a" and "reference" in cls:
-                frag = el.get("href", "").split("#")[-1]
+                frag = _linked_name(el)
                 if frag in known_objects and frag not in refs:
                     refs.append(frag)
     return refs
@@ -580,7 +641,7 @@ def _all_object_refs(dd: Tag, known_objects: set[str]) -> list[str]:
     """Every documented-object reference anywhere in the dd, in document order."""
     refs: list[str] = []
     for a in dd.find_all("a", class_="reference"):
-        frag = a.get("href", "").split("#")[-1]
+        frag = _linked_name(a)
         if frag in known_objects and frag not in refs:
             refs.append(frag)
     return refs
@@ -654,13 +715,11 @@ def parse_operation(
                 prose.append(t)
         summary = prose[0] if prose else ""
         description = " ".join(prose).strip()
+    # The heading right above says what the operation does. The prose is often missing, and
+    # sometimes copied from another operation.
+    heading = _clean_text(dt.find_previous(_HEADING)).rstrip("\u00b6").strip()
+    summary = heading or summary
     examples = _example_blocks(dd) if dd else Examples()
-
-    # Templated multi-endpoint paths e.g. /api/v4/[number,address,url,email]/
-    alts: list[str] = []
-    m = re.search(r"\[([^\]]+)\]", path)
-    if m and "," in m.group(1):
-        alts = [path.replace(m.group(0), opt.strip()) for opt in m.group(1).split(",")]
 
     method = inv_op.method
     all_refs = _all_object_refs(dd, known_objects) if dd else []
@@ -671,7 +730,7 @@ def parse_operation(
     # A list of parameters says everything the request takes. Without one, the linked object is
     # still the best description when an example sends a field that it lacks.
     request_object = None
-    if method in ("put", "post"):
+    if method in ("put", "post") and (listed or not examples.without_body):
         linked = refs[0] if refs else None
         described = {
             name: fields
@@ -705,10 +764,11 @@ def parse_operation(
         response_object=response_object,
         response_kind=kind,
         response_inferred_schema=inferred,
-        templated_alternatives=alts,
+        templated_alternatives=path_alternatives(path),
+        path_examples=path_examples(path, examples.targets),
         example_request=examples.request,
         example_request_schema=(
-            infer_schema(examples.request_fields or examples.request) if examples.requests else None
+            infer_inputs(examples.request_fields or examples.request) if examples.requests else None
         ),
         example_request_form=examples.form,
         example_response=examples.response,
@@ -796,6 +856,13 @@ def build_ir(inv: Inventory) -> dict:
                 continue
             operations.append(asdict(parse_operation(dt, inv_op, known_objects, objects_by_page)))
 
+    # A sentence found under several operations was copied from one to the others, and is wrong
+    # for all but one of them ("Update the current LanConfig" for the DMZ). Their headings are right.
+    copies = Counter(op["description"].rstrip(".") for op in operations)
+    for op in operations:
+        if copies[op["description"].rstrip(".")] > 1:
+            op["description"] = ""
+
     operations.sort(key=lambda o: (o["page"], o["path"], o["method"]))
     return {
         "doc_version": inv.version,
@@ -816,8 +883,6 @@ def main() -> int:
     inv = load_inventory()
     ir = build_ir(inv)
     write_json(IR_PATH, ir)
-
-    from collections import Counter
 
     print(f"doc_version={ir['doc_version']}")
     print(f"operations: parsed={ir['counts']['operations']} inventory={len(inv.operations)}")
