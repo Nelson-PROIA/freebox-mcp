@@ -2,19 +2,25 @@
 
 The box advertises itself at ``http://mafreebox.freebox.fr/api_version``. From
 that we learn the API major version and the remote-access domain. We then pick
-the best transport: verified HTTPS when reachable, else LAN HTTP.
+the best transport: verified HTTPS when reachable, else LAN HTTP. A certificate
+that fails verification is an error, never a reason to drop to plain HTTP: that
+is what an interception looks like, and it would expose the session token.
 """
 
 from __future__ import annotations
 
 import logging
+import ssl
 from dataclasses import dataclass
 
 import httpx
 
+from .auth import FreeboxError
 from .config import Settings
 
 log = logging.getLogger("freebox_mcp.discovery")
+
+LAN_URL = "http://mafreebox.freebox.fr"
 
 
 @dataclass(frozen=True)
@@ -82,9 +88,26 @@ def _https_reachable(base: str, prefix: str, settings: Settings) -> bool:
             timeout=settings.https_probe_timeout,
         )
         return r.status_code < 500
-    except Exception as exc:  # noqa: BLE001
+    except httpx.HTTPError as exc:
+        problem = _certificate_problem(exc)
+        if problem:
+            raise FreeboxError(
+                f"The certificate of {base} could not be verified ({problem.verify_message}), so "
+                "freebox-mcp will not send anything over unencrypted HTTP instead. If you accept "
+                "that risk on your own network, set FREEBOX_TRANSPORT=http.",
+                "untrusted_certificate",
+            ) from exc
         log.debug("HTTPS probe failed for %s: %r", base, exc)
         return False
+
+
+def _certificate_problem(error: BaseException | None) -> ssl.SSLCertVerificationError | None:
+    """The certificate failure behind a connection error, if that is what it was."""
+    while error is not None:
+        if isinstance(error, ssl.SSLCertVerificationError):
+            return error
+        error = error.__cause__ or error.__context__
+    return None
 
 
 def choose_endpoint(settings: Settings, discovery: Discovery | None = None) -> Endpoint:
@@ -101,13 +124,14 @@ def choose_endpoint(settings: Settings, discovery: Discovery | None = None) -> E
         if discovery.api_domain and discovery.https_port
         else None
     )
-    http_base = "http://mafreebox.freebox.fr"
-
     if settings.transport == "http":
-        return Endpoint(http_base, False, prefix, discovery)
+        return Endpoint(LAN_URL, False, prefix, discovery)
     if settings.transport == "https":
         if not https_base:
-            raise RuntimeError("HTTPS transport forced but box advertises no api_domain/https_port")
+            raise FreeboxError(
+                "HTTPS transport forced but box advertises no api_domain/https_port",
+                "https_unavailable",
+            )
         return Endpoint(https_base, True, prefix, discovery)
 
     # auto: prefer verified HTTPS, fall back to LAN HTTP
@@ -116,6 +140,6 @@ def choose_endpoint(settings: Settings, discovery: Discovery | None = None) -> E
     log.warning(
         "Using LAN HTTP transport (%s): the session token transits the local network in "
         "cleartext. Enable Freebox remote HTTPS access or set FREEBOX_API_BASE_URL for TLS.",
-        http_base,
+        LAN_URL,
     )
-    return Endpoint(http_base, False, prefix, discovery)
+    return Endpoint(LAN_URL, False, prefix, discovery)

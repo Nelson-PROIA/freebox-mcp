@@ -16,41 +16,13 @@ live in the CLI (`freebox-mcp authorize`), not as injected tools.
 
 from __future__ import annotations
 
-import logging
-
 from fastmcp import FastMCP
 from fastmcp.server.providers.openapi import MCPType, RouteMap
 
-from .auth import TokenStore
-from .client import build_client, build_session_manager
+from .client import build_client
 from .config import Settings, load_settings
-from .discovery import Discovery, Endpoint, choose_endpoint
+from .credentials import open_store
 from .spec import load_spec
-
-log = logging.getLogger("freebox_mcp.server")
-
-_DEFAULT_DISCOVERY = Discovery(
-    api_domain=None,
-    https_port=None,
-    https_available=False,
-    api_base_url="/api/",
-    api_version="8.0",
-    box_model_name=None,
-    uid=None,
-)
-
-
-def _resolve_endpoint(settings: Settings) -> Endpoint:
-    try:
-        return choose_endpoint(settings)
-    except Exception as exc:  # noqa: BLE001
-        log.warning("Freebox discovery failed (%r); defaulting to LAN HTTP.", exc)
-        return Endpoint(
-            base_url="http://mafreebox.freebox.fr",
-            secure=False,
-            api_path_prefix=_DEFAULT_DISCOVERY.api_path_prefix,
-            discovery=_DEFAULT_DISCOVERY,
-        )
 
 
 def _route_maps(settings: Settings) -> list[RouteMap]:
@@ -73,12 +45,10 @@ def _route_maps(settings: Settings) -> list[RouteMap]:
 
 
 def create_server(settings: Settings | None = None) -> FastMCP:
+    """Build the server. Nothing contacts the box yet: the first tool call finds it."""
     settings = settings or load_settings()
     spec = load_spec()
-    store = TokenStore(settings.credentials_path)
-    endpoint = _resolve_endpoint(settings)
-    session = build_session_manager(settings, endpoint, store)
-    client = build_client(settings, endpoint, session)
+    client, _ = build_client(settings, open_store(settings))
 
     # The tool surface is the verbatim output of the generator — nothing added,
     # nothing edited afterwards.

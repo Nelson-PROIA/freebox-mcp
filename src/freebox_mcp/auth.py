@@ -9,8 +9,8 @@ Flow (https://dev.freebox.fr/sdk/os/login/):
   5. POST /login/session/  {app_id, password} -> {session_token, permissions}
 
 The long-lived ``app_token`` is the only real secret; it NEVER transits the wire
-(only the per-challenge HMAC does). It is stored locally with 0600 permissions
-and is never logged.
+(only the per-challenge HMAC does) and is never logged. ``credentials`` decides
+where it is kept: the macOS Keychain, or the 0600 file that ``TokenStore`` writes.
 """
 
 from __future__ import annotations
@@ -75,6 +75,17 @@ class TokenStore:
         if not entry:
             return None
         return BoxCredentials(**entry)
+
+    def uids(self) -> list[str]:
+        return sorted(self._load().get("boxes", {}))
+
+    def delete(self) -> None:
+        """Remove the file, and its folder once nothing else is in it."""
+        self.path.unlink(missing_ok=True)
+        try:
+            self.path.parent.rmdir()
+        except OSError:
+            pass
 
     def set(self, uid: str | None, creds: BoxCredentials) -> None:
         data = self._load()
@@ -152,13 +163,14 @@ class Session:
 
 
 async def open_session(
-    http: httpx.AsyncClient, prefix: str, app_id: str, app_token: str
+    http: httpx.AsyncClient, api_root: str, app_id: str, app_token: str
 ) -> Session:
-    login = await http.get(f"{prefix}/login/")
+    """Open a session on ``api_root``, e.g. ``https://box.fbxos.fr:55688/api/v16``."""
+    login = await http.get(f"{api_root}/login/")
     challenge = _result(login)["challenge"]
     password = compute_password(app_token, challenge)
     resp = await http.post(
-        f"{prefix}/login/session/", json={"app_id": app_id, "password": password}
+        f"{api_root}/login/session/", json={"app_id": app_id, "password": password}
     )
     res = _result(resp)
     return Session(session_token=res["session_token"], permissions=res.get("permissions", {}))

@@ -8,10 +8,10 @@ from __future__ import annotations
 
 import respx
 
-from freebox_mcp.auth import BoxCredentials, TokenStore, compute_password
-from freebox_mcp.client import build_client, build_session_manager
+from freebox_mcp.auth import BoxCredentials, compute_password
+from freebox_mcp.client import build_client
 from freebox_mcp.config import Settings
-from freebox_mcp.discovery import choose_endpoint, fetch_discovery
+from freebox_mcp.credentials import open_store
 
 DISCOVERY = {
     "box_model_name": "Freebox Server Test",
@@ -44,20 +44,17 @@ async def test_full_call_flow(tmp_path, monkeypatch):
         json={"success": True, "result": {"firmware_version": "4.12.1"}}
     )
 
-    settings = Settings()
-    store = TokenStore(settings.credentials_path)
+    settings = Settings(credential_store="file")
+    store = open_store(settings)
     store.set("box-uid", BoxCredentials(app_id="freebox-mcp", app_token="APPTOKEN"))
-
-    endpoint = choose_endpoint(settings, fetch_discovery(settings))
-    session = build_session_manager(settings, endpoint, store)
-    client = build_client(settings, endpoint, session)
+    client, connection = build_client(settings, store)
     try:
         resp = await client.get("/system/")
     finally:
         await client.aclose()
 
     assert resp.json() == {"firmware_version": "4.12.1"}
-    assert session.permissions == {"settings": True}
+    assert connection.permissions == {"settings": True}
     # the session password must be HMAC-SHA1(app_token, challenge)
     sent = session_route.calls.last.request
     import json as _json

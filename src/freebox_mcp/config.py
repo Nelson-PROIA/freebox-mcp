@@ -17,8 +17,19 @@ def _default_credentials_path() -> Path:
     return Path(base) / "freebox-mcp" / "credentials.json"
 
 
+def _flag(name: str) -> bool:
+    return os.environ.get(name, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 @dataclass(frozen=True)
 class Settings:
+    """Everything the environment can change.
+
+    ``show_secrets`` turns off the hiding of passwords in tool results. ``credential_store``
+    is where the pairing with the box is kept: ``auto`` (the macOS Keychain on a Mac, the
+    0600 file elsewhere), ``keychain`` or ``file``.
+    """
+
     # Identity shown in the Freebox "authorized apps" list.
     app_id: str = field(default_factory=lambda: os.environ.get("FREEBOX_APP_ID", "freebox-mcp"))
     app_name: str = field(default_factory=lambda: os.environ.get("FREEBOX_APP_NAME", "Freebox MCP"))
@@ -35,7 +46,7 @@ class Settings:
             "FREEBOX_DISCOVERY_URL", "http://mafreebox.freebox.fr/api_version"
         )
     )
-    # Explicit base override, e.g. "https://6gs1dyx4.fbxos.fr:55688" — skips auto-selection.
+    # Explicit base override, e.g. "https://xxxx.fbxos.fr:55688" — skips auto-selection.
     base_url_override: str | None = field(
         default_factory=lambda: os.environ.get("FREEBOX_API_BASE_URL") or None
     )
@@ -65,6 +76,10 @@ class Settings:
         )
     )
 
+    show_secrets: bool = field(default_factory=lambda: _flag("FREEBOX_SHOW_SECRETS"))
+    credential_store: str = field(
+        default_factory=lambda: os.environ.get("FREEBOX_CREDENTIAL_STORE", "auto")
+    )
     credentials_path: Path = field(default_factory=_default_credentials_path)
     cert_bundle: Path = CERT_BUNDLE
 
@@ -73,6 +88,8 @@ class Settings:
         # already hides every other section.
         if self.include_sections and self.exclude_sections:
             raise ValueError("set either FREEBOX_SECTIONS or FREEBOX_EXCLUDE_SECTIONS, not both")
+        if self.credential_store not in ("auto", "keychain", "file"):
+            raise ValueError("FREEBOX_CREDENTIAL_STORE must be auto, keychain or file")
 
 
 def load_settings() -> Settings:

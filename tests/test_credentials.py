@@ -1,0 +1,126 @@
+"""Where the pairing is kept: the macOS Keychain, the 0600 file, and the move between them."""
+
+from __future__ import annotations
+
+import subprocess
+
+import pytest
+
+from freebox_mcp import __main__ as cli
+from freebox_mcp import keychain
+from freebox_mcp.auth import BoxCredentials, FreeboxError, TokenStore
+from freebox_mcp.config import Settings
+from freebox_mcp.credentials import CredentialStore, open_store
+from freebox_mcp.keychain import KeychainError, KeychainStore
+
+PAIRING = BoxCredentials(app_id="freebox-mcp", app_token="TOP-SECRET", track_id=7, box_model="Mini")
+
+
+class FakeSecurity:
+    """The ``security`` command, keeping items in a dict and recording how it was called."""
+
+    def __init__(self):
+        self.items: dict[str, str] = {}
+        self.arguments: list[list[str]] = []
+        self.locked = False
+
+    def run(self, arguments, input=None, **options):
+        self.arguments.append(arguments)
+        if self.locked:
+            return subprocess.CompletedProcess(arguments, 36, "", "")
+        if arguments[1] == "-i":
+            words = input.split()
+            self.items[words[words.index("-a") + 1]] = words[words.index("-w") + 1]
+            return subprocess.CompletedProcess(arguments, 0, "", "")
+        value = self.items.get(arguments[arguments.index("-a") + 1])
+        return subprocess.CompletedProcess(arguments, 0 if value else 44, f"{value or ''}\n", "")
+
+
+@pytest.fixture
+def security(monkeypatch) -> FakeSecurity:
+    fake = FakeSecurity()
+    monkeypatch.setattr(keychain.subprocess, "run", fake.run)
+    monkeypatch.setattr(KeychainStore, "available", staticmethod(lambda: True))
+    return fake
+
+
+def test_the_token_never_appears_in_a_command_line(security):
+    store = KeychainStore()
+    store.set("uid-1", PAIRING)
+
+    assert store.get("uid-1") == PAIRING
+    assert store.get("uid-2") is None
+    assert not any("TOP-SECRET" in word for call in security.arguments for word in call)
+
+
+def test_an_identifier_cannot_inject_a_command(security):
+    with pytest.raises(KeychainError):
+        KeychainStore().set("uid; delete-generic-password", PAIRING)
+    assert security.arguments == []
+
+
+def test_a_save_the_keychain_did_not_keep_is_reported(security, monkeypatch):
+    monkeypatch.setattr(security, "items", property(lambda self: {}), raising=False)
+    security.locked = True
+    with pytest.raises(KeychainError):
+        KeychainStore().set("uid-1", PAIRING)
+
+
+def test_a_locked_keychain_falls_back_to_the_file(security, tmp_path):
+    file = TokenStore(tmp_path / "credentials.json")
+    file.set("uid-1", PAIRING)
+    security.locked = True
+
+    assert CredentialStore(file, KeychainStore()).get("uid-1") == PAIRING
+
+
+def test_the_move_deletes_the_file_only_after_every_copy_is_checked(security, tmp_path):
+    folder = tmp_path / "freebox-mcp"
+    file = TokenStore(folder / "credentials.json")
+    file.set("uid-1", PAIRING)
+    file.set("uid-2", BoxCredentials(app_id="freebox-mcp", app_token="OTHER"))
+    store = CredentialStore(file, KeychainStore())
+
+    assert store.move_file_to_keychain() == ["uid-1", "uid-2"]
+    assert not folder.exists()
+    assert store.get("uid-1") == PAIRING
+
+    file.set("uid-1", PAIRING)
+    security.locked = True
+    with pytest.raises(KeychainError):
+        store.move_file_to_keychain()
+    assert file.get("uid-1") == PAIRING
+
+
+def test_new_pairings_go_to_the_keychain_on_a_mac(security, tmp_path, monkeypatch):
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+    store = open_store(Settings())
+    store.set("uid-1", PAIRING)
+
+    assert store.location == "the macOS Keychain"
+    assert not (tmp_path / "freebox-mcp" / "credentials.json").exists()
+    assert "uid-1" in security.items
+
+
+def test_the_file_is_used_when_asked_for_or_without_a_keychain(security, tmp_path, monkeypatch):
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+    assert open_store(Settings(credential_store="file")).keychain is None
+
+    monkeypatch.setattr(KeychainStore, "available", staticmethod(lambda: False))
+    assert open_store(Settings()).keychain is None
+    with pytest.raises(FreeboxError, match="needs macOS"):
+        open_store(Settings(credential_store="keychain"))
+    with pytest.raises(FreeboxError, match="not available"):
+        open_store(Settings()).move_file_to_keychain()
+
+
+def test_the_command_line_never_prints_a_token(security, tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+    TokenStore(Settings().credentials_path).set("uid-1", PAIRING)
+
+    assert cli.main(["migrate-credentials"]) == 0
+    assert cli.main(["migrate-credentials"]) == 0
+    output = capsys.readouterr()
+    assert "Moved the pairing of 1 Freebox" in output.out
+    assert "Nothing to move" in output.out
+    assert "TOP-SECRET" not in output.out + output.err

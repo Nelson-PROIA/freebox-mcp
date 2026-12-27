@@ -7,6 +7,7 @@ freebox-mcp login           open a session and print granted permissions
 freebox-mcp discover        print discovery info and the chosen transport
 freebox-mcp tools           list the generated MCP tools
 freebox-mcp call OP [JSON]  invoke one operation (for testing)
+freebox-mcp migrate-credentials   move a saved pairing from the file to the macOS Keychain
 """
 
 from __future__ import annotations
@@ -23,12 +24,12 @@ from . import __version__
 from .auth import (
     BoxCredentials,
     FreeboxError,
-    TokenStore,
     request_authorization,
     wait_for_authorization,
 )
-from .client import build_client, build_session_manager
+from .client import build_client
 from .config import load_settings
+from .credentials import open_store
 from .discovery import choose_endpoint
 from .server import create_server
 from .spec import load_spec
@@ -91,7 +92,7 @@ def cmd_authorize(args) -> int:
             http, endpoint.api_path_prefix, req.track_id, timeout=args.timeout
         )
     if status == "granted":
-        store = TokenStore(settings.credentials_path)
+        store = open_store(settings)
         store.set(
             endpoint.discovery.uid,
             BoxCredentials(
@@ -101,7 +102,7 @@ def cmd_authorize(args) -> int:
                 box_model=endpoint.discovery.box_model_name,
             ),
         )
-        print(f"✓ Authorized. Credentials saved to {settings.credentials_path} (0600).")
+        print(f"✓ Authorized. Credentials saved to {store.location}.")
         return 0
     print(f"✗ Authorization {status}. Re-run and press the button in time.", file=sys.stderr)
     return 1
@@ -109,14 +110,16 @@ def cmd_authorize(args) -> int:
 
 async def _login() -> dict:
     settings = load_settings()
-    endpoint = choose_endpoint(settings)
-    store = TokenStore(settings.credentials_path)
-    session = build_session_manager(settings, endpoint, store)
-    await session.refresh()
+    client, connection = build_client(settings, open_store(settings))
+    try:
+        link = await connection.link()
+        await connection.renew_session(link)
+    finally:
+        await client.aclose()
     return {
-        "box": endpoint.discovery.box_model_name,
-        "transport": "https" if endpoint.secure else "http",
-        "permissions": session.permissions,
+        "box": link.endpoint.discovery.box_model_name,
+        "transport": "https" if link.endpoint.secure else "http",
+        "permissions": connection.permissions,
     }
 
 
@@ -150,10 +153,7 @@ async def _call(op_id: str, payload: dict | None, params: dict) -> object:
         if name not in params:
             raise SystemExit(f"missing path param: {name}")
         path = path.replace("{" + name + "}", str(params.pop(name)))
-    endpoint = choose_endpoint(settings)
-    store = TokenStore(settings.credentials_path)
-    session = build_session_manager(settings, endpoint, store)
-    client = build_client(settings, endpoint, session)
+    client, _ = build_client(settings, open_store(settings))
     try:
         r = await client.request(method.upper(), path, params=params or None, json=payload)
         try:
@@ -210,6 +210,24 @@ def cmd_sections(args) -> int:
     return 0
 
 
+def cmd_migrate_credentials(args) -> int:
+    """Move the pairing saved in the 0600 file into the macOS Keychain, then delete the file."""
+    settings = load_settings()
+    try:
+        uids = open_store(settings).move_file_to_keychain()
+    except FreeboxError as e:
+        print(f"✗ {e} (error_code={e.error_code})", file=sys.stderr)
+        return 1
+    if uids:
+        print(
+            f"✓ Moved the pairing of {len(uids)} Freebox to the macOS Keychain and deleted "
+            f"{settings.credentials_path}."
+        )
+    else:
+        print(f"Nothing to move: {settings.credentials_path} holds no pairing.")
+    return 0
+
+
 def cmd_run(args) -> int:
     mcp = create_server()
     if args.http:
@@ -242,6 +260,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser(
         "sections", help="list API sections (FREEBOX_SECTIONS values), derived from the spec"
     ).set_defaults(func=cmd_sections)
+    sub.add_parser(
+        "migrate-credentials", help="move a saved pairing from the file to the macOS Keychain"
+    ).set_defaults(func=cmd_migrate_credentials)
     c = sub.add_parser("call", help="invoke one operation")
     c.add_argument("operation")
     c.add_argument("data", nargs="?", help="JSON request body")

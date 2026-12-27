@@ -10,10 +10,9 @@ import os
 
 import pytest
 
-from freebox_mcp.client import build_client, build_session_manager
-from freebox_mcp.auth import TokenStore
+from freebox_mcp.client import build_client
 from freebox_mcp.config import load_settings
-from freebox_mcp.discovery import choose_endpoint
+from freebox_mcp.credentials import open_store
 
 pytestmark = [
     pytest.mark.live,
@@ -23,18 +22,13 @@ pytestmark = [
 
 async def test_live_session_and_system():
     settings = load_settings()
-    endpoint = choose_endpoint(settings)
-    store = TokenStore(settings.credentials_path)
-    session = build_session_manager(settings, endpoint, store)
-    assert session.registered, "run `freebox-mcp authorize` first"
-
-    client = build_client(settings, endpoint, session)
+    client, connection = build_client(settings, open_store(settings))
     try:
-        await session.refresh()
+        link = await connection.link()
+        assert link.credentials, "run `freebox-mcp authorize` first"
         resp = await client.get("/system/")
     finally:
         await client.aclose()
 
-    data = resp.json()
-    assert "firmware_version" in data
-    assert isinstance(session.permissions, dict) and session.permissions
+    assert "firmware_version" in resp.json()
+    assert isinstance(connection.permissions, dict) and connection.permissions
