@@ -495,7 +495,7 @@ pipeline = [
 
 [package.metadata]
 requires-dist = [
-    { name = "fastmcp", specifier = ">=3.4" },
+    { name = "fastmcp", specifier = ">=3.4,<5" },
     { name = "httpx", specifier = ">=0.27" },
 ]
 

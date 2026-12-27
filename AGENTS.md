@@ -11,6 +11,10 @@ deliberately two, `fastmcp` and `httpx`; the Keychain is reached through the mac
 command for that reason, not a keyring library. `beautifulsoup4` is pipeline-only and must never
 become a runtime import.
 
+`uvx` ignores `uv.lock` and installs the newest versions the ranges allow, so a range is a promise to
+every user. `fastmcp` stays below 5 until 5 is tested: it has announced that it will stop accepting
+the `httpx` client this server is built on.
+
 ## The contract, this is the whole point of the project
 
 Scraper, parser, generator, generated tools. Every stage deterministic, no AI anywhere.

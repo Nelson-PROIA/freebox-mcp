@@ -11,7 +11,7 @@ keywords = ["freebox", "mcp", "model-context-protocol", "openapi", "freebox-os"]
 # Runtime deps are intentionally lean: the server only needs to load a JSON
 # OpenAPI document and speak HTTP/MCP. No HTML/parsing libs at runtime.
 dependencies = [
-    "fastmcp>=3.4",
+    "fastmcp>=3.4,<5",
     "httpx>=0.27",
 ]
 

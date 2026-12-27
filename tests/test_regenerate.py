@@ -1,0 +1,105 @@
+"""The nightly release job, run for real against a throwaway repository.
+
+It works unattended on another machine, where a release that silently goes nowhere would be
+noticed months later.
+"""
+
+from __future__ import annotations
+
+import os
+import subprocess
+from pathlib import Path
+
+import pytest
+
+FAKE_UV = """#!/bin/sh
+echo "resolved elsewhere" >> uv.lock
+case "$*" in
+  *tools.build*) [ -z "$NEW_SPEC" ] || echo "$NEW_SPEC" > spec/freebox-openapi.json ;;
+  *tools.bump*) echo 9.9.9 ;;
+esac
+"""
+
+
+@pytest.fixture
+def clone(tmp_path, repo) -> Path:
+    """A clone of a small project whose ``uv`` only pretends, with its origin next to it."""
+    fake_uv = tmp_path / ".local" / "bin" / "uv"
+    fake_uv.parent.mkdir(parents=True)
+    fake_uv.write_text(FAKE_UV)
+    fake_uv.chmod(0o755)
+    git(tmp_path, "init", "--quiet", "--bare", "--initial-branch=main", "origin.git")
+    git(tmp_path, "clone", "--quiet", "origin.git", "clone")
+    folder = tmp_path / "clone"
+    git(folder, "checkout", "--quiet", "-B", "main")
+    script = (repo / "scripts" / "regenerate.sh").read_text()
+    for name, content in {
+        "scripts/regenerate.sh": script,
+        "spec/freebox-openapi.json": "{}\n",
+        "tools/cache/ir.json": "{}\n",
+        "uv.lock": "locked\n",
+    }.items():
+        (folder / name).parent.mkdir(parents=True, exist_ok=True)
+        (folder / name).write_text(content)
+    git(folder, "add", "--all")
+    git(folder, "commit", "--quiet", "--message", "start")
+    git(folder, "push", "--quiet", "--set-upstream", "origin", "main")
+    return folder
+
+
+def environment(folder: Path, **extra: str) -> dict[str, str]:
+    identity = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.com"}
+    identity |= {"GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.com"}
+    isolated = {"HOME": str(folder), "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
+    return {"PATH": os.environ["PATH"]} | identity | isolated | extra
+
+
+def git(folder: Path, *arguments: str) -> str:
+    return subprocess.run(
+        ["git", *arguments],
+        cwd=folder,
+        env=environment(folder),
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+
+
+def regenerate(folder: Path, new_spec: str = "") -> str:
+    return subprocess.run(
+        ["bash", "scripts/regenerate.sh"],
+        cwd=folder,
+        env=environment(folder.parent, NEW_SPEC=new_spec),
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
+
+
+def test_a_changed_spec_is_pushed_with_the_tag_that_publishes_it(clone):
+    assert "released v9.9.9" in regenerate(clone, new_spec='{"changed": true}')
+
+    released = git(clone, "rev-parse", "HEAD")
+    remote = git(clone, "ls-remote", "origin")
+    assert f"{released}\trefs/heads/main" in remote
+    assert f"{released}\trefs/tags/v9.9.9" in remote
+    assert git(clone, "status", "--porcelain") == ""
+
+
+def test_an_unchanged_spec_releases_nothing_and_leaves_no_trace(clone):
+    assert "no API change" in regenerate(clone)
+
+    assert "refs/tags" not in git(clone, "ls-remote", "origin")
+    assert git(clone, "status", "--porcelain") == ""
+
+
+def test_what_a_failed_run_left_behind_does_not_block_the_next_one(clone):
+    other = clone.parent / "other"
+    git(clone.parent, "clone", "--quiet", "origin.git", "other")
+    (other / "uv.lock").write_text("locked again\n")
+    git(other, "commit", "--quiet", "--all", "--message", "new lock")
+    git(other, "push", "--quiet")
+    (clone / "uv.lock").write_text("rewritten by uv\n")
+
+    assert "no API change" in regenerate(clone)
+    assert git(clone, "rev-parse", "HEAD") == git(other, "rev-parse", "HEAD")

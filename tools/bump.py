@@ -1,6 +1,6 @@
 """Bump the package patch version in pyproject.toml and __init__.py.
 
-Used by the weekly regeneration workflow when the generated spec changes.
+Used by the daily regeneration job when the generated spec changes.
     python -m tools.bump            # bump patch, print new version
     python -m tools.bump --print    # just print current version
 """
