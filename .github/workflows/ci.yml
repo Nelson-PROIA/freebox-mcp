@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13"]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
     steps:
       - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
@@ -29,7 +29,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: "0.11.7"
+          version: "0.14.0"
           enable-cache: true
       - name: Install
         run: uv sync --group dev --python ${{ matrix.python-version }}
@@ -54,7 +54,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: "0.11.7"
+          version: "0.14.0"
       - name: Rebuild spec from committed cache (offline, deterministic)
         run: uv run python -m tools.build --offline
       - name: Assert no drift in the shipped spec
@@ -73,7 +73,8 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: "0.11.7"
+          version: "0.14.0"
       - name: Dependency vulnerability audit
-        run: uvx pip-audit --progress-spinner off .
-        continue-on-error: true
+        run: |
+          uv export --quiet --no-dev --no-emit-project --output-file requirements.txt
+          uvx pip-audit --progress-spinner off --disable-pip --requirement requirements.txt

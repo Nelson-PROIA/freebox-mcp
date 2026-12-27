@@ -33,8 +33,9 @@ never edited per-endpoint, and app registration / login live in the CLI, not as 
   `freebox-mcp sections` for the live list and counts.
 - **Self-maintaining** — regeneration runs on a France-reachable host (GitHub-hosted runners can't
   reach `dev.freebox.fr`); on a doc change it auto-releases. See *Regenerating the spec* below.
-- **Secure** — app-token never leaves your machine, HMAC-SHA1 sessions, TLS verified against the
-  bundled Freebox root CAs, `0600` credential store. See [SECURITY.md](SECURITY.md).
+- **Secure**: the app token never leaves your machine and is kept in the macOS Keychain, or in a
+  `0600` file on other systems. Sessions use HMAC-SHA1, TLS is verified against the bundled Freebox
+  root CAs, and passwords are hidden in tool results. See [SECURITY.md](SECURITY.md).
 
 ## Quick start
 
@@ -48,6 +49,10 @@ uvx freebox-mcp
 
 `authorize` is a **one-time** physical confirmation (Freebox anti-hijack design). After it, the
 token is saved and every later session opens automatically — you never touch the box again.
+
+If a tool says **the Freebox did not answer**, this computer is on another network, such as a phone
+hotspot, or the box is still starting. You are still paired: there is no need to authorize again, and
+the next call looks for the box again.
 
 ### MCP client config (Claude Desktop / Claude Code)
 
@@ -66,7 +71,8 @@ docker run -i --rm -v ~/.config/freebox-mcp:/home/app/.config/freebox-mcp \
   ghcr.io/nelson-proia/freebox-mcp
 ```
 
-(The container needs LAN access to the box; on Linux add `--network host`.)
+(The container needs LAN access to the box; on Linux add `--network host`. It cannot read the macOS
+Keychain, so on a Mac pair with `FREEBOX_CREDENTIAL_STORE=file uvx freebox-mcp authorize`.)
 
 ### Run from source, no install
 
@@ -98,16 +104,20 @@ freebox-mcp discover        print discovery info and the chosen transport
 freebox-mcp tools           list the generated MCP tools
 freebox-mcp sections        list API sections + tool counts (values for FREEBOX_SECTIONS)
 freebox-mcp call OP [JSON]  invoke one operation, e.g. `freebox-mcp call get_system`
+freebox-mcp migrate-credentials
+                            move a pairing saved by an older version to the macOS Keychain
 ```
 
 ## Configuration
 
 | Env var | Default | Purpose |
 |---|---|---|
-| `FREEBOX_TRANSPORT` | `auto` | `auto` (verified HTTPS, else LAN HTTP), `https`, or `http`. |
+| `FREEBOX_TRANSPORT` | `auto` | `auto` (verified HTTPS, or LAN HTTP when the box offers no HTTPS; a certificate that fails verification is an error), `https`, or `http`. |
 | `FREEBOX_API_BASE_URL` | — | Force a base URL, e.g. `https://xxxx.fbxos.fr:55688` (TLS). |
 | `FREEBOX_SECTIONS` | — | Comma list to expose only some sections, e.g. `wifi,lan,system`. |
 | `FREEBOX_EXCLUDE_SECTIONS` | — | Comma list of sections to hide. Setting both this and `FREEBOX_SECTIONS` is an error. |
+| `FREEBOX_SHOW_SECRETS` | off | Set to `1` to show passwords, such as the Wi-Fi key, in tool results. Hidden values can never be saved back. |
+| `FREEBOX_CREDENTIAL_STORE` | `auto` | Where the pairing is kept: `auto` (the Keychain on macOS, a `0600` file elsewhere), `keychain`, or `file`. |
 | `FREEBOX_APP_ID` / `FREEBOX_APP_NAME` | `freebox-mcp` / `Freebox MCP` | App identity on the box. |
 
 Scoping the sections keeps the tool surface small when you only care about a few areas.
@@ -124,7 +134,7 @@ python -m tools.build --offline  # rebuild from the committed cache (determinist
 ```
 
 `dev.freebox.fr` blocks GitHub-hosted runner IPs, so the scrape runs on a **France-reachable host**
-— e.g. a weekly cron on an always-on Raspberry Pi (`scripts/regenerate.sh`). On a spec change it
+— e.g. a daily timer on an always-on Raspberry Pi (`scripts/regenerate.sh`). On a spec change it
 bumps the version, tags, and pushes; the GitHub **release** pipeline (which needs no access to the
 docs host) then publishes PyPI + signed GHCR + GitHub Release automatically.
 
