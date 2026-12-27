@@ -69,6 +69,7 @@ async def test_a_refusal_keeps_everything_the_box_says(box):
             "error_code": "insufficient_rights",
             "msg": "no right",
             "missing_right": "settings",
+            "refused": {"key": "wifi-secret"},
         },
     )
     async with box.client() as client:
@@ -80,7 +81,20 @@ async def test_a_refusal_keeps_everything_the_box_says(box):
         "error_code": "insufficient_rights",
         "msg": "no right",
         "missing_right": "settings",
+        "refused": {"key": PLACEHOLDER},
     }
+
+
+@pytest.mark.parametrize("answer", [{"success": True}, {"success": True, "result": None}])
+async def test_an_empty_list_is_shown_as_one(box, answer):
+    """The box says "success" and nothing else when it has nothing to list."""
+    box.reply = lambda request: httpx.Response(200, json=answer)
+    async with box.client() as client:
+        listed = await client.get("/downloads/")
+        others = [await client.get("/system/"), await client.post("/downloads/")]
+
+    assert listed.json() == []
+    assert [other.json() for other in others] == [{"success": True}] * 2
 
 
 async def test_file_downloads_pass_through(box):
@@ -214,8 +228,11 @@ async def test_an_interrupted_write_is_never_sent_twice(box, cut):
     assert len(box.requests) == 1
 
 
-async def test_nothing_is_sent_to_another_freebox_without_saying_so(box):
-    """The laptop goes from one home to another, and both boxes are paired."""
+async def test_another_freebox_is_read_before_anything_changes_on_it(box):
+    """The laptop goes from one home to another, and both boxes are paired.
+
+    The assistant asks for several changes at once, before it can read the first refusal.
+    """
     box.store.set("uid-2", BoxCredentials(app_id="freebox-mcp", app_token="OTHER"))
     box.found_at = [endpoint(), AWAY, endpoint("https://other", "uid-2")]
     at_home = box.reply
@@ -224,16 +241,39 @@ async def test_nothing_is_sent_to_another_freebox_without_saying_so(box):
         box.reply = _raise(httpx.ConnectTimeout("timed out"))
         on_the_train = await client.delete("/fw/redir/3")
         box.reply = at_home
-        first = await client.delete("/fw/redir/3")
-        second = await client.get("/fw/redir/")
+        at_once = [await client.delete(f"/fw/redir/{number}") for number in (3, 4, 5)]
+        read = await client.get("/fw/redir/")
+        informed = await client.delete("/fw/redir/3")
 
     assert on_the_train.json()["error_code"] == "box_unreachable"
-    assert first.json()["error_code"] == "another_freebox"
-    assert second.status_code == 200
+    assert [refused.json()["error_code"] for refused in at_once] == ["another_freebox"] * 3
+    assert read.status_code == informed.status_code == 200
     assert [(sent.method, sent.url.host) for sent in box.requests] == [
         ("GET", "box"),
         ("DELETE", "box"),
         ("GET", "other"),
+        ("DELETE", "other"),
+    ]
+
+
+async def test_a_change_that_comes_late_is_refused_by_the_other_freebox_too(box):
+    """The first request still goes out with the old session, and only then the move shows."""
+    box.store.set("uid-2", BoxCredentials(app_id="freebox-mcp", app_token="OTHER"))
+    box.found_at = [endpoint(), endpoint("https://other", "uid-2")]
+    at_home = box.reply
+    async with box.client() as client:
+        await client.get("/fw/redir/")
+        box.reply = lambda request: httpx.Response(
+            200, json={"success": False, "error_code": "auth_required"}
+        )
+        first = await client.delete("/fw/redir/3")
+        box.reply = at_home
+        second = await client.delete("/fw/redir/4")
+
+    assert first.json()["error_code"] == second.json()["error_code"] == "another_freebox"
+    assert [(sent.method, sent.url.host) for sent in box.requests] == [
+        ("GET", "box"),
+        ("DELETE", "box"),
     ]
 
 
@@ -302,6 +342,21 @@ async def test_a_vpn_profile_keeps_everything_but_its_keys(box, kind):
 
     assert hidden.text == f"remote box 1194\n{certificate}\n{PLACEHOLDER}\n"
     assert shown.text == profile
+
+
+async def test_a_wireguard_profile_keeps_everything_but_its_keys(box):
+    profile = "[Interface]\nPrivateKey = {0}\n[Peer]\nPublicKey = abc=\nPresharedKey = {0}\n"
+    secret, hidden = profile.format("TOP="), profile.format(PLACEHOLDER)
+    async with box.client() as client:
+        box.reply = lambda request: httpx.Response(200, text=secret)
+        as_file = await client.get("/vpn/download_config/wireguard/me")
+        box.reply = lambda request: httpx.Response(
+            200, json={"success": True, "result": {"file": secret}}
+        )
+        as_field = await client.get("/vpn_client/config/me")
+
+    assert as_file.text == hidden
+    assert as_field.json() == {"file": hidden}
 
 
 @pytest.mark.parametrize("copied", [PLACEHOLDER, PLACEHOLDER.upper(), PLACEHOLDER.strip("<>")])

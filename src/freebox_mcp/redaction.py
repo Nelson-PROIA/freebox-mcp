@@ -7,8 +7,9 @@ would replace the real password, so a request that carries it is refused, even w
 changed the capitals or the punctuation around it.
 
 Fields are recognized by name, never by endpoint. Only text values are hidden: flags such
-as ``password_set`` say something useful and give nothing away. Private keys are recognized by
-the lines around them, because a VPN profile is a text file with the key in the middle.
+as ``password_set`` say something useful and give nothing away. A VPN profile is a text file with
+its keys in the middle: they are recognized by the lines around them, or by their own line in a
+WireGuard profile.
 """
 
 from __future__ import annotations
@@ -28,11 +29,15 @@ _PRIVATE_KEY = re.compile(
     rb"-----BEGIN (?P<kind>(?![^-]*PUBLIC)[^-]*\bKEY\b[^-]*)-----.*?-----END (?P=kind)-----",
     re.IGNORECASE | re.DOTALL,
 )
+_WIREGUARD_KEY = re.compile(
+    rb"^([ \t]*(?:PrivateKey|PresharedKey)[ \t]*=[ \t]*)[^\s#]+", re.IGNORECASE | re.MULTILINE
+)
 
 
 def hide_private_keys(content: bytes) -> bytes:
-    """Return a file with every private or shared key block replaced by the placeholder."""
-    return _PRIVATE_KEY.sub(PLACEHOLDER.encode(), content)
+    """Return a file with every private or shared key replaced by the placeholder."""
+    content = _PRIVATE_KEY.sub(PLACEHOLDER.encode(), content)
+    return _WIREGUARD_KEY.sub(rb"\1" + PLACEHOLDER.encode(), content)
 
 
 def hide_secrets(node: Any) -> Any:
@@ -46,7 +51,7 @@ def hide_secrets(node: Any) -> Any:
         }
     if isinstance(node, list):
         return [hide_secrets(item) for item in node]
-    if isinstance(node, str) and "-----BEGIN" in node:
+    if isinstance(node, str) and ("-----BEGIN" in node or "\n" in node):
         content = node.encode("utf-8", "surrogatepass")
         return hide_private_keys(content).decode("utf-8", "surrogatepass")
     return node

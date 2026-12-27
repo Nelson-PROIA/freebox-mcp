@@ -1,4 +1,4 @@
-"""An identifier never turns one command into another, whatever tool or person sends it."""
+"""An identifier never turns one command into another, and lists are known as such."""
 
 from __future__ import annotations
 
@@ -46,3 +46,33 @@ def test_identifiers_as_the_box_lists_them_are_accepted(routes, path, identifier
 )
 def test_an_identifier_that_would_reach_another_command_is_refused(routes, path, identifier):
     assert not routes.accept(path + quote(identifier, safe=""))
+
+
+def _reading(kind: str) -> dict:
+    content = {"application/json": {"schema": {"type": kind}}}
+    return {"get": {"responses": {"200": {"content": content}}}}
+
+
+@pytest.mark.parametrize(
+    ("path", "is_a_list"),
+    [
+        ("/disks/", True),
+        ("/disks/a%2Fb", False),
+        ("/disks/config/", False),
+        ("/disks/a/files/", True),
+        ("/disks/a/erase/", False),
+        ("/not/documented/", False),
+    ],
+)
+def test_the_documentation_tells_which_reads_answer_with_a_list(path, is_a_list):
+    """A path that is documented by its own name is not an identifier of the one beside it."""
+    routes = Routes(
+        {
+            "/disks/": _reading("array"),
+            "/disks/{id}": _reading("object"),
+            "/disks/config/": _reading("object"),
+            "/disks/{id}/{kind}/": _reading("array"),
+            "/disks/{id}/erase/": {"post": {}},
+        }
+    )
+    assert routes.reads_a_list(path) == is_a_list

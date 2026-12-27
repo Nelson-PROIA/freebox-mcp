@@ -7,8 +7,9 @@ every generated tool:
   while the box was rebooting or on another network recovers by itself;
 * it sends each spec-relative request under ``/api/v{major}`` with the ``X-Fbx-App-Auth``
   session header, and opens a new session once on ``auth_required``;
-* it sends a call again only when that cannot carry it out twice, and refuses the first call
-  after the computer has moved to the network of another Freebox;
+* it sends a call again only when that cannot carry it out twice;
+* once the computer has moved to the network of another Freebox, it refuses the first call, and
+  then every change until something has been read there;
 * it refuses an identifier that would make the box run another command than the one asked for;
 * it unwraps the Freebox ``APIResponse`` envelope, so a tool returns ``result`` and a failure
   reads as one clear error;
@@ -50,9 +51,9 @@ PAIRING_REFUSED = (
     "Run `freebox-mcp authorize`, then confirm on the front panel of the box."
 )
 ANOTHER_FREEBOX = (
-    "Nothing was sent: this computer is now on the network of another Freebox than for the "
-    "previous calls. The next call will go to this one. Read its state first, because the same "
-    "identifier means something else there."
+    "Nothing was changed: this computer is now on the network of another Freebox than for the "
+    "previous calls, where the same identifier means something else. Read the state of this one "
+    "first. Until then, every change is refused."
 )
 INTERRUPTED = (
     "The Freebox stopped answering in the middle of this call, so it may or may not have been "
@@ -111,6 +112,23 @@ class BoxConnection:
         self._link: Link | None = None
         self._last_box: str | None = None
         self._last_failure: FreeboxError | None = None
+        self._unread = False
+
+    async def link_for(self, method: str) -> Link:
+        """The link for one call, unless it would change a Freebox that nobody has read yet.
+
+        An assistant can ask for several changes at once, long before it reads that the first
+        one was refused.
+        """
+        link = await self.link()
+        if self._unread and method != "GET":
+            raise FreeboxError(ANOTHER_FREEBOX, "another_freebox")
+        return link
+
+    def answered(self, method: str) -> None:
+        """Note that the box has answered a call, which lets changes through after a read."""
+        if method == "GET":
+            self._unread = False
 
     async def link(self) -> Link:
         """The box and its session, opened by one call at a time and shared by all of them.
@@ -154,6 +172,7 @@ class BoxConnection:
             raise FreeboxError(PAIRED_ELSEWHERE if paired else NOT_PAIRED, "not_registered")
         previous_box, self._last_box = self._last_box, box
         if previous_box not in (None, box):
+            self._unread = True
             raise FreeboxError(ANOTHER_FREEBOX, "another_freebox")
         try:
             session = await open_session(
@@ -188,9 +207,11 @@ class FreeboxTransport(httpx.AsyncBaseTransport):
         try:
             if carries_placeholder(await request.aread()):
                 raise FreeboxError(HIDDEN_VALUE_SENT, "hidden_value_sent")
-            if not self._routes.accept(request.url.raw_path.decode().partition("?")[0]):
+            if not self._routes.accept(_path(request)):
                 raise FreeboxError(MISLEADING_IDENTIFIER, "misleading_identifier")
-            return self._unwrap(await self._exchange(request), request)
+            response = await self._exchange(request)
+            self._connection.answered(request.method)
+            return self._unwrap(response, request)
         except FreeboxError as error:
             status = STATUS_BY_ERROR.get(error.error_code or "", 409)
             details = {"error_code": error.error_code, "msg": str(error)}
@@ -205,7 +226,7 @@ class FreeboxTransport(httpx.AsyncBaseTransport):
         It is safe when the box never received the call, when it refused it for lack of a
         session, or when the call only reads. A read that timed out would only time out again.
         """
-        link = await self._connection.link()
+        link = await self._connection.link_for(request.method)
         try:
             response = await self._send(request, link)
             if _error_code(response) != "auth_required":
@@ -216,7 +237,7 @@ class FreeboxTransport(httpx.AsyncBaseTransport):
                 raise self._unanswered(request, link, error) from error
             log.info("Lost the Freebox at %s, looking for it again.", link.endpoint.base_url)
         self._connection.forget(link)
-        link = await self._connection.link()
+        link = await self._connection.link_for(request.method)
         try:
             return await self._send(request, link)
         except httpx.RequestError as error:
@@ -259,14 +280,22 @@ class FreeboxTransport(httpx.AsyncBaseTransport):
         body = _envelope(response)
         if body is None:
             return response if self._show_secrets else _without_private_keys(response)
+        if not self._show_secrets:
+            body = hide_secrets(body)
         if body["success"]:
-            result = body.get("result", {"success": True})
-            return _json_response(
-                200, result if self._show_secrets else hide_secrets(result), request
-            )
+            result = body.get("result")
+            if result is None:
+                empty_list = request.method == "GET" and self._routes.reads_a_list(_path(request))
+                result = [] if empty_list else {"success": True}
+            return _json_response(200, result, request)
         details = {name: value for name, value in body.items() if name not in ("success", "uid")}
         details["msg"] = body.get("msg") or "Freebox API error"
         return _json_response(409, {"freebox_error": True, **details}, request)
+
+
+def _path(request: httpx.Request) -> str:
+    """The path of a call, encoded as it is sent."""
+    return request.url.raw_path.decode().partition("?")[0]
 
 
 def _envelope(response: httpx.Response) -> dict | None:
