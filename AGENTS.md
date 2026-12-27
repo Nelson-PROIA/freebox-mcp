@@ -30,7 +30,7 @@ tools/parse.py          cache                ->  tools/cache/ir.json
 tools/build_openapi.py  ir.json              ->  spec/freebox-openapi.json
 FastMCP.from_openapi()  spec                 ->  the MCP tools, built at runtime
 tools/build.py          runs the whole chain (--offline skips the scrape)
-tools/compare.py        lists the commands and fields that a new spec lost
+tools/compare.py        lists the commands, fields and sections that a new spec lost
 scripts/regenerate.sh   build, compare, test, bump, tag, push. Daily systemd timer on the Pi.
 ```
 

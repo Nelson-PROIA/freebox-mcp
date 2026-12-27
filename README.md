@@ -76,8 +76,12 @@ docker run -i --rm --user "$(id -u):$(id -g)" \
 (The container needs LAN access to the box; on Linux add `--network host`. It cannot read the macOS
 Keychain, so on a Mac pair with `FREEBOX_CREDENTIAL_STORE=file uvx freebox-mcp authorize`.)
 
-To serve over HTTP instead, add `-p 127.0.0.1:8000:8000` before the image name, so that only this
-computer reaches it, and `--http --host 0.0.0.0` after it.
+To serve over HTTP instead, only to this computer:
+
+- with `--network host`, add `--http` after the image name;
+- without it, add `-p 127.0.0.1:8000:8000` before the image name and `--http --host 0.0.0.0` after
+  it. Do not combine this with `--network host`: Docker then ignores `-p`, and the whole network
+  reaches the port.
 
 ### Run from source, no install
 
@@ -141,8 +145,8 @@ Scoping the sections keeps the tool surface small when you only care about a few
   `post_rrd` to read the history, which needs the `settings` permission.
 - The path of `post_airmedia_receviers_receiver_name` is misspelled in Free's documentation, so the
   tool is misspelled too.
-- When a request repeats the identifier of its own path, the tool asks for both: `id__path` is the
-  item to change, and `id` a field of the new content.
+- When the content of a request has a field named like the identifier in its own path, that
+  identifier is called `id__path`: it says which item to change.
 
 ## Regenerating the spec
 
@@ -155,7 +159,7 @@ python -m tools.build --offline  # rebuild from the committed cache (determinist
 — e.g. a daily timer on an always-on Raspberry Pi (`scripts/regenerate.sh`), in a clone of its own.
 On a spec change it bumps the version, tags, and pushes; the GitHub **release** pipeline (which needs
 no access to the docs host) then publishes PyPI + signed GHCR + GitHub Release automatically. A new
-spec that lost a command or a field stops there instead, until somebody has looked
+spec that lost a command, a field or a section stops there instead, until somebody has looked
 (`tools/compare.py`).
 
 ## Development
