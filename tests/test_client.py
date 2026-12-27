@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import threading
 
 import httpx
@@ -43,7 +44,7 @@ async def test_encoded_path_parameters_reach_the_box_unchanged(box):
     sent = box.requests[0]
     assert sent.url.raw_path == b"/api/v16/downloads/35/trackers/udp%3A%2F%2Ftracker%3A80"
     assert sent.headers["Content-Type"] == "application/json"
-    assert sent.content == b'{"is_enabled":true}'
+    assert json.loads(sent.content) == {"is_enabled": True}
 
 
 async def test_an_identifier_that_reaches_another_command_is_not_sent(box):

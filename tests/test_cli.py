@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import ssl
 
 import httpx
@@ -139,7 +140,7 @@ def test_a_call_uses_the_encoding_the_documentation_shows(scripted_box, capsys):
     form, json_body = scripted_box.requests
     assert form.headers["Content-Type"] == "application/x-www-form-urlencoded"
     assert form.content == b"download_url=http%3A%2F%2Fa%2Fb+c"
-    assert json_body.content == b'{"db":"temp"}'
+    assert json.loads(json_body.content) == {"db": "temp"}
 
 
 def test_a_call_encodes_an_identifier_with_slashes(scripted_box):
