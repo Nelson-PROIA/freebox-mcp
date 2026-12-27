@@ -91,7 +91,8 @@ def cmd_authorize(args) -> int:
         )
         print(">>> Press the button (►) on the front panel of the Freebox to grant access.")
         print(
-            f"    app_id={settings.app_id}  track_id={req.track_id}  (waiting up to {args.timeout}s)"
+            f"    app_id={settings.app_id}  track_id={req.track_id}  (waiting up to {args.timeout}s)",
+            flush=True,
         )
         status = wait_for_authorization(http, endpoint.api_root, req.track_id, timeout=args.timeout)
     if status == "granted":

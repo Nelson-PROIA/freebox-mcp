@@ -149,6 +149,21 @@ def test_a_rehearsal_leaves_nothing_behind(security, tmp_path, monkeypatch, lock
     assert list(tmp_path.iterdir()) == []
 
 
+def test_an_older_pairing_that_cannot_be_deleted_is_named(security, tmp_path):
+    """The file is read first, so the pairing left in it would hide the new one for good."""
+    file = TokenStore(tmp_path / "freebox-mcp" / "credentials.json")
+    file.set("uid-1", BoxCredentials(app_id="freebox-mcp", app_token="OLDER"))
+    store = CredentialStore(file, KeychainStore())
+    file.path.parent.chmod(0o500)
+    try:
+        for use in (lambda: store.set("uid-1", PAIRING), store.move_file_to_keychain):
+            with pytest.raises(FreeboxError, match="Delete that file yourself") as raised:
+                use()
+            assert str(file.path) in str(raised.value)
+    finally:
+        file.path.parent.chmod(0o700)
+
+
 def test_a_new_pairing_survives_a_keychain_that_refuses_it(security, tmp_path, monkeypatch):
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
     security.locked = True

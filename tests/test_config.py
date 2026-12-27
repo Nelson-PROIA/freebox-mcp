@@ -40,7 +40,12 @@ def test_include_and_exclude_together_are_rejected(monkeypatch):
         ("FREEBOX_API_BASE_URL", "mafreebox.freebox.fr"),
         ("FREEBOX_API_BASE_URL", "https://mafreebox.freebox.fr/api/v16"),
         ("FREEBOX_API_BASE_URL", "https://"),
+        ("FREEBOX_API_BASE_URL", "http://192.168.1.254"),
         ("FREEBOX_REQUEST_TIMEOUT", "soon"),
+        ("FREEBOX_REQUEST_TIMEOUT", "0"),
+        ("FREEBOX_REQUEST_TIMEOUT", "-1"),
+        ("FREEBOX_REQUEST_TIMEOUT", "nan"),
+        ("FREEBOX_REQUEST_TIMEOUT", "inf"),
     ],
 )
 def test_a_mistyped_setting_is_refused_by_name(monkeypatch, name, value):
@@ -58,3 +63,5 @@ def test_plain_http_is_used_only_when_asked_for(monkeypatch, transport):
 
     monkeypatch.setenv("FREEBOX_TRANSPORT", "HTTP")
     assert Settings().base_url == "http://mafreebox.freebox.fr"
+    monkeypatch.setenv("FREEBOX_API_BASE_URL", "http://192.168.1.254")
+    assert Settings().base_url == "http://192.168.1.254"

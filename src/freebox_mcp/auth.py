@@ -91,8 +91,15 @@ class TokenStore:
     def delete(self) -> None:
         """Remove the file, what an interrupted save left beside it, and its folder once empty."""
         target = self.path.resolve()
-        for leftover in (target.with_suffix(".tmp"), target, self.path):
-            leftover.unlink(missing_ok=True)
+        try:
+            for leftover in (target.with_suffix(".tmp"), target, self.path):
+                leftover.unlink(missing_ok=True)
+        except OSError as error:
+            raise FreeboxError(
+                f"The older pairing in {self.path} cannot be deleted ({error.strerror}). Delete "
+                "that file yourself: it is used before the pairing in the Keychain.",
+                "credentials_not_deleted",
+            ) from error
         try:
             self.path.parent.rmdir()
         except OSError:

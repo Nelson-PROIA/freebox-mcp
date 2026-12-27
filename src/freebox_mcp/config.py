@@ -30,9 +30,12 @@ def _choice(name: str, default: str) -> str:
 
 def _seconds(name: str, default: float) -> float:
     try:
-        return float(os.environ.get(name, "").strip() or default)
-    except ValueError as error:
-        raise FreeboxError(f"{name} must be a number of seconds.", "invalid_setting") from error
+        seconds = float(os.environ.get(name, "").strip() or default)
+    except ValueError:
+        seconds = 0
+    if not 0 < seconds < float("inf"):
+        raise FreeboxError(f"{name} must be a number of seconds above 0.", "invalid_setting")
+    return seconds
 
 
 def _names(name: str) -> tuple[str, ...]:
@@ -44,9 +47,10 @@ def _names(name: str) -> tuple[str, ...]:
 class Settings:
     """Everything the environment can change.
 
-    ``transport`` is ``https``, or ``http`` to give up encryption on purpose. ``auto`` is still
-    accepted and means ``https``: it used to fall back to plain HTTP. ``base_url_override`` is
-    another address for the box, such as the public one to use it from outside.
+    ``transport`` is ``https``, or ``http`` to give up encryption on purpose, which nothing else
+    does. ``auto`` is still accepted and means ``https``: it used to fall back to plain HTTP.
+    ``base_url_override`` is another address for the box, such as the public one to use it from
+    outside.
 
     ``include_sections`` and ``exclude_sections`` narrow the tools to some API sections, which
     keeps the list manageable for a model when only a few areas matter.
@@ -97,6 +101,11 @@ class Settings:
             problem = (
                 "FREEBOX_API_BASE_URL must look like https://example.fbxos.fr:55688, with nothing "
                 "after the port."
+            )
+        elif self.base_url.startswith("http:") and self.transport != "http":
+            problem = (
+                "FREEBOX_API_BASE_URL gives up encryption with http://. Use https://, or set "
+                "FREEBOX_TRANSPORT=http as well if that is really what you want."
             )
         if problem:
             raise FreeboxError(problem, "invalid_setting")
