@@ -35,8 +35,8 @@ never edited per-endpoint, and app registration / login live in the CLI, not as 
   reach `dev.freebox.fr`); a doc change that alters the spec is tested and released on its own. See
   *Regenerating the spec* below.
 - **Secure**: the app token stays on your machine, in the macOS Keychain or in a `0600` file on other
-  systems. Sessions use HMAC-SHA1, TLS is verified against the bundled Freebox
-  root CAs, and passwords are hidden in tool results. See [SECURITY.md](SECURITY.md).
+  systems. The box is always reached over HTTPS, verified against the bundled Freebox root CAs, and
+  passwords are hidden in tool results. See [SECURITY.md](SECURITY.md).
 
 ## Quick start
 
@@ -102,7 +102,7 @@ freebox-mcp                 run the MCP server over stdio (default)
 freebox-mcp --http          run over streamable-HTTP (--host/--port)
 freebox-mcp authorize       register the app (press the button on the box)
 freebox-mcp login           open a session and print granted permissions
-freebox-mcp discover        print discovery info and the chosen transport
+freebox-mcp discover        print what the box says about itself, and the address used
 freebox-mcp tools           list the generated MCP tools
 freebox-mcp sections        list API sections + tool counts (values for FREEBOX_SECTIONS)
 freebox-mcp call OP [JSON]  invoke one operation, e.g. `freebox-mcp call get_system`
@@ -114,8 +114,9 @@ freebox-mcp migrate-credentials
 
 | Env var | Default | Purpose |
 |---|---|---|
-| `FREEBOX_TRANSPORT` | `auto` | `auto` (verified HTTPS, or LAN HTTP when the box offers no HTTPS or does not answer on it; a certificate that fails verification is an error), `https` (never HTTP), or `http`. |
-| `FREEBOX_API_BASE_URL` | — | Force a base URL, e.g. `https://xxxx.fbxos.fr:55688` (TLS). |
+| `FREEBOX_TRANSPORT` | `https` | `https`: verified, at the box's local address. `http` gives up encryption: only for a box too old to answer over HTTPS. |
+| `FREEBOX_API_BASE_URL` | — | Another address for the box, e.g. `https://xxxx.fbxos.fr:55688`. To use it from outside, turn on remote access and give the `public_url` that `freebox-mcp discover` prints. |
+| `FREEBOX_REQUEST_TIMEOUT` | `20` | How many seconds to wait for an answer. |
 | `FREEBOX_SECTIONS` | — | Comma list to expose only some sections, e.g. `wifi,lan,system`. |
 | `FREEBOX_EXCLUDE_SECTIONS` | — | Comma list of sections to hide. Setting both this and `FREEBOX_SECTIONS` is an error. |
 | `FREEBOX_SHOW_SECRETS` | off | Set to `1` to show passwords, such as the Wi-Fi key, in tool results. Hidden values can never be saved back. |
@@ -128,6 +129,15 @@ Scoping the sections keeps the tool surface small when you only care about a few
 > `parental`, etc.) for this app in the Freebox OS web UI: *Paramètres ▸ Gestion des accès ▸
 > Applications* — no walking to the box.
 
+## Known limitations
+
+- What Free does not document cannot be generated. `get_rrd` has no inputs for that reason: use
+  `post_rrd` to read the history, which needs the `settings` permission.
+- The path of `post_airmedia_receviers_receiver_name` is misspelled in Free's documentation, so the
+  tool is misspelled too.
+- When a request repeats the identifier of its own path, the tool asks for both: `id__path` is the
+  item to change, and `id` a field of the new content.
+
 ## Regenerating the spec
 
 ```bash
@@ -138,7 +148,8 @@ python -m tools.build --offline  # rebuild from the committed cache (determinist
 `dev.freebox.fr` blocks GitHub-hosted runner IPs, so the scrape runs on a **France-reachable host**
 — e.g. a daily timer on an always-on Raspberry Pi (`scripts/regenerate.sh`). On a spec change it
 bumps the version, tags, and pushes; the GitHub **release** pipeline (which needs no access to the
-docs host) then publishes PyPI + signed GHCR + GitHub Release automatically.
+docs host) then publishes PyPI + signed GHCR + GitHub Release automatically. A new spec that lost a
+command or a field stops there instead, until somebody has looked (`tools/compare.py`).
 
 ## Development
 

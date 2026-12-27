@@ -6,13 +6,17 @@ consumed as `uvx freebox-mcp`.
 `requires-python >=3.11`. Only `tools/bump.py` changes the package version: inside the Pi's
 `regenerate.sh` run when Free's docs change, or by hand to release a change in `src/` (see Release
 path). Never edit the number itself and never trust a version quoted in prose. Runtime deps are
-deliberately two, `fastmcp` and `httpx`; the Keychain is reached through the macOS `security`
-command for that reason, not a keyring library. `beautifulsoup4` is pipeline-only and must never
-become a runtime import.
+deliberately two, `fastmcp` and `httpx`, which both bring the `anyio` used here; the Keychain is
+reached through the macOS `security` command for that reason, not a keyring library.
+`beautifulsoup4` is pipeline-only and must never become a runtime import.
 
 `uvx` ignores `uv.lock` and installs the newest versions the ranges allow, so a range is a promise to
 every user. `fastmcp` stays below 5 until 5 is tested: it has announced that it will stop accepting
 the `httpx` client this server is built on.
+
+The lock takes only releases that are at least a week old (`exclude-newer`), so that a hijacked one
+is found before it gets here. When a security fix cannot wait, let that one package through with
+`exclude-newer-package` instead of removing the rule.
 
 ## The contract, this is the whole point of the project
 
@@ -25,7 +29,8 @@ tools/parse.py          cache                ->  tools/cache/ir.json
 tools/build_openapi.py  ir.json              ->  spec/freebox-openapi.json
 FastMCP.from_openapi()  spec                 ->  the MCP tools, built at runtime
 tools/build.py          runs the whole chain (--offline skips the scrape)
-scripts/regenerate.sh   build, test, bump, tag, push. Daily systemd timer on the Pi.
+tools/compare.py        lists the commands and fields that a new spec lost
+scripts/regenerate.sh   build, compare, test, bump, tag, push. Daily systemd timer on the Pi.
 ```
 
 **Never hand-edit generated output. Never add a per-endpoint special case, whitelist, or post-gen
@@ -46,6 +51,10 @@ Two gates enforce that, do not weaken either to make a change land:
   `operationId` from the spec.
 - The `spec-drift` CI job rebuilds the spec offline from the committed cache and fails on any diff.
 
+The nightly job releases additions on its own and stops on a loss. Tests run there on pages nobody
+has read yet: never assert a total or a name that Free may change, derive it from the pages. When
+Free really removed something, commit the rebuilt spec by hand and the next run goes on from there.
+
 ## Commands
 
 ```bash
@@ -64,8 +73,12 @@ FREEBOX_TEST=1 uv run pytest -m live               # opt-in, needs an authorized
 - The certificate the box presents has no Authority Key Identifier, and Python 3.13 made strict
   certificate checks the default. `tls.py` turns only that strictness off. Putting it back breaks
   HTTPS to every box.
-- A failed certificate check must stay an error. Falling back to plain HTTP on it exposed the session
-  token for weeks without anyone noticing.
+- There is no fallback to plain HTTP, on any failure. The one that existed exposed the session token
+  for weeks without anyone noticing.
+- The box decodes `%2F` and follows `..` before it picks the command (seen on firmware 4.13.7).
+  `routes.py` refuses the identifiers that would reach another one, and that is what makes
+  `allow_path_slashes` safe to turn on.
+- In an address the box reads `1` as yes and ignores `true` without a word.
 - `spec/freebox-openapi.json` is 1 MB. Query it with `python3`, never Read it whole.
 - `tools/cache/html/` is committed on purpose. `dev.freebox.fr` blocks GitHub runner IPs, so the
   offline rebuild from that cache is the only reproducibility check CI can run.
@@ -98,6 +111,7 @@ git tag vX.Y.Z <the merge commit> && git push origin vX.Y.Z
 Freebox Server Mini (r1), FTTH, api v16, at `mafreebox.freebox.fr`, 2.4 GHz Wi-Fi only with one AP.
 The pairing is in the macOS Keychain (service `freebox-mcp`), and the global
 `Read(~/.config/freebox-mcp/**)` deny blocks reading an older file: debug auth from behaviour, not by
-opening either. Verified HTTPS on port 55688 works from the LAN. The box keeps 30 days of history:
+opening either. `https://mafreebox.freebox.fr` works from the LAN; the box's local IP address only does
+with that name in the certificate check. The box keeps 30 days of history:
 `post_rrd` reads it, and needs the `settings` right, unlike `get_rrd`, whose query Free does not
 document.
