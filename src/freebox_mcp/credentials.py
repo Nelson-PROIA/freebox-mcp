@@ -17,15 +17,14 @@ log = logging.getLogger("freebox_mcp.credentials")
 
 
 class CredentialStore:
-    """Reads the Keychain first, then the file, and saves to the Keychain when there is one."""
+    """Reads the Keychain first, then the file, and saves to the Keychain when there is one.
+
+    A pairing costs a walk to the box, so one that the Keychain refuses is saved in the file.
+    """
 
     def __init__(self, file: TokenStore, keychain: KeychainStore | None):
         self.file = file
         self.keychain = keychain
-
-    @property
-    def location(self) -> str:
-        return "the macOS Keychain" if self.keychain else f"{self.file.path} (0600)"
 
     def get(self, uid: str | None) -> BoxCredentials | None:
         if self.keychain:
@@ -38,11 +37,17 @@ class CredentialStore:
                     return credentials
         return self.file.get(uid)
 
-    def set(self, uid: str | None, credentials: BoxCredentials) -> None:
+    def set(self, uid: str | None, credentials: BoxCredentials) -> str:
+        """Save a pairing and return where it went, in words for the person who paired."""
         if self.keychain:
-            self.keychain.set(uid or "default", credentials)
-        else:
-            self.file.set(uid, credentials)
+            try:
+                self.keychain.set(uid or "default", credentials)
+            except KeychainError as error:
+                log.warning("%s Saving to %s instead.", error, self.file.path)
+            else:
+                return "the macOS Keychain"
+        self.file.set(uid, credentials)
+        return f"{self.file.path} (0600)"
 
     def has_other_boxes(self, uid: str | None) -> bool:
         return any(saved != (uid or "default") for saved in self.file.uids())

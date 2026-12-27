@@ -22,6 +22,12 @@ log = logging.getLogger("freebox_mcp.discovery")
 
 LAN_URL = "http://mafreebox.freebox.fr"
 
+UNREACHABLE = (
+    "The Freebox did not answer. Check that this computer is on the Freebox's own network, "
+    "not a phone hotspot or another Wi-Fi, and that the box has finished starting. "
+    "This is not a pairing problem: freebox-mcp looks for the box again on the next call."
+)
+
 
 @dataclass(frozen=True)
 class Discovery:
@@ -56,6 +62,8 @@ def fetch_discovery(settings: Settings, client: httpx.Client | None = None) -> D
     client = client or httpx.Client(timeout=settings.https_probe_timeout)
     try:
         data = client.get(settings.discovery_url).json()
+    except (httpx.HTTPError, ValueError) as error:
+        raise FreeboxError(UNREACHABLE, "box_unreachable") from error
     finally:
         if owns:
             client.close()

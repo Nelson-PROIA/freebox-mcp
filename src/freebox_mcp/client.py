@@ -25,17 +25,12 @@ import httpx
 from .auth import BoxCredentials, FreeboxError, open_session
 from .config import Settings
 from .credentials import CredentialStore
-from .discovery import LAN_URL, Endpoint, choose_endpoint
+from .discovery import LAN_URL, UNREACHABLE, Endpoint, choose_endpoint
 from .redaction import carries_placeholder, hide_secrets
 from .tls import freebox_ssl_context
 
 log = logging.getLogger("freebox_mcp.client")
 
-UNREACHABLE = (
-    "The Freebox did not answer. Check that this computer is on the Freebox's own network, "
-    "not a phone hotspot or another Wi-Fi, and that the box has finished starting. "
-    "freebox-mcp looks for it again on the next call."
-)
 NOT_PAIRED = (
     "freebox-mcp is not paired with this Freebox yet. Run `freebox-mcp authorize`, then "
     "confirm on the front panel of the box."
@@ -101,10 +96,7 @@ class BoxConnection:
             return self._link
         async with self._link_lock:
             if self._link is None:
-                try:
-                    endpoint = await asyncio.to_thread(self._discover, self._settings)
-                except (httpx.HTTPError, ValueError) as error:
-                    raise FreeboxError(UNREACHABLE, "box_unreachable") from error
+                endpoint = await asyncio.to_thread(self._discover, self._settings)
                 credentials = await asyncio.to_thread(self._store.get, endpoint.discovery.uid)
                 self._session_token = None
                 self._link = Link(endpoint, credentials)

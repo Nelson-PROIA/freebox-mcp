@@ -30,7 +30,7 @@ from .auth import (
 from .client import build_client
 from .config import load_settings
 from .credentials import open_store
-from .discovery import choose_endpoint
+from .discovery import UNREACHABLE, choose_endpoint
 from .server import create_server
 from .spec import load_spec
 
@@ -69,6 +69,7 @@ def cmd_discover(args) -> int:
 
 def cmd_authorize(args) -> int:
     settings = load_settings()
+    store = open_store(settings)
     endpoint = choose_endpoint(settings)
     from .tls import freebox_ssl_context
 
@@ -92,8 +93,7 @@ def cmd_authorize(args) -> int:
             http, endpoint.api_path_prefix, req.track_id, timeout=args.timeout
         )
     if status == "granted":
-        store = open_store(settings)
-        store.set(
+        location = store.set(
             endpoint.discovery.uid,
             BoxCredentials(
                 app_id=settings.app_id,
@@ -102,7 +102,7 @@ def cmd_authorize(args) -> int:
                 box_model=endpoint.discovery.box_model_name,
             ),
         )
-        print(f"✓ Authorized. Credentials saved to {store.location}.")
+        print(f"✓ Authorized. Credentials saved to {location}.")
         return 0
     print(f"✗ Authorization {status}. Re-run and press the button in time.", file=sys.stderr)
     return 1
@@ -124,12 +124,7 @@ async def _login() -> dict:
 
 
 def cmd_login(args) -> int:
-    try:
-        info = asyncio.run(_login())
-    except FreeboxError as e:
-        print(f"✗ {e} (error_code={e.error_code})", file=sys.stderr)
-        return 1
-    print(json.dumps(info, indent=2))
+    print(json.dumps(asyncio.run(_login()), indent=2))
     return 0
 
 
@@ -153,9 +148,11 @@ async def _call(op_id: str, payload: dict | None, params: dict) -> object:
         if name not in params:
             raise SystemExit(f"missing path param: {name}")
         path = path.replace("{" + name + "}", str(params.pop(name)))
+    is_form = "application/x-www-form-urlencoded" in op.get("requestBody", {}).get("content", {})
+    body = {"data" if is_form else "json": payload}
     client, _ = build_client(settings, open_store(settings))
     try:
-        r = await client.request(method.upper(), path, params=params or None, json=payload)
+        r = await client.request(method.upper(), path, params=params or None, **body)
         try:
             return r.json()
         except Exception:  # noqa: BLE001
@@ -169,7 +166,7 @@ def cmd_call(args) -> int:
     params = dict(kv.split("=", 1) for kv in args.param)
     result = asyncio.run(_call(args.operation, payload, params))
     print(json.dumps(result, indent=2, ensure_ascii=False))
-    return 0
+    return 1 if isinstance(result, dict) and result.get("freebox_error") else 0
 
 
 def cmd_tools(args) -> int:
@@ -213,11 +210,7 @@ def cmd_sections(args) -> int:
 def cmd_migrate_credentials(args) -> int:
     """Move the pairing saved in the 0600 file into the macOS Keychain, then delete the file."""
     settings = load_settings()
-    try:
-        uids = open_store(settings).move_file_to_keychain()
-    except FreeboxError as e:
-        print(f"✗ {e} (error_code={e.error_code})", file=sys.stderr)
-        return 1
+    uids = open_store(settings).move_file_to_keychain()
     if uids:
         print(
             f"✓ Moved the pairing of {len(uids)} Freebox to the macOS Keychain and deleted "
@@ -275,7 +268,14 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     _setup_logging(getattr(args, "verbose", False))
-    return args.func(args)
+    try:
+        return args.func(args)
+    except httpx.HTTPError:
+        problem = FreeboxError(UNREACHABLE, "box_unreachable")
+    except FreeboxError as error:
+        problem = error
+    print(f"✗ {problem} (error_code={problem.error_code})", file=sys.stderr)
+    return 1
 
 
 if __name__ == "__main__":

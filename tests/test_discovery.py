@@ -10,7 +10,7 @@ import pytest
 from freebox_mcp import discovery
 from freebox_mcp.auth import FreeboxError
 from freebox_mcp.config import Settings
-from freebox_mcp.discovery import Discovery, choose_endpoint
+from freebox_mcp.discovery import Discovery, choose_endpoint, fetch_discovery
 
 
 def _disc(**kw) -> Discovery:
@@ -73,6 +73,24 @@ def test_a_bad_certificate_never_falls_back_to_plain_http(monkeypatch):
     with pytest.raises(FreeboxError, match="FREEBOX_TRANSPORT=http") as raised:
         choose_endpoint(Settings(), _disc())
     assert raised.value.error_code == "untrusted_certificate"
+
+
+@pytest.mark.parametrize(
+    "answer",
+    [
+        httpx.ConnectTimeout("timed out"),
+        httpx.Response(200, html="<h1>Welcome to the hotel Wi-Fi</h1>"),
+    ],
+)
+def test_a_box_that_is_not_there_says_so(answer):
+    def reply(request: httpx.Request) -> httpx.Response:
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+
+    with pytest.raises(FreeboxError, match="did not answer") as raised:
+        fetch_discovery(Settings(), httpx.Client(transport=httpx.MockTransport(reply)))
+    assert raised.value.error_code == "box_unreachable"
 
 
 def test_https_that_is_only_unreachable_falls_back_to_lan_http(monkeypatch):

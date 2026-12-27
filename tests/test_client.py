@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import httpx
 
-from freebox_mcp.auth import BoxCredentials
+from freebox_mcp.auth import BoxCredentials, FreeboxError
+from freebox_mcp.discovery import UNREACHABLE
 from freebox_mcp.redaction import PLACEHOLDER
 from tests.fake_box import FakeBox, endpoint
 
@@ -80,14 +81,14 @@ async def test_an_expired_session_is_renewed_once(box):
 
 
 async def test_a_server_started_while_the_box_is_away_recovers(box):
-    box.found_at = [httpx.ConnectError("no route to host"), endpoint()]
+    box.found_at = [FreeboxError(UNREACHABLE, "box_unreachable"), endpoint()]
     async with box.client() as client:
         first = await client.get("/system/")
         second = await client.get("/system/")
 
     assert first.status_code == 503
     assert first.json()["error_code"] == "box_unreachable"
-    assert "authorize" not in first.json()["msg"]
+    assert "not a pairing problem" in first.json()["msg"]
     assert second.status_code == 200
     assert box.searches == 2
 

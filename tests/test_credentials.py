@@ -95,11 +95,19 @@ def test_the_move_deletes_the_file_only_after_every_copy_is_checked(security, tm
 def test_new_pairings_go_to_the_keychain_on_a_mac(security, tmp_path, monkeypatch):
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
     store = open_store(Settings())
-    store.set("uid-1", PAIRING)
 
-    assert store.location == "the macOS Keychain"
+    assert store.set("uid-1", PAIRING) == "the macOS Keychain"
     assert not (tmp_path / "freebox-mcp" / "credentials.json").exists()
     assert "uid-1" in security.items
+
+
+def test_a_new_pairing_survives_a_keychain_that_refuses_it(security, tmp_path, monkeypatch):
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+    security.locked = True
+    store = open_store(Settings())
+
+    assert "credentials.json" in store.set("uid-1", PAIRING)
+    assert store.get("uid-1") == PAIRING
 
 
 def test_the_file_is_used_when_asked_for_or_without_a_keychain(security, tmp_path, monkeypatch):
