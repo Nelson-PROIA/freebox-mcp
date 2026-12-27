@@ -2,8 +2,8 @@
 
     git show HEAD:spec/freebox-openapi.json | python -m tools.compare
 
-A page that Free moved, or a sentence they reworded, can make the parser lose commands or
-fields while every test still passes. Additions are what the job is there to release. A loss is
+A page that Free moved, or a sentence they reworded, can make the parser lose commands, fields or
+sections while every test still passes. Additions are what the job is there to release. A loss is
 listed and ends the job with an error, so that somebody looks at it: when Free really removed
 something, committing the new spec by hand accepts it.
 """
@@ -17,7 +17,10 @@ from .common import OPENAPI_PATH, read_json
 
 
 def offered(spec: dict) -> set[str]:
-    """Every tool of a spec, and every input that each of them accepts."""
+    """Every tool of a spec, every input that each of them accepts, and every section.
+
+    The sections matter because people name them in ``FREEBOX_SECTIONS``.
+    """
     schemas = spec["components"]["schemas"]
     found = set()
     for operations in spec["paths"].values():
@@ -31,6 +34,7 @@ def offered(spec: dict) -> set[str]:
                 fields = schema.get("properties", {}).items()
                 inputs |= {name for name, field in fields if not field.get("readOnly")}
             found |= {tool} | {f"{tool}: {name}" for name in inputs}
+            found |= {f"section {tag}" for tag in operation.get("tags", [])}
     return found
 
 

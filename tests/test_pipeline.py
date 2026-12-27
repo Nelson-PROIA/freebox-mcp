@@ -255,17 +255,35 @@ def test_every_tool_accepts_what_the_documentation_shows_being_sent(spec, ir):
     assert refused == []
 
 
-def test_a_lost_command_or_field_is_named_and_an_addition_is_welcome(spec, monkeypatch, capsys):
+def _taking(tool: str, schema: dict) -> dict:
+    content = {"application/json": {"schema": schema}}
+    return {"operationId": tool, "requestBody": {"content": content}}
+
+
+def test_a_lost_command_or_field_is_named_and_an_addition_is_welcome(monkeypatch, capsys):
     def exit_code(before: dict, after: dict) -> int:
         monkeypatch.setattr("sys.stdin", io.StringIO(json.dumps(before)))
         monkeypatch.setattr(compare, "read_json", lambda path: after)
         return compare.main()
 
-    smaller = json.loads(json.dumps(spec))
+    shared = {"$ref": "#/components/schemas/Fetch"}
+    larger = {
+        "components": {"schemas": {"Fetch": {"properties": {"db": {}, "from": {}}}}},
+        "paths": {
+            "/system/": {"get": {"operationId": "get_system"}},
+            "/rrd/": {"post": _taking("post_rrd", shared)},
+            "/lan/": {
+                "put": _taking("put_lan", {"properties": {"name": {}, "ip": {}}})
+                | {"tags": ["lan"]}
+            },
+        },
+    }
+    smaller = json.loads(json.dumps(larger))
     del smaller["paths"]["/system/"]
-    del smaller["components"]["schemas"]["RRDFetch"]["properties"]["db"]
+    del smaller["components"]["schemas"]["Fetch"]["properties"]["db"]
+    smaller["paths"]["/lan/"]["put"] = _taking("put_lan", {"properties": {"name": {}}})
 
-    assert exit_code(before=smaller, after=spec) == 0
-    assert exit_code(before=spec, after=smaller) == 1
+    assert exit_code(before=smaller, after=larger) == 0
+    assert exit_code(before=larger, after=smaller) == 1
     named = [line.strip() for line in capsys.readouterr().err.splitlines()]
-    assert {"get_system", "post_rrd: db"} <= set(named)
+    assert named[1:] == ["get_system", "post_rrd: db", "put_lan: ip", "section lan"]
