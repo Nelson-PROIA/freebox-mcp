@@ -14,7 +14,7 @@ import re
 import time
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from .common import (
     DOC_BASE_URL,
@@ -23,6 +23,7 @@ from .common import (
     MANIFEST_PATH,
     write_json,
 )
+from .inventory import Inventory, parse_inventory
 
 USER_AGENT = (
     "Mozilla/5.0 (compatible; freebox-mcp-spec-generator/0.1; "
@@ -43,7 +44,7 @@ def _fetch(url: str) -> bytes:
     for attempt in range(ATTEMPTS):
         try:
             req = urllib.request.Request(url, headers=headers)
-            with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:  # noqa: S310 (trusted host)
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
                 return resp.read()
         except Exception as exc:  # noqa: BLE001
             last_exc = exc
@@ -75,16 +76,18 @@ def discover_sections(index_html: str) -> list[str]:
     return slugs
 
 
+def pages_to_fetch(index_html: str, inventory: Inventory) -> list[str]:
+    """The pages that the index links to, then any other that the inventory names.
+
+    A page that only the index had forgotten would otherwise keep the copy of an earlier run, and
+    the nightly job would go on reporting that nothing changed.
+    """
+    named = {entry.page for entry in (*inventory.operations, *inventory.objects)} - {""}
+    return list(dict.fromkeys([*discover_sections(index_html), *sorted(named)]))
+
+
 def _sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
-
-
-def _doc_version(inventory: bytes) -> str:
-    """Extract the doc version hash from the objects.inv header (line 3)."""
-    for line in inventory.split(b"\n", 4)[:4]:
-        if line.startswith(b"# Version:"):
-            return line.split(b":", 1)[1].strip().decode("utf-8", "replace")
-    return "unknown"
 
 
 def main() -> int:
@@ -98,10 +101,10 @@ def main() -> int:
 
     inventory = _fetch(urllib.parse.urljoin(base, "objects.inv"))
     INVENTORY_PATH.write_bytes(inventory)
-    version = _doc_version(inventory)
-    print(f"[scrape] doc version: {version}")
+    documented = parse_inventory(inventory)
+    print(f"[scrape] doc version: {documented.version}")
 
-    sections = discover_sections(index_html)
+    sections = pages_to_fetch(index_html, documented)
     print(f"[scrape] {len(sections)} sections discovered: {', '.join(sections)}")
 
     files: dict[str, dict[str, object]] = {
@@ -126,8 +129,8 @@ def main() -> int:
         MANIFEST_PATH,
         {
             "doc_base_url": base,
-            "doc_version": version,
-            "scraped_at": datetime.now(timezone.utc).isoformat(),
+            "doc_version": documented.version,
+            "scraped_at": datetime.now(UTC).isoformat(),
             "section_slugs": sections,
             "files": files,
         },

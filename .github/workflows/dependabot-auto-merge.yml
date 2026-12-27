@@ -1,8 +1,11 @@
 name: Dependabot auto-merge
 
-# When CI succeeds on a Dependabot PR, merge it. Runs *after* CI (workflow_run)
-# rather than via branch protection, because requiring status checks on `main`
-# would also block the regeneration cron's direct push from the Pi.
+# When CI succeeds on a Dependabot PR that only carries patch updates, merge it. Minor and
+# major updates wait for a review. Runs *after* CI (workflow_run) rather than via branch
+# protection, because requiring status checks on `main` would also block the regeneration
+# job's direct push from the Pi. Dependabot declares the update type in its commit message, but
+# not for a security update, so the version numbers have to agree as well.
+# dependabot/fetch-metadata does the same but only works on a pull_request event.
 on:
   workflow_run:
     workflows: ["CI"]
@@ -25,13 +28,24 @@ jobs:
       - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
-      - name: Merge the Dependabot PR (CI already passed)
+      - name: Merge a patch-only Dependabot PR (CI already passed)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
-          HEAD: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
-          pr=$(gh pr list --repo "$REPO" --head "$HEAD" --state open --json number --jq '.[0].number // empty')
-          if [ -z "$pr" ]; then echo "No open PR for $HEAD"; exit 0; fi
-          echo "Auto-merging PR #$pr ($HEAD)"
-          gh pr merge "$pr" --repo "$REPO" --squash --delete-branch
+          pr=$(gh pr list --repo "$REPO" --state open --limit 100 --json number,headRefOid,author \
+            --jq "map(select(.headRefOid == \"$HEAD_SHA\" and .author.login == \"app/dependabot\")) | .[0].number // empty")
+          if [ -z "$pr" ]; then echo "No open Dependabot PR at $HEAD_SHA"; exit 0; fi
+          updates=$(gh pr view "$pr" --repo "$REPO" --json commits --jq '
+            .commits[].messageBody
+            | (scan("update-type: *(\\S+)")[0]),
+              (scan("from (\\S+) to (\\S+)") | map(gsub("^[`v]+|[`.,]+$"; "") | split("."))
+               | if all(.[]; length == 3) and .[0][0:2] == .[1][0:2]
+                 then "version-update:semver-patch" else "a larger step" end)' | sort -u)
+          echo "PR #$pr contains: ${updates:-no recognizable update}"
+          if [ "$updates" != "version-update:semver-patch" ]; then
+            echo "Not patch-only, so it waits for a review."
+            exit 0
+          fi
+          gh pr merge "$pr" --repo "$REPO" --squash --delete-branch --match-head-commit "$HEAD_SHA"

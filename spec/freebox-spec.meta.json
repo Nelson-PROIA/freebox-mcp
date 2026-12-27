@@ -4,9 +4,9 @@
   "scraped_at": "2026-06-21T00:53:12.898158+00:00",
   "spec_version": "9ba63963",
   "counts": {
-    "paths": 155,
-    "operations": 232,
+    "paths": 158,
+    "operations": 235,
     "schemas": 117,
-    "error_codes": 309
+    "error_codes": 260
   }
 }

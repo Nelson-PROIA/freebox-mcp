@@ -73,6 +73,7 @@ def _split_uri(uri: str, name: str) -> tuple[str, str]:
 
 
 def parse_inventory(raw: bytes) -> Inventory:
+    """Read the inventory. A trailing ``[]`` says that a field is a list: it is not in its name."""
     head, _, _ = raw.partition(b"\n# The remainder")
     header_lines = head.split(b"\n")
     project = version = "unknown"
@@ -106,8 +107,9 @@ def parse_inventory(raw: bytes) -> Inventory:
             objects.append(JsonObject(name=name, page=page, anchor=anchor))
         elif domain == "json" and kind == "property":
             obj, _, prop_path = name.partition(".")
+            path = prop_path.removesuffix("[]")
             properties.append(
-                JsonProperty(object=obj, path=prop_path, name=name, page=page, anchor=anchor)
+                JsonProperty(object=obj, path=path, name=name, page=page, anchor=anchor)
             )
 
     operations.sort(key=lambda o: (o.path, o.method))

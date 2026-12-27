@@ -1,19 +1,29 @@
 version: 2
 updates:
   # Keep the SHA-pinned GitHub Actions current (Dependabot updates the pin + comment).
+  # Patch updates come in one PR and merge themselves once CI passes; the rest wait for a review.
+  # The cooldown leaves a week for a compromised release to be caught before it can merge.
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
-      actions:
-        patterns: ["*"]
+      actions-patch:
+        update-types: ["patch"]
+      actions-minor:
+        update-types: ["minor"]
 
-  # Python dependencies (uv reads the standard pip ecosystem).
-  - package-ecosystem: pip
+  # Python dependencies, through the uv ecosystem because pip does not update uv.lock.
+  - package-ecosystem: uv
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
-      python:
-        patterns: ["*"]
+      python-patch:
+        update-types: ["patch"]
+      python-minor:
+        update-types: ["minor"]

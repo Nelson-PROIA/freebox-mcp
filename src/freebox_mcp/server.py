@@ -16,40 +16,42 @@ live in the CLI (`freebox-mcp authorize`), not as injected tools.
 
 from __future__ import annotations
 
-import logging
+import re
+from collections import Counter
+from typing import Any, cast
 
 from fastmcp import FastMCP
 from fastmcp.server.providers.openapi import MCPType, RouteMap
 
-from .auth import TokenStore
-from .client import build_client, build_session_manager
+from .auth import FreeboxError
+from .client import build_client
 from .config import Settings, load_settings
-from .discovery import Discovery, Endpoint, choose_endpoint
+from .credentials import open_store
 from .spec import load_spec
 
-log = logging.getLogger("freebox_mcp.server")
-
-_DEFAULT_DISCOVERY = Discovery(
-    api_domain=None,
-    https_port=None,
-    https_available=False,
-    api_base_url="/api/",
-    api_version="8.0",
-    box_model_name=None,
-    uid=None,
-)
+NOT_TOOLS = r"^/(login|ws)/"
 
 
-def _resolve_endpoint(settings: Settings) -> Endpoint:
-    try:
-        return choose_endpoint(settings)
-    except Exception as exc:  # noqa: BLE001
-        log.warning("Freebox discovery failed (%r); defaulting to LAN HTTP.", exc)
-        return Endpoint(
-            base_url="http://mafreebox.freebox.fr",
-            secure=False,
-            api_path_prefix=_DEFAULT_DISCOVERY.api_path_prefix,
-            discovery=_DEFAULT_DISCOVERY,
+def tool_sections(spec: dict) -> Counter[str]:
+    """How many tools each API section holds, read from the generated spec."""
+    return Counter(
+        tag
+        for path, operations in spec["paths"].items()
+        if not re.match(NOT_TOOLS, path)
+        for operation in operations.values()
+        for tag in operation.get("tags", [])
+    )
+
+
+def _check_sections(settings: Settings, spec: dict) -> None:
+    """Refuse a section that does not exist: ignoring it could expose tools meant to be hidden."""
+    asked = {*settings.include_sections, *settings.exclude_sections}
+    unknown = sorted(asked - set(tool_sections(spec)))
+    if unknown:
+        raise FreeboxError(
+            f"There is no API section named {', '.join(unknown)}. `freebox-mcp sections` lists "
+            "the names that FREEBOX_SECTIONS and FREEBOX_EXCLUDE_SECTIONS accept.",
+            "invalid_setting",
         )
 
 
@@ -60,7 +62,7 @@ def _route_maps(settings: Settings) -> list[RouteMap]:
     WebSocket channels that can't work as plain HTTP tools — exclude both.
     FREEBOX_SECTIONS optionally narrows the surface by section tag.
     """
-    maps = [RouteMap(pattern=r"^/(login|ws)/", mcp_type=MCPType.EXCLUDE)]
+    maps = [RouteMap(pattern=NOT_TOOLS, mcp_type=MCPType.EXCLUDE)]
     if settings.include_sections:
         for section in settings.include_sections:
             maps.append(RouteMap(tags={section}, mcp_type=MCPType.TOOL))
@@ -73,19 +75,22 @@ def _route_maps(settings: Settings) -> list[RouteMap]:
 
 
 def create_server(settings: Settings | None = None) -> FastMCP:
+    """Build the server. Nothing contacts the box yet: the first tool call finds it.
+
+    FastMCP 4 is written for ``httpx2`` clients and still accepts the ``httpx`` one built here.
+    """
     settings = settings or load_settings()
     spec = load_spec()
-    store = TokenStore(settings.credentials_path)
-    endpoint = _resolve_endpoint(settings)
-    session = build_session_manager(settings, endpoint, store)
-    client = build_client(settings, endpoint, session)
+    _check_sections(settings, spec)
+    client, _ = build_client(settings, open_store(settings))
 
     # The tool surface is the verbatim output of the generator — nothing added,
     # nothing edited afterwards.
     return FastMCP.from_openapi(
         spec,
-        client=client,
+        client=cast("Any", client),
         name="Freebox OS",
         route_maps=_route_maps(settings),
         validate_output=False,
+        allow_path_slashes=True,
     )

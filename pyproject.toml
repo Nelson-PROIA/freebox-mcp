@@ -1,6 +1,6 @@
 [project]
 name = "freebox-mcp"
-version = "0.1.2"
+version = "0.1.3"
 description = "Spec-driven MCP server for the Freebox OS API, generated from the official documentation."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -11,7 +11,7 @@ keywords = ["freebox", "mcp", "model-context-protocol", "openapi", "freebox-os"]
 # Runtime deps are intentionally lean: the server only needs to load a JSON
 # OpenAPI document and speak HTTP/MCP. No HTML/parsing libs at runtime.
 dependencies = [
-    "fastmcp>=3.4",
+    "fastmcp~=4.2.10",
     "httpx>=0.27",
 ]
 
@@ -29,6 +29,7 @@ dev = [
     "pytest-asyncio>=1.4.0",
     "respx>=0.23.1",
     "ruff>=0.6",
+    "trustme>=1.2",
     { include-group = "pipeline" },
 ]
 
@@ -43,6 +44,10 @@ packages = ["src/freebox_mcp"]
 "spec/freebox-openapi.json" = "freebox_mcp/spec/freebox-openapi.json"
 "spec/freebox-spec.meta.json" = "freebox_mcp/spec/freebox-spec.meta.json"
 
+[tool.uv]
+exclude-newer = "7 days"
+dependency-groups = { pipeline = { requires-python = ">=3.11.5" } }
+
 [tool.ruff]
 line-length = 100
 target-version = "py311"
@@ -51,6 +56,7 @@ target-version = "py311"
 testpaths = ["tests"]
 pythonpath = ["."]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 markers = [
     "live: tests that hit a real Freebox (require FREEBOX_TEST=1)",
 ]
