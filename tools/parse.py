@@ -16,7 +16,8 @@ from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass, field
 from urllib.parse import parse_qsl, unquote
 
-from bs4 import BeautifulSoup, Tag
+from bs4 import BeautifulSoup
+from bs4.element import PageElement, Tag
 
 from .common import HTML_DIR, IR_PATH, write_json
 from .inventory import Inventory, load_inventory
@@ -52,6 +53,7 @@ _OPEN_ARRAY = re.compile(r"^(.*?)\[\]$")
 _STRING = r'"(?:\\.|[^"\\])*"'
 _REQUEST_LINE = re.compile(r"^(?:GET|POST|PUT|PATCH|DELETE) (\S+) HTTP/\d")
 _HEADING = re.compile(r"^h[1-6]$")
+_PASSWORD = re.compile(r"(^|_)(password|key)$")
 _EMPTY_QUOTES = re.compile(r"^(?:\u2018\u2019|\u201c\u201d|\"\"|'')(?=\s|$).*")
 
 
@@ -114,6 +116,7 @@ class Operation:
     page: str
     anchor: str
     summary: str = ""
+    introduction: str = ""
     description: str = ""
     path_params: list[str] = field(default_factory=list)
     query_params: list[str] = field(default_factory=list)
@@ -125,7 +128,6 @@ class Operation:
     #   object | array | primitive | none | unknown
     response_kind: str = "unknown"
     response_inferred_schema: dict | None = None
-    # Path of each alternative -> the word it stands for, e.g. "email/{id}" -> "email".
     templated_alternatives: dict[str, str] = field(default_factory=dict)
     path_examples: dict[str, str] = field(default_factory=dict)
     example_request: object = None
@@ -145,11 +147,38 @@ def _clean_text(node: Tag | None) -> str:
     return re.sub(r"\s+", " ", txt).strip()
 
 
+def _prose(block: PageElement) -> str:
+    """A block of a page as text, in which lists and tables stay readable."""
+    if isinstance(block, Tag) and block.name in ("ul", "ol"):
+        return ", ".join(_clean_text(item) for item in block.find_all("li"))
+    if isinstance(block, Tag) and block.name == "table":
+        rows = [[_clean_text(cell) for cell in row.find_all("td")] for row in block.find_all("tr")]
+        return "; ".join(": ".join(cell for cell in row if cell) for row in rows if row)
+    if isinstance(block, Tag) and block.name in ("blockquote", "div"):
+        return "\n".join(text for text in map(_prose, block.children) if text)
+    return re.sub(r"\s+", " ", block.get_text(" ", strip=True)).strip()
+
+
 def _own_text(dd: Tag) -> str:
     """The text of a property, without the properties and tables nested under it."""
     nested = ("dl", "table")
-    own = [el for el in dd.children if not (isinstance(el, Tag) and el.name in nested)]
-    return re.sub(r"\s+", " ", " ".join(el.get_text(" ", strip=True) for el in own)).strip()
+    own = [_prose(el) for el in dd.children if not (isinstance(el, Tag) and el.name in nested)]
+    return " ".join(text for text in own if text)
+
+
+def _title(heading: Tag | None) -> str:
+    return _clean_text(heading).rstrip("\u00b6").strip()
+
+
+def introduction(dt: Tag) -> str:
+    """What the page says between a heading and the command under it, warnings included."""
+    blocks: list[str] = []
+    for block in dt.parent.previous_siblings if dt.parent else ():
+        if isinstance(block, Tag):
+            if _HEADING.match(block.name) or block.name == "dl":
+                break
+            blocks.insert(0, _prose(block))
+    return "\n".join(text for text in blocks if text)
 
 
 def _linked_name(link: Tag) -> str:
@@ -220,6 +249,14 @@ def infer_schema(value: object, depth: int = 0) -> dict:
     return {}
 
 
+def without_passwords(value: object) -> object:
+    """An example as it can be shown: nobody should end up with a password that Free made up."""
+    if isinstance(value, dict):
+        kept = {name: inner for name, inner in value.items() if not _PASSWORD.search(name)}
+        return {name: without_passwords(inner) for name, inner in kept.items()}
+    return [without_passwords(item) for item in value] if isinstance(value, list) else value
+
+
 def infer_inputs(body: object) -> dict:
     """The same for a request example, in which every field keeps the value that Free shows.
 
@@ -227,7 +264,8 @@ def infer_inputs(body: object) -> dict:
     instance that the path of a file is written in base64.
     """
     schema = infer_schema(body)
-    for name, value in body.items() if isinstance(body, dict) else ():
+    shown = without_passwords(body)
+    for name, value in shown.items() if isinstance(shown, dict) else ():
         if value not in ("", [], {}, None):
             schema["properties"][name]["examples"] = [value]
     return schema
@@ -258,6 +296,11 @@ def _resolve_token(token: str, known_objects: set[str]) -> TypeSpec:
 
 
 def parse_property_type(dt: Tag, known_objects: set[str]) -> TypeSpec:
+    """The type of a property, from what the page writes after its name.
+
+    A number of objects is only the most there can be: Free's own example changes one IPv6
+    delegation out of eight.
+    """
     descname = dt.find("code", class_="descname")
     # Walk dt children after descname, splitting modifiers (<em class=property>) out.
     type_parts: list[str] = []
@@ -312,7 +355,8 @@ def parse_property_type(dt: Tag, known_objects: set[str]) -> TypeSpec:
             if linked
             else _resolve_token(base, known_objects)
         )
-        return TypeSpec(kind="array", items=item, min_items=n, max_items=n, raw=type_expr)
+        least = None if item.kind == "ref" else n
+        return TypeSpec(kind="array", items=item, min_items=least, max_items=n, raw=type_expr)
 
     open_arr = _OPEN_ARRAY.match(type_expr)
     if open_arr:
@@ -342,11 +386,25 @@ def _enum_table(dd: Tag | None) -> list[EnumValue]:
     """The allowed values of a property, from its own table and not from one nested deeper."""
     if dd is None:
         return []
-    out: list[EnumValue] = []
     table = next((table for table in dd.find_all("table") if table.find_parent("dd") is dd), None)
-    if not table:
-        return out
-    for tr in table.select("tbody tr"):
+    return _table_values(table)
+
+
+def _named_section_values(dd: Tag, description: str) -> list[EnumValue]:
+    """The values that the page lists once for several commands, in a section of their own.
+
+    "The conflict resolution mode" of a copy or a move is explained under "Conflict resolution".
+    """
+    for heading in dd.find_all_previous(_HEADING):
+        title = _title(heading).lower()
+        if title and title in description.lower():
+            return _table_values(heading.find_next_sibling("table"))
+    return []
+
+
+def _table_values(table: Tag | None) -> list[EnumValue]:
+    out: list[EnumValue] = []
+    for tr in table.select("tbody tr") if table else ():
         cells = tr.find_all("td")
         if not cells:
             continue
@@ -368,12 +426,11 @@ def parse_property(dl: Tag, known_objects: set[str]) -> Property:
         if dt
         else TypeSpec(kind="primitive", json_type="string")
     )
+    if name.endswith("[]"):
+        name, tspec = name.removesuffix("[]"), TypeSpec(kind="array", items=tspec, raw=name)
     readonly, writeonly, optional = _modifiers(dt) if dt else (False, False, False)
     enums = _enum_table(dd)
-    desc = ""
-    if dd:
-        p = dd.find("p", recursive=False)
-        desc = _clean_text(p) if p else _own_text(dd)
+    desc = _own_text(dd) if dd else ""
     return Property(
         name=name,
         type=tspec.to_dict(),
@@ -392,6 +449,8 @@ def extract_error_codes(soup: BeautifulSoup) -> list[dict]:
     for table in soup.find_all("table"):
         headers = [th.get_text(" ", strip=True).lower() for th in table.select("thead th")]
         if not headers or "error" not in headers[0].replace("_", " "):
+            continue
+        if table.find_parent("dl", class_="property"):
             continue
         for tr in table.select("tbody tr"):
             cells = tr.find_all("td")
@@ -559,9 +618,8 @@ def _example_blocks(dd: Tag) -> Examples:
                 if body is not None:
                     examples.requests.append(body)
             elif mode == "response" and examples.response is None:
-                try:
-                    examples.response = json.loads(raw)
-                except ValueError:
+                examples.response = load_example(raw)
+                if examples.response is None:
                     examples.response_raw = raw.strip()[:4000]
     return examples
 
@@ -575,11 +633,14 @@ def listed_parameters(dd: Tag, path: str, known_objects: set[str]) -> list[Prope
             continue
         array = _OPEN_ARRAY.match(kind)
         value = _resolve_token(array.group(1) if array else kind, known_objects)
+        description = _clean_text(item).partition(" \u2013 ")[2]
+        values = _named_section_values(dd, description) if kind == "enum" else []
         listed.append(
             Property(
                 name=name,
                 type=(TypeSpec(kind="array", items=value, raw=kind) if array else value).to_dict(),
-                description=_clean_text(item).partition(" \u2013 ")[2],
+                description=description,
+                enum=[asdict(value) for value in values],
             )
         )
     return listed
@@ -622,6 +683,22 @@ def object_with_every_field(
     return matches[0] if len(matches) == 1 else None
 
 
+def followed_object(
+    sent: dict[str, str],
+    returned: dict[str, str],
+    linked: str | None,
+    objects: dict[str, dict[str, str]],
+) -> str | None:
+    """The documented object an example follows, or failing that the one the prose links to.
+
+    That is still the best description when the example has a field that the object lacks, but
+    not when they have nothing in common: then the prose only mentions it.
+    """
+    exact = object_with_every_field(sent, returned, linked, objects)
+    shared = sent.keys() & objects.get(linked or "", {}).keys()
+    return exact or (linked if shared or not sent else None)
+
+
 def _referenced_objects(dd: Tag, known_objects: set[str]) -> list[str]:
     refs: list[str] = []
     # Only look at prose before the first example block.
@@ -647,37 +724,27 @@ def _all_object_refs(dd: Tag, known_objects: set[str]) -> list[str]:
     return refs
 
 
-def _resolve_response(
-    method: str, refs_before: list[str], all_refs: list[str], resp_ex: object
+def answer_shape(
+    method: str, answer: object, linked: str | None, objects: dict[str, dict[str, str]]
 ) -> tuple[str, str | None, dict | None]:
-    """Decide the result schema for an operation, using only what the docs
-    deterministically provide: the example response's `result`, or an object the
-    prose links to. Anything else stays 'unknown' — no name-matching guesses.
-    Returns (kind, object_name, inferred)."""
-    result_val = resp_ex.get("result") if isinstance(resp_ex, dict) else None
-    has_result_key = isinstance(resp_ex, dict) and "result" in resp_ex
-    ref = refs_before[0] if refs_before else (all_refs[0] if all_refs else None)
+    """What an operation returns: its kind, and a documented object or an inferred schema.
 
-    if isinstance(result_val, list):
-        if ref:
-            return "array", ref, None
-        item = infer_schema(result_val[0]) if result_val else {}
-        return "array", None, {"type": "array", "items": item}
-    if isinstance(result_val, dict):
-        if ref:
-            return "object", ref, None
-        return "object", None, infer_schema(result_val)
-    if isinstance(result_val, (str, int, float, bool)):
-        return "primitive", None, infer_schema(result_val)
-    # result key present but null/empty, or an action with no result body
-    if has_result_key or method in ("post", "put", "delete"):
-        if ref and not has_result_key:
-            return "object", ref, None
+    The example answer decides, because the prose sometimes links to another object. Without an
+    example there is only the link, and without a link the answer stays unknown.
+    """
+    if not isinstance(answer, dict):
+        if linked:
+            return "object", linked, None
+        return "unknown" if method == "get" else "none", None, None
+    result = answer.get("result")
+    if result is None:
         return "none", None, None
-    # No example: a linked object reference if the docs gave one, else unknown.
-    if ref:
-        return "object", ref, None
-    return "unknown", None, None
+    kind = {list: "array", dict: "object"}.get(type(result), "primitive")
+    entry = result[0] if isinstance(result, list) and result else result
+    name = linked if entry == [] or entry == {} else None
+    if isinstance(entry, dict) and entry:
+        name = followed_object(example_shapes(entry), {}, linked, objects)
+    return kind, name, None if name else infer_schema(result)
 
 
 def _query_from_example(dd: Tag) -> list[str]:
@@ -695,6 +762,12 @@ def _query_from_example(dd: Tag) -> list[str]:
 def parse_operation(
     dt: Tag, inv_op, known_objects: set[str], objects_by_page: dict[str, dict[str, dict[str, str]]]
 ) -> Operation:
+    """Everything a page says about one operation.
+
+    The heading right above says what it does: the prose is often missing, and sometimes copied
+    from another operation. A list of parameters says everything the request takes, so only an
+    object that has all of them describes it better.
+    """
     dd = dt.find_next_sibling("dd")
     path_doc = inv_op.path
     path, vprefix = strip_version(path_doc)
@@ -715,36 +788,31 @@ def parse_operation(
                 prose.append(t)
         summary = prose[0] if prose else ""
         description = " ".join(prose).strip()
-    # The heading right above says what the operation does. The prose is often missing, and
-    # sometimes copied from another operation.
-    heading = _clean_text(dt.find_previous(_HEADING)).rstrip("\u00b6").strip()
-    summary = heading or summary
+    summary = _title(dt.find_previous(_HEADING)) or summary
     examples = _example_blocks(dd) if dd else Examples()
 
     method = inv_op.method
     all_refs = _all_object_refs(dd, known_objects) if dd else []
-    kind, response_object, inferred = _resolve_response(method, refs, all_refs, examples.response)
+    described = {
+        name: fields
+        for page, objects in objects_by_page.items()
+        for name, fields in objects.items()
+        if page == inv_op.page or name in all_refs
+    }
+    kind, response_object, inferred = answer_shape(
+        method, examples.response, next(iter(refs + all_refs), None), described
+    )
 
     listed = listed_parameters(dd, path, known_objects) if dd else []
 
-    # A list of parameters says everything the request takes. Without one, the linked object is
-    # still the best description when an example sends a field that it lacks.
     request_object = None
     if method in ("put", "post") and (listed or not examples.without_body):
-        linked = refs[0] if refs else None
-        described = {
-            name: fields
-            for page, objects in objects_by_page.items()
-            for name, fields in objects.items()
-            if page == inv_op.page or name == linked
-        }
         sent = {parameter.name: documented_shape(parameter.type) for parameter in listed}
         sent |= example_shapes(examples.request_fields)
-        request_object = object_with_every_field(
-            sent, example_shapes(examples.response_fields), linked, described
+        follow = object_with_every_field if listed else followed_object
+        request_object = follow(
+            sent, example_shapes(examples.response_fields), refs[0] if refs else None, described
         )
-        if request_object is None and not listed:
-            request_object = linked
 
     return Operation(
         operation_id=operation_id(method, path),
@@ -755,6 +823,7 @@ def parse_operation(
         page=inv_op.page,
         anchor=inv_op.anchor,
         summary=summary,
+        introduction=introduction(dt),
         description=description,
         path_params=path_param_names(path),
         query_params=_query_from_example(dd) if dd else [],
@@ -779,6 +848,35 @@ def parse_operation(
 # --------------------------------------------------------------------------- #
 # Driver
 # --------------------------------------------------------------------------- #
+def blank_copied_sentences(operations: list[dict]) -> None:
+    """Drop a sentence that stands under several operations, whose headings are right.
+
+    It was copied from one to the others, and is wrong for all but one of them: "Update the
+    current LanConfig" for the DMZ.
+    """
+    copies = Counter(op["description"].rstrip(".") for op in operations)
+    for op in operations:
+        if copies[op["description"].rstrip(".")] > 1:
+            op["description"] = ""
+
+
+def recognize_lists(operations: list[dict]) -> None:
+    """Note that a path answers with a list when one entry of it is read by its identifier.
+
+    The example for "the collection of all Download tasks" shows a single task, and some other
+    lists have no example at all.
+    """
+    reads = {op["path"].strip("/"): op for op in operations if op["method"] == "get"}
+    for path, entry in reads.items():
+        parent, _, last = path.rpartition("/")
+        listing = reads.get(parent)
+        if listing and last.startswith("{") and listing["response_kind"] != "array":
+            shown = listing["response_inferred_schema"]
+            listing["response_kind"] = "array"
+            listing["response_object"] = listing["response_object"] or entry["response_object"]
+            listing["response_inferred_schema"] = shown and {"type": "array", "items": shown}
+
+
 def build_ir(inv: Inventory) -> dict:
     known_objects = {o.name for o in inv.objects}
     # group inventory operations by page
@@ -856,13 +954,8 @@ def build_ir(inv: Inventory) -> dict:
                 continue
             operations.append(asdict(parse_operation(dt, inv_op, known_objects, objects_by_page)))
 
-    # A sentence found under several operations was copied from one to the others, and is wrong
-    # for all but one of them ("Update the current LanConfig" for the DMZ). Their headings are right.
-    copies = Counter(op["description"].rstrip(".") for op in operations)
-    for op in operations:
-        if copies[op["description"].rstrip(".")] > 1:
-            op["description"] = ""
-
+    blank_copied_sentences(operations)
+    recognize_lists(operations)
     operations.sort(key=lambda o: (o["page"], o["path"], o["method"]))
     return {
         "doc_version": inv.version,

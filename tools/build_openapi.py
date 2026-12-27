@@ -34,6 +34,8 @@ from .common import (
 )
 from .parse import operation_id
 
+WORDS = ("summary", "introduction", "description")
+
 
 def _ref(name: str) -> dict:
     return {"$ref": f"#/components/schemas/{name}"}
@@ -163,7 +165,8 @@ def request_schema(op: dict, ir: dict) -> dict | None:
     """What a write accepts: the documented object, and every field the docs show being sent.
 
     An object describes the answer as well as the request, so some fields are marked read-only
-    although the operation's own example sends them. Those are writable here.
+    although the operation's own example sends them. Those are writable here. A field keeps the
+    value that the example gives it, which is often all that tells how to write one.
     """
     known = set(ir["schemas"])
     example = op.get("example_request_schema") or {}
@@ -185,9 +188,13 @@ def request_schema(op: dict, ir: dict) -> dict | None:
             for name, shown in inputs.items()
             if name not in documented or (name in sent and "readOnly" in documented[name])
         }
-        if not added:
+        fields = {**documented, **added}
+        for name, shown in sent.items():
+            if "examples" in shown and shown["type"] == fields[name].get("type", "object"):
+                fields[name] = {**fields[name], "examples": shown["examples"]}
+        if fields == documented:
             return _ref(op["request_object"])
-        return {"type": "object", "properties": {**documented, **added}}
+        return {"type": "object", "properties": fields}
     if not example and not listed:
         return None
     return {"type": "object", "properties": inputs, "additionalProperties": True}
@@ -259,15 +266,16 @@ def operation_object(op: dict, ir: dict) -> dict:
 
     summary = op.get("summary") or op["operation_id"]
     err_codes = section.get("error_codes", [])
-    prose = op.get("description") or ""
-    desc_parts = [prose] if prose.lower().startswith(summary.lower()) else [summary, prose]
+    desc_parts = [text for text in (op.get("introduction"), op.get("description")) if text]
+    if not (desc_parts and desc_parts[0].lower().startswith(summary.lower())):
+        desc_parts.insert(0, summary)
     if err_codes:
         desc_parts.append("Error codes: " + ", ".join(f"`{e['code']}`" for e in err_codes[:30]))
 
     obj: dict[str, Any] = {
         "operationId": op["operation_id"],
         "summary": summary[:120],
-        "description": "\n\n".join(p for p in desc_parts if p).strip(),
+        "description": "\n\n".join(desc_parts),
         "tags": [page],
         "responses": responses,
         # No per-op/per-section security tweak — every op inherits the spec-level
@@ -305,15 +313,17 @@ def alternatives(op: dict, ir: dict) -> list[dict]:
     paths = op.get("templated_alternatives")
     if not paths:
         return [op]
+    schemas = ir["schemas"]
     first = next(iter(paths.values()))
+    named = [name for name in op["referenced_objects"] if object_for(first, name, schemas) == name]
     found = []
     for path, word in paths.items():
         one = {**op, "path": path, "operation_id": operation_id(op["method"], path)}
         for role in ("request_object", "response_object"):
-            one[role] = object_for(word, op.get(role), ir["schemas"])
-            for text in ("summary", "description") if one[role] else ():
-                one[text] = one[text].replace(op[role], one[role])
-        for text in ("summary", "description"):
+            one[role] = object_for(word, op.get(role), schemas)
+        for text in WORDS:
+            for name in named:
+                one[text] = one[text].replace(name, str(object_for(word, name, schemas)))
             one[text] = re.sub(rf"\b{re.escape(first)}\b", word, one[text])
         if one["request_object"] != op.get("request_object"):
             one["example_request"] = one["example_request_schema"] = None
