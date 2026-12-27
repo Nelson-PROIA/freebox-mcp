@@ -708,7 +708,7 @@ def parse_operation(
         prose = []
         for p in dd.find_all("p", recursive=False):
             t = _clean_text(p)
-            low = t.lower()
+            low = t.lower().lstrip("* ")
             if low.startswith(("example", "http/")) or "http/1.1" in low:
                 break
             if t:

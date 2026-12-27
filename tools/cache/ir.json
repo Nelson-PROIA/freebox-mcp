@@ -9896,7 +9896,7 @@
       "page": "pvr",
       "anchor": "post--api-v4-pvr-programmed-",
       "summary": "Create a precord",
-      "description": "Create a new Precord ** Example request**: ** Example response**:",
+      "description": "Create a new Precord",
       "path_params": [],
       "query_params": [],
       "listed_parameters": [],

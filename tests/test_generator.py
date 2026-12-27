@@ -95,7 +95,7 @@ OPERATIONS = [
     _operation(
         "/api/v4/files/{path}/copy",
         "Copy a file",
-        "<p>Paths are encoded.</p>",
+        "<p>Paths are encoded.</p><p>** Example request**:</p>",
         'POST /api/v4/files/L0E=/copy HTTP/1.1\n\n{"to": "L0I=", "comment": ""}',
     ),
 ]

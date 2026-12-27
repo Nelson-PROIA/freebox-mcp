@@ -22597,7 +22597,7 @@
       "post": {
         "operationId": "post_pvr_programmed",
         "summary": "Create a precord",
-        "description": "Create a precord\n\nCreate a new Precord ** Example request**: ** Example response**:\n\nError codes: `noent`, `inval`, `inval_date_fmt`, `inval_end_before_start`, `system_time_incorrect`, `record_duration_too_long`, `record_date_in_past`, `unknown_channel`, `no_channel_svc`, `only_auto_disable`, `cannot_change_en_state`, `cannot_disable_has_data`, `internal_error`, `none`, `file_access_error`, `disk_full`, `private_but_no_private_dir`, `network_problem`, `resource_problem`, `no_stream_available`, `no_data_received`, `missed`, `stopped`, `unknown_error`",
+        "description": "Create a precord\n\nCreate a new Precord\n\nError codes: `noent`, `inval`, `inval_date_fmt`, `inval_end_before_start`, `system_time_incorrect`, `record_duration_too_long`, `record_date_in_past`, `unknown_channel`, `no_channel_svc`, `only_auto_disable`, `cannot_change_en_state`, `cannot_disable_has_data`, `internal_error`, `none`, `file_access_error`, `disk_full`, `private_but_no_private_dir`, `network_problem`, `resource_problem`, `no_stream_available`, `no_data_received`, `missed`, `stopped`, `unknown_error`",
         "tags": [
           "pvr"
         ],
