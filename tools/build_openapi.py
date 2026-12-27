@@ -141,6 +141,56 @@ def result_schema(op: dict, known: set[str]) -> dict | None:
     return {"description": "Result payload not expressed in the documentation."}
 
 
+def url_encoded(value: dict) -> dict:
+    """An input as it must be written in an address or a form, which carry text and no types.
+
+    There the box reads 1 as yes, and ignores ``true`` without a word (seen on firmware 4.13.7).
+    """
+    if value.get("type") != "boolean":
+        return value
+    meaning = "1 for yes, 0 for no"
+    described = f"{value['description']} ({meaning})" if value.get("description") else meaning
+    return {**value, "type": "integer", "enum": [0, 1], "description": described}
+
+
+def request_schema(op: dict, ir: dict) -> dict | None:
+    """What a write accepts: the documented object, and every field the docs show being sent.
+
+    An object describes the answer as well as the request, so some fields are marked read-only
+    although the operation's own example sends them. Those are writable here.
+    """
+    known = set(ir["schemas"])
+    example = op.get("example_request_schema") or {}
+    if example.get("type", "object") != "object":
+        return example
+    described = ir["schemas"].get(op.get("request_object"), {}).get("properties", [])
+    documented = {p["name"]: property_schema(p, known) for p in described}
+    listed = {p["name"]: property_schema(p, known) for p in op.get("listed_parameters", [])}
+    if op.get("example_request_form"):
+        listed = {name: url_encoded(value) for name, value in listed.items()}
+    sent = example.get("properties", {})
+    if op.get("request_object") in known:
+        added = {
+            name: {
+                key: value
+                for key, value in documented.get(name, listed.get(name, inferred)).items()
+                if key != "readOnly"
+            }
+            for name, inferred in sent.items()
+            if name not in documented or "readOnly" in documented[name]
+        }
+        if not added:
+            return _ref(op["request_object"])
+        return {"type": "object", "properties": {**documented, **added}}
+    if not example and not listed:
+        return None
+    return {
+        "type": "object",
+        "properties": {**sent, **listed},
+        "additionalProperties": True,
+    }
+
+
 def operation_object(op: dict, ir: dict) -> dict:
     known = set(ir["schemas"])
     page = op["page"]
@@ -164,24 +214,32 @@ def operation_object(op: dict, ir: dict) -> dict:
         )
 
     request_body = None
-    req_ref = op.get("request_object")
-    media_type = (
-        "application/x-www-form-urlencoded"
-        if op.get("example_request_form")
-        else "application/json"
-    )
-    if req_ref and req_ref in known:
-        request_body = {
-            "required": True,
-            "content": {media_type: {"schema": _ref(req_ref)}},
-        }
-    elif op["method"] in ("post", "put") and op.get("example_request_schema"):
-        schema = dict(op["example_request_schema"])
-        if schema.get("type") == "object":
-            schema["additionalProperties"] = True
-        request_body = {
-            "content": {media_type: {"schema": schema, "example": op["example_request"]}}
-        }
+    takes_body = op["method"] in ("post", "put")
+    schema = request_schema(op, ir) if takes_body else None
+    if schema is not None:
+        content: dict[str, Any] = {"schema": schema}
+        if op.get("request_object") not in known and op.get("example_request") is not None:
+            content["example"] = op["example_request"]
+        media_type = (
+            "application/x-www-form-urlencoded"
+            if op.get("example_request_form")
+            else "application/json"
+        )
+        request_body = {"content": {media_type: content}}
+        if op.get("request_object") in known:
+            request_body["required"] = True
+    for parameter in [] if takes_body else op.get("listed_parameters", []):
+        value = url_encoded(property_schema(parameter, known))
+        description = value.pop("description", None)
+        parameters.append(
+            {
+                "name": parameter["name"],
+                "in": "query",
+                "required": False,
+                **({"description": description} if description else {}),
+                "schema": value,
+            }
+        )
 
     res = result_schema(op, known)
     ok_content = {"application/json": {"schema": res}} if res is not None else None
@@ -267,7 +325,7 @@ def build_openapi(ir: dict, version: str) -> dict:
         "servers": [
             {
                 "url": "https://{api_domain}:{https_port}/api/{api_major}",
-                "description": "Discovered at runtime from http://mafreebox.freebox.fr/api_version",
+                "description": "Discovered at runtime from https://mafreebox.freebox.fr/api_version",
                 "variables": {
                     "api_domain": {"default": "mafreebox.freebox.fr"},
                     "https_port": {"default": "443"},

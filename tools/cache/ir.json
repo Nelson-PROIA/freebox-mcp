@@ -1434,6 +1434,7 @@
       "description": "Returns the current AirMediaConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "AirMediaConfig"
       ],
@@ -1460,6 +1461,7 @@
       "description": "Update the current AirMediaConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "AirMediaConfig"
       ],
@@ -1499,6 +1501,7 @@
       "description": "Get the list of AirMediaReceiver connected to the Freebox Server",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "AirMediaReceiver"
       ],
@@ -1527,6 +1530,7 @@
         "receiver_name"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": "AirMediaReceiverRequest",
       "response_object": null,
@@ -1572,6 +1576,7 @@
       "description": "Returns the collection of all CallEntry call entries",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "CallEntry"
       ],
@@ -1598,6 +1603,7 @@
       "description": "Remove all CallEntry call entries",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "CallEntry"
       ],
@@ -1624,6 +1630,7 @@
       "description": "Mark all CallEntry call entries as read",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "CallEntry"
       ],
@@ -1652,6 +1659,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "CallEntry"
       ],
@@ -1682,6 +1690,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "CallEntry"
       ],
@@ -1710,6 +1719,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "CallEntry"
       ],
@@ -1745,6 +1755,7 @@
       "description": "Returns the current ConnectionStatus",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ConnectionStatus"
       ],
@@ -1786,6 +1797,7 @@
       "description": "Returns the current ConnectionConfiguration",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ConnectionConfiguration"
       ],
@@ -1826,6 +1838,7 @@
       "description": "Updates the ConnectionConfiguration",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ConnectionConfiguration"
       ],
@@ -1881,6 +1894,7 @@
         "provider"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "DDNSConfig"
       ],
@@ -1916,6 +1930,7 @@
         "provider"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "DDNSConfig"
       ],
@@ -1972,6 +1987,7 @@
         "provider"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "DDNSStatus"
       ],
@@ -2007,6 +2023,7 @@
       "description": "Returns the current FtthStatus",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "FtthStatus"
       ],
@@ -2047,6 +2064,7 @@
       "description": "Returns the current ConnectionIpv6Configuration",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ConnectionIpv6Configuration"
       ],
@@ -2112,6 +2130,7 @@
       "description": "Updates the ConnectionIpv6Configuration",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ConnectionIpv6Configuration"
       ],
@@ -2203,6 +2222,7 @@
       "description": "Returns the current XdslInfos",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "XdslInfos"
       ],
@@ -2271,6 +2291,7 @@
       "description": "Creates the ContactNumber",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ContactNumber"
       ],
@@ -2331,6 +2352,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ContactNumber"
       ],
@@ -2366,6 +2388,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ContactNumber"
       ],
@@ -2409,6 +2432,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ContactNumber"
       ],
@@ -2463,6 +2487,47 @@
       "description": "Returns the collection of all ContactEntry",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [
+        {
+          "name": "start",
+          "type": {
+            "kind": "primitive",
+            "raw": "int",
+            "json_type": "integer"
+          },
+          "description": "Offset",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "limit",
+          "type": {
+            "kind": "primitive",
+            "raw": "int",
+            "json_type": "integer"
+          },
+          "description": "Limit of contact to return (-1 means no limit)",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "group_id",
+          "type": {
+            "kind": "primitive",
+            "raw": "int",
+            "json_type": "integer"
+          },
+          "description": "Return only the contacts that belong to this group",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        }
+      ],
       "referenced_objects": [
         "ContactEntry"
       ],
@@ -2489,6 +2554,7 @@
       "description": "Creates a new ContactEntry",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ContactEntry"
       ],
@@ -2547,6 +2613,7 @@
         "contact_id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ContactNumber"
       ],
@@ -2595,6 +2662,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ContactEntry"
       ],
@@ -2625,6 +2693,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ContactEntry"
       ],
@@ -2705,6 +2774,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ContactEntry"
       ],
@@ -2761,6 +2831,7 @@
       "description": "Returns the current DhcpConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "DhcpConfig"
       ],
@@ -2805,6 +2876,7 @@
       "description": "Update the current DhcpConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "DhcpConfig"
       ],
@@ -2858,6 +2930,7 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -2882,6 +2955,7 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -2906,8 +2980,9 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
-      "request_object": null,
+      "request_object": "DhcpStaticLease",
       "response_object": null,
       "response_kind": "object",
       "response_inferred_schema": {
@@ -2973,6 +3048,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -2999,6 +3075,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -3025,6 +3102,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": "DhcpStaticLease",
       "response_object": null,
@@ -3058,6 +3136,7 @@
       "description": "Returns the collection of all Download tasks",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "Download"
       ],
@@ -3109,6 +3188,112 @@
       "description": "NOTE: instead of passing password and username you can include them in the URL.",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [
+        {
+          "name": "download_url",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "The URL",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "download_url_list",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "A list of URL separated by a new line delimiter (use download_url or download_url_list)",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "download_dir",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "The download destination directory (optional: will use the configuration download_dir by default)",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "recursive",
+          "type": {
+            "kind": "primitive",
+            "raw": "bool",
+            "json_type": "boolean"
+          },
+          "description": "If true the download will be recursive",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "username",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "Auth username (optional)",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "password",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "Auth password (optional)",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "archive_password",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "The password required to extract downloaded content (only relevant for nzb)",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "cookies",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "The http cookies (to be able to pass session cookies along with url)",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        }
+      ],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -3161,6 +3346,7 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": "DownloadBlacklistEntry",
       "response_object": null,
@@ -3224,6 +3410,7 @@
         "host"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -3250,6 +3437,7 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -3367,6 +3555,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "Download"
       ],
@@ -3397,6 +3586,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "Download"
       ],
@@ -3425,6 +3615,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "Download"
       ],
@@ -3466,6 +3657,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -3492,6 +3684,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -3523,6 +3716,7 @@
         "task_id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -3596,6 +3790,7 @@
         "task_id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -3624,6 +3819,7 @@
         "task_id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -3651,6 +3847,34 @@
         "file_id"
       ],
       "query_params": [],
+      "listed_parameters": [
+        {
+          "name": "path",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "The file_id",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "priority",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "The new file download priority",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        }
+      ],
       "referenced_objects": [],
       "request_object": "DownloadFile",
       "response_object": null,
@@ -3688,6 +3912,7 @@
         "task_id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -3714,6 +3939,7 @@
         "task_id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -3745,6 +3971,7 @@
         "task_id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -3816,6 +4043,7 @@
         "task_id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": "DownloadTracker",
       "response_object": null,
@@ -3854,6 +4082,7 @@
         "announce"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -3892,6 +4121,7 @@
         "announce"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": "DownloadTracker",
       "response_object": null,
@@ -3931,6 +4161,7 @@
       "description": "Returns the current DownloadConfiguration",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "DownloadConfiguration"
       ],
@@ -3957,6 +4188,7 @@
       "description": "Updates the DownloadConfiguration",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "DownloadConfiguration"
       ],
@@ -3965,8 +4197,159 @@
       "response_kind": "object",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
-      "example_request_schema": null,
+      "example_request": {
+        "throttling": {
+          "normal": {
+            "rx_rate": 512,
+            "tx_rate": 40
+          },
+          "slow": {
+            "rx_rate": 128,
+            "tx_rate": 10
+          },
+          "mode": "normal",
+          "schedule": [
+            "slow",
+            "normal",
+            "normal",
+            "normal",
+            "normal",
+            "normal",
+            "normal",
+            "slow"
+          ]
+        },
+        "max_downloading_tasks": 5,
+        "download_dir": "L0Rpc3F1ZSBkdXIvVMOpbMOpY2hhcmdlbWVudHMv",
+        "use_watch_dir": true,
+        "watch_dir": "L0Rpc3F1ZSBkdXIvLnF1ZXVl",
+        "news": {
+          "server": "news.free.fr",
+          "port": "119",
+          "ssl": false,
+          "nthreads": 1,
+          "user": "",
+          "lazy_par2": true,
+          "auto_repair": true,
+          "auto_extract": true,
+          "erase_tmp": true
+        },
+        "bt": {
+          "max_peers": 50,
+          "stop_ratio": 150,
+          "crypto_support": "allowed"
+        },
+        "feed": {
+          "fetch_interval": 60
+        }
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "throttling": {
+            "type": "object",
+            "properties": {
+              "normal": {
+                "type": "object",
+                "properties": {
+                  "rx_rate": {
+                    "type": "integer"
+                  },
+                  "tx_rate": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "slow": {
+                "type": "object",
+                "properties": {
+                  "rx_rate": {
+                    "type": "integer"
+                  },
+                  "tx_rate": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "mode": {
+                "type": "string"
+              },
+              "schedule": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "max_downloading_tasks": {
+            "type": "integer"
+          },
+          "download_dir": {
+            "type": "string"
+          },
+          "use_watch_dir": {
+            "type": "boolean"
+          },
+          "watch_dir": {
+            "type": "string"
+          },
+          "news": {
+            "type": "object",
+            "properties": {
+              "server": {
+                "type": "string"
+              },
+              "port": {
+                "type": "string"
+              },
+              "ssl": {
+                "type": "boolean"
+              },
+              "nthreads": {
+                "type": "integer"
+              },
+              "user": {
+                "type": "string"
+              },
+              "lazy_par2": {
+                "type": "boolean"
+              },
+              "auto_repair": {
+                "type": "boolean"
+              },
+              "auto_extract": {
+                "type": "boolean"
+              },
+              "erase_tmp": {
+                "type": "boolean"
+              }
+            }
+          },
+          "bt": {
+            "type": "object",
+            "properties": {
+              "max_peers": {
+                "type": "integer"
+              },
+              "stop_ratio": {
+                "type": "integer"
+              },
+              "crypto_support": {
+                "type": "string"
+              }
+            }
+          },
+          "feed": {
+            "type": "object",
+            "properties": {
+              "fetch_interval": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      },
       "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": {\n        \"feed\": {\n            \"max_items\": 0,\n            \"fetch_interval\": 60\n        },\n        \"use_watch_dir\": true,\n        \"watch_dir\": \"L0Rpc3F1ZSBkdXIvLnF1ZXVl\", /* /Disque dur/.queue */\n        \"news\": {\n            \"user\": \"\",\n            \"erase_tmp\": true,\n            \"port\": 119,\n            \"nthreads\": 1,\n            \"auto_repair\": true,\n            \"ssl\": false,\n            \"auto_extract\": true,\n            \"lazy_par2\": true,\n            \"server\": \"news.free.fr\"\n        },\n        \"bt\": {\n            \"max_peers\": 50,\n            \"stop_ratio\": 150,\n            \"crypto_support\": \"allowed\"\n        },\n        \"max_downloading_tasks\": 5,\n        \"download_dir\": \"L0Rpc3F1ZSBkdXIvVMOpbMOpY2hhcmdlbWVudHMv\", /* /Disque dur/Téléchargements/ */\n        \"throttling\": {\n            \"normal\": {\n                \"rx_rate\": 512,\n                \"tx_rate\": 40\n            },\n            \"slow\": {\n                \"rx_rate\": 128,\n                \"tx_rate\": 10\n            },\n            \"schedule\": [\n                \"slow\",\n                \"normal\",\n                \"normal\",\n                \"normal\",\n\n                [ ... ]\n\n                \"normal\",\n                \"normal\",\n                \"normal\",\n                \"slow\"\n            ],\n            \"mode\": \"normal\"\n        }\n    }\n\n}"
@@ -3983,6 +4366,7 @@
       "description": "You can force the throttling mode using this method. You can use any of the throttling modes defined in DlThrottlingConfig . Setting to schedule will automatically set correct throttling mode. Other values will force the throttling mode until you set it back to schedule.",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "DlThrottlingConfig"
       ],
@@ -3991,8 +4375,17 @@
       "response_kind": "object",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
-      "example_request_schema": null,
+      "example_request": {
+        "throttling": "slow"
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "throttling": {
+            "type": "string"
+          }
+        }
+      },
       "example_request_form": false,
       "example_response": {
         "success": true,
@@ -4015,6 +4408,7 @@
       "description": "Returns the collection of all DownloadFeed feeds",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "DownloadFeed"
       ],
@@ -4073,6 +4467,7 @@
       "description": "Creates a new DownloadFeed .",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "DownloadFeed"
       ],
@@ -4124,6 +4519,7 @@
       "description": "Remotely fetches all the RSS feeds.",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -4152,6 +4548,7 @@
         "feed_id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "DownloadFeed"
       ],
@@ -4206,6 +4603,7 @@
         "feed_id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -4235,10 +4633,11 @@
         "item_id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "DownloadFeed"
       ],
-      "request_object": "DownloadFeed",
+      "request_object": "DownloadFeedItem",
       "response_object": "DownloadFeed",
       "response_kind": "object",
       "response_inferred_schema": null,
@@ -4275,6 +4674,7 @@
         "item_id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -4303,6 +4703,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "DownloadFeed",
         "Download"
@@ -4334,6 +4735,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "DownloadFeed"
       ],
@@ -4378,6 +4780,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "DownloadFeed"
       ],
@@ -4431,6 +4834,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -4457,6 +4861,7 @@
       "description": "Returns the list of FreeplugNetwork",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "FreeplugNetwork"
       ],
@@ -4536,6 +4941,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "Freeplug"
       ],
@@ -4580,6 +4986,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "Freeplug"
       ],
@@ -4608,6 +5015,7 @@
         "path"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -4632,6 +5040,38 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [
+        {
+          "name": "files",
+          "type": {
+            "kind": "array",
+            "raw": "string[]",
+            "items": {
+              "kind": "primitive",
+              "raw": "string",
+              "json_type": "string"
+            }
+          },
+          "description": "The list of files to archive",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "dst",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "The destination",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        }
+      ],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -4759,6 +5199,90 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [
+        {
+          "name": "files",
+          "type": {
+            "kind": "array",
+            "raw": "string[]",
+            "items": {
+              "kind": "primitive",
+              "raw": "string",
+              "json_type": "string"
+            }
+          },
+          "description": "The list of files to concatenate",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "dst",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "The destination",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "multi_volumes",
+          "type": {
+            "kind": "primitive",
+            "raw": "bool",
+            "json_type": "boolean"
+          },
+          "description": "Enable multi-volumes mode, it will start at XXX001 and concatenate XXX002, XXX003, ...",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "delete_files",
+          "type": {
+            "kind": "primitive",
+            "raw": "bool",
+            "json_type": "boolean"
+          },
+          "description": "Deletes source files",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "overwrite",
+          "type": {
+            "kind": "primitive",
+            "raw": "bool",
+            "json_type": "boolean"
+          },
+          "description": "Overwrites the destination",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "append",
+          "type": {
+            "kind": "primitive",
+            "raw": "bool",
+            "json_type": "boolean"
+          },
+          "description": "Append to the destination",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        }
+      ],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -4902,6 +5426,51 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [
+        {
+          "name": "files",
+          "type": {
+            "kind": "array",
+            "raw": "string[]",
+            "items": {
+              "kind": "primitive",
+              "raw": "string",
+              "json_type": "string"
+            }
+          },
+          "description": "The list of files to copy",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "dst",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "The destination",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "mode",
+          "type": {
+            "kind": "primitive",
+            "raw": "enum",
+            "json_type": "string"
+          },
+          "description": "The conflict resolution mode",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        }
+      ],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -5033,6 +5602,73 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [
+        {
+          "name": "src",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "The archive file",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "dst",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "The destination folder",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "password",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "The archive password",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "delete_archive",
+          "type": {
+            "kind": "primitive",
+            "raw": "boolean",
+            "json_type": "boolean"
+          },
+          "description": "Delete archive after extraction",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "overwrite",
+          "type": {
+            "kind": "primitive",
+            "raw": "boolean",
+            "json_type": "boolean"
+          },
+          "description": "Overwrite files on conflict",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        }
+      ],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -5166,6 +5802,34 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [
+        {
+          "name": "src",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "The file to hash",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "hash_type",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "The type of hash (md5, sha1, ...)",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        }
+      ],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -5289,6 +5953,7 @@
         "path"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -5363,6 +6028,47 @@
         "path"
       ],
       "query_params": [],
+      "listed_parameters": [
+        {
+          "name": "onlyFolder",
+          "type": {
+            "kind": "primitive",
+            "raw": "bool",
+            "json_type": "boolean"
+          },
+          "description": "Only list folders",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "countSubFolder",
+          "type": {
+            "kind": "primitive",
+            "raw": "bool",
+            "json_type": "boolean"
+          },
+          "description": "Return files and subfolder count for folders",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "removeHidden",
+          "type": {
+            "kind": "primitive",
+            "raw": "bool",
+            "json_type": "boolean"
+          },
+          "description": "Don’t return hidden files in directory listing",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        }
+      ],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -5387,6 +6093,34 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [
+        {
+          "name": "parent",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "The parent directory path (base64 encoded)",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "dirname",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "The name of the directory to create",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        }
+      ],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -5426,6 +6160,51 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [
+        {
+          "name": "files",
+          "type": {
+            "kind": "array",
+            "raw": "string[]",
+            "items": {
+              "kind": "primitive",
+              "raw": "string",
+              "json_type": "string"
+            }
+          },
+          "description": "The list of files to move",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "dst",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "The destination",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "mode",
+          "type": {
+            "kind": "primitive",
+            "raw": "enum",
+            "json_type": "string"
+          },
+          "description": "The conflict resolution mode",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        }
+      ],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -5557,6 +6336,34 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [
+        {
+          "name": "src",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "The source file path (base64 encoded)",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "dst",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "The new name of the file (clear text, without path)",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        }
+      ],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -5594,6 +6401,34 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [
+        {
+          "name": "src",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "The .par2 file",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "delete_archive",
+          "type": {
+            "kind": "primitive",
+            "raw": "boolean",
+            "json_type": "boolean"
+          },
+          "description": "Delete par2 files after repair",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        }
+      ],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -5715,6 +6550,25 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [
+        {
+          "name": "files",
+          "type": {
+            "kind": "array",
+            "raw": "string[]",
+            "items": {
+              "kind": "primitive",
+              "raw": "string",
+              "json_type": "string"
+            }
+          },
+          "description": "The list of files to remove",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        }
+      ],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -5838,6 +6692,7 @@
       "description": "Returns the collection of all FsTask tasks",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "FsTask"
       ],
@@ -5866,6 +6721,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "FsTask"
       ],
@@ -5896,6 +6752,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "FsTask"
       ],
@@ -5924,6 +6781,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "FsTask"
       ],
@@ -5984,6 +6842,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -6020,6 +6879,7 @@
       "description": "Get the FtpConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "FtpConfig"
       ],
@@ -6057,6 +6917,7 @@
       "description": "Update the FtpConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "FtpConfig"
       ],
@@ -6099,6 +6960,7 @@
       "description": "Get the UPnPIGDConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "UPnPIGDConfig"
       ],
@@ -6131,6 +6993,7 @@
       "description": "Update the UPnPIGDConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "UPnPIGDConfig"
       ],
@@ -6176,6 +7039,7 @@
       "description": "Get the list of UPnPRedir redirections",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "UPnPRedir"
       ],
@@ -6219,6 +7083,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "UPnPRedir"
       ],
@@ -6247,6 +7112,7 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -6273,6 +7139,7 @@
         "interface"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "LanHost"
       ],
@@ -6368,6 +7235,7 @@
         "hostid"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "LanHost"
       ],
@@ -6430,6 +7298,7 @@
         "hostid"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "LanHost"
       ],
@@ -6502,6 +7371,7 @@
       "description": "Returns the current LanConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "LanConfig"
       ],
@@ -6538,6 +7408,7 @@
       "description": "Update the current LanConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "LanConfig"
       ],
@@ -6605,6 +7476,7 @@
         "interface"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -6644,6 +7516,7 @@
       "description": "Get the LcdConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "LcdConfig"
       ],
@@ -6677,6 +7550,7 @@
       "description": "Update the LcdConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "LcdConfig"
       ],
@@ -6719,6 +7593,7 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -6759,6 +7634,7 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": "TokenRequest",
       "response_object": null,
@@ -6822,6 +7698,7 @@
         "track_id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -6862,6 +7739,7 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -6886,6 +7764,7 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": "SessionStart",
       "response_object": null,
@@ -6938,6 +7817,7 @@
       "description": "Returns the current DmzConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "DmzConfig"
       ],
@@ -6970,10 +7850,11 @@
       "description": "Update the current LanConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "LanConfig"
       ],
-      "request_object": "LanConfig",
+      "request_object": "DmzConfig",
       "response_object": "LanConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
@@ -7015,6 +7896,7 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -7100,6 +7982,7 @@
         "port_id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "IncomingPortConfig"
       ],
@@ -7139,6 +8022,7 @@
         "port_id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "IncomingPortConfig"
       ],
@@ -7185,6 +8069,7 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -7209,6 +8094,7 @@
       "description": "Create a PortForwardingConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "PortForwardingConfig"
       ],
@@ -7274,6 +8160,7 @@
         "redir_id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "PortForwardingConfig"
       ],
@@ -7304,6 +8191,7 @@
         "redir_id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "PortForwardingConfig"
       ],
@@ -7332,6 +8220,7 @@
         "redir_id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "PortForwardingConfig"
       ],
@@ -7367,6 +8256,7 @@
       "description": "Get the AfpConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "AfpConfig"
       ],
@@ -7401,6 +8291,7 @@
       "description": "Update the AfpConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "AfpConfig"
       ],
@@ -7444,6 +8335,7 @@
       "description": "Get the SambaConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "SambaConfig"
       ],
@@ -7479,6 +8371,7 @@
       "description": "Update the SambaConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "SambaConfig"
       ],
@@ -7523,6 +8416,7 @@
       "description": "Get the ParentalFilterConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ParentalFilterConfig"
       ],
@@ -7554,6 +8448,7 @@
       "description": "Update the ParentalFilterConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ParentalFilterConfig"
       ],
@@ -7594,6 +8489,7 @@
       "description": "Returns the collection of all ParentalFilter rules.",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ParentalFilter"
       ],
@@ -7664,6 +8560,7 @@
       "description": "Add a parental filter rule",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": "ParentalFilter",
       "response_object": null,
@@ -7777,6 +8674,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ParentalFilter"
       ],
@@ -7807,6 +8705,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ParentalFilter"
       ],
@@ -7858,6 +8757,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ParentalFilter"
       ],
@@ -7922,6 +8822,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ParentalFilterPlanning"
       ],
@@ -7950,6 +8851,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ParentalFilterPlanning"
       ],
@@ -7958,8 +8860,46 @@
       "response_kind": "object",
       "response_inferred_schema": null,
       "templated_alternatives": [],
-      "example_request": null,
-      "example_request_schema": null,
+      "example_request": {
+        "cdayranges": [],
+        "resolution": 48,
+        "mapping": [
+          "webonly",
+          "webonly",
+          "webonly",
+          "webonly",
+          "webonly",
+          "allowed",
+          "allowed",
+          "allowed",
+          "allowed",
+          "allowed",
+          "allowed",
+          "allowed",
+          "webonly",
+          "webonly",
+          "webonly",
+          "webonly"
+        ]
+      },
+      "example_request_schema": {
+        "type": "object",
+        "properties": {
+          "cdayranges": {
+            "type": "array",
+            "items": {}
+          },
+          "resolution": {
+            "type": "integer"
+          },
+          "mapping": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "example_request_form": false,
       "example_response": null,
       "example_response_raw": "{\n    \"success\": true,\n    \"result\": {\n        \"cdayranges\": [],\n        \"resolution\": 48,\n        \"mapping\": [\n            \"webonly\",\n            \"webonly\",\n            \"webonly\",\n            \"webonly\",\n            \"webonly\",\n            \"allowed\",\n            \"allowed\",\n\n            [ ... ]\n\n            \"webonly\",\n            \"webonly\",\n            \"webonly\",\n            \"webonly\",\n            \"webonly\",\n            \"webonly\"\n        ]\n    }\n}"
@@ -7976,6 +8916,7 @@
       "description": "Returns the current PvrConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "PvrConfig"
       ],
@@ -8008,6 +8949,7 @@
       "description": "Update the current PvrConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "PvrConfig"
       ],
@@ -8034,6 +8976,7 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -8060,6 +9003,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "Frecord"
       ],
@@ -8088,6 +9032,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "Frecord"
       ],
@@ -8141,6 +9086,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "Frecord"
       ],
@@ -8205,6 +9151,7 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -8229,6 +9176,7 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -8253,6 +9201,7 @@
       "description": "Create a new Precord ** Example request**: ** Example response**:",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "Precord"
       ],
@@ -8307,6 +9256,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "Precord"
       ],
@@ -8335,6 +9285,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "Precord"
       ],
@@ -8387,6 +9338,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "Precord"
       ],
@@ -8446,6 +9398,7 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -8490,6 +9443,7 @@
       "description": "Request next quota threshold. You don’t have to provide any arguments, the quota will be adjusted automatically if needed.",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -8537,6 +9491,7 @@
       "description": "Same as post request, but allowed without ‘settings’ permission",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -8561,6 +9516,7 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": "RRDFetch",
       "response_object": null,
@@ -8607,6 +9563,7 @@
       "description": "Returns the collection of all ShareLink",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ShareLink"
       ],
@@ -8633,6 +9590,7 @@
       "description": "Create a new ShareLink",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ShareLink"
       ],
@@ -8678,6 +9636,7 @@
         "token"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ShareLink"
       ],
@@ -8708,6 +9667,7 @@
         "token"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "ShareLink"
       ],
@@ -8734,6 +9694,7 @@
       "description": "Get the StorageConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "StorageConfig"
       ],
@@ -8766,6 +9727,7 @@
       "description": "Update the StorageConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "StorageConfig"
       ],
@@ -8807,6 +9769,7 @@
       "description": "Returns the collection of all StorageDisk",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "StorageDisk"
       ],
@@ -8900,6 +9863,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "StorageDisk"
       ],
@@ -8961,8 +9925,9 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
-      "request_object": null,
+      "request_object": "StorageDisk",
       "response_object": null,
       "response_kind": "object",
       "response_inferred_schema": {
@@ -9112,10 +10077,51 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [
+        {
+          "name": "table_type",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "The partition table format",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "fs_type",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "The partition type",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        },
+        {
+          "name": "label",
+          "type": {
+            "kind": "primitive",
+            "raw": "string",
+            "json_type": "string"
+          },
+          "description": "The partition label",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        }
+      ],
       "referenced_objects": [
         "StorageDisk"
       ],
-      "request_object": "StorageDisk",
+      "request_object": null,
       "response_object": "StorageDisk",
       "response_kind": "object",
       "response_inferred_schema": null,
@@ -9157,6 +10163,7 @@
       "description": "Returns the collection of all DiskPartition",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "DiskPartition"
       ],
@@ -9213,6 +10220,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "DiskPartition"
       ],
@@ -9255,8 +10263,9 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
-      "request_object": null,
+      "request_object": "DiskPartition",
       "response_object": null,
       "response_kind": "object",
       "response_inferred_schema": {
@@ -9338,10 +10347,25 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [
+        {
+          "name": "checkmode",
+          "type": {
+            "kind": "primitive",
+            "raw": "enum",
+            "json_type": "string"
+          },
+          "description": "‘ro’ for read only check, ‘rw’ to attempt to repair errors",
+          "readonly": false,
+          "writeonly": false,
+          "optional": false,
+          "enum": []
+        }
+      ],
       "referenced_objects": [
         "DiskPartition"
       ],
-      "request_object": "DiskPartition",
+      "request_object": null,
       "response_object": "DiskPartition",
       "response_kind": "object",
       "response_inferred_schema": null,
@@ -9377,6 +10401,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "SwitchPortConfig"
       ],
@@ -9412,6 +10437,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "SwitchPortConfig"
       ],
@@ -9456,6 +10482,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "SwitchPortStats"
       ],
@@ -9516,6 +10543,7 @@
       "description": "Return the list of swith port status SwitchPortStatus",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "SwitchPortStatus"
       ],
@@ -9580,6 +10608,7 @@
       "description": "Get the SystemConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "SystemConfig"
       ],
@@ -9624,6 +10653,7 @@
       "description": "Reboot the Freebox",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -9650,6 +10680,7 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -9719,6 +10750,7 @@
       "description": "Deletes all the FileUpload not in_progress",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "FileUpload"
       ],
@@ -9749,6 +10781,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "FileUpload"
       ],
@@ -9779,6 +10812,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "FileUpload"
       ],
@@ -9819,6 +10853,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "FileUpload"
       ],
@@ -9847,6 +10882,7 @@
       "description": "Start the WebSocket handshake : Handshake response : Start upload : Start upload response : Start upload with overwrite force mode : Start upload response : Send data chunk : Receive upload response : This will be received for each sent data chunk Send upload finalize : Receive upload finalize confirmation :",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -9871,6 +10907,7 @@
       "description": "Get the UPnPAVConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "UPnPAVConfig"
       ],
@@ -9902,6 +10939,7 @@
       "description": "Update the UPnPAVConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "UPnPAVConfig"
       ],
@@ -9942,6 +10980,7 @@
       "description": "Get the list of VPNServer",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "VPNServer"
       ],
@@ -9993,6 +11032,7 @@
       "description": "Get the list of VPNUser",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "VPNUser"
       ],
@@ -10036,6 +11076,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "VPNUser"
       ],
@@ -10067,6 +11108,7 @@
         "login"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -10091,6 +11133,7 @@
       "description": "Gets the VPNUser with the given login",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "VPNUser"
       ],
@@ -10129,6 +11172,7 @@
       "description": "Update the VPNServerConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "VPNServerConfig"
       ],
@@ -10184,6 +11228,7 @@
       "description": "Get the list of VPNUser",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "VPNUser"
       ],
@@ -10224,6 +11269,7 @@
       "description": "Creates a new VPNUser .",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "VPNUser"
       ],
@@ -10276,6 +11322,7 @@
         "login"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "VPNUser"
       ],
@@ -10306,6 +11353,7 @@
         "login"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "VPNUser"
       ],
@@ -10341,6 +11389,7 @@
         "login"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "VPNUser"
       ],
@@ -10385,6 +11434,7 @@
         "vpn_id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "VPNServerConfig"
       ],
@@ -10424,6 +11474,7 @@
       "description": "Get the list of VPNClientConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "VPNClientConfig"
       ],
@@ -10490,6 +11541,7 @@
       "description": "Creates a new VPNClientConfig .",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "VPNClientConfig"
       ],
@@ -10590,6 +11642,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "VPNClientConfig"
       ],
@@ -10620,6 +11673,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "VPNClientConfig"
       ],
@@ -10668,10 +11722,11 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "VPNServerConfig"
       ],
-      "request_object": "VPNServerConfig",
+      "request_object": "VPNClientConfig",
       "response_object": "VPNServerConfig",
       "response_kind": "object",
       "response_inferred_schema": null,
@@ -10723,6 +11778,7 @@
       "description": "",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -10752,6 +11808,7 @@
       "description": "Get the VPNClientStatus",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "VPNClientStatus"
       ],
@@ -10820,6 +11877,7 @@
       "description": "Get the list of Freebox Access Points WifiAp",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "WifiAp"
       ],
@@ -10848,6 +11906,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "WifiAp"
       ],
@@ -10876,6 +11935,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "WifiAp"
       ],
@@ -10939,6 +11999,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "WifiAllowedComb"
       ],
@@ -10967,6 +12028,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "WifiChannelUsage"
       ],
@@ -10995,6 +12057,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "WifiNeighbor"
       ],
@@ -11023,6 +12086,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [],
       "request_object": null,
       "response_object": null,
@@ -11051,6 +12115,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "WifiStation"
       ],
@@ -11077,6 +12142,7 @@
       "description": "Get the list of Freebox Access Points WifiBss",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "WifiBss"
       ],
@@ -11147,6 +12213,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "WifiBss"
       ],
@@ -11196,6 +12263,7 @@
         "id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "WifiAp"
       ],
@@ -11259,6 +12327,7 @@
       "description": "Get the WifiGlobalConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "WifiGlobalConfig"
       ],
@@ -11291,6 +12360,7 @@
       "description": "Update the WifiGlobalConfig",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "WifiGlobalConfig"
       ],
@@ -11332,6 +12402,7 @@
       "description": "Crate a new the WifiMacFilter",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "WifiMacFilter"
       ],
@@ -11360,6 +12431,7 @@
       "description": "Get the list of WifiMacFilter",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "WifiMacFilter"
       ],
@@ -11386,6 +12458,7 @@
       "description": "Crate a new the WifiMacFilter",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "WifiMacFilter"
       ],
@@ -11440,6 +12513,7 @@
         "filter_id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "WifiMacFilter"
       ],
@@ -11470,6 +12544,7 @@
         "filter_id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "WifiMacFilter"
       ],
@@ -11507,6 +12582,7 @@
         "filter_id"
       ],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "WifiMacFilter"
       ],
@@ -11555,6 +12631,7 @@
       "description": "Get the list of WifiChannelUsage for the given AP",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "WifiChannelUsage"
       ],
@@ -11581,10 +12658,11 @@
       "description": "Get the list of WifiChannelUsage for the given AP",
       "path_params": [],
       "query_params": [],
+      "listed_parameters": [],
       "referenced_objects": [
         "WifiChannelUsage"
       ],
-      "request_object": "WifiChannelUsage",
+      "request_object": "WifiPlanning",
       "response_object": "WifiChannelUsage",
       "response_kind": "object",
       "response_inferred_schema": null,

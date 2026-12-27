@@ -22,7 +22,7 @@ SECURITY = "/usr/bin/security"
 SERVICE = "freebox-mcp"
 ITEM_NOT_FOUND = 44
 
-_ACCOUNT = re.compile(r"^[A-Za-z0-9._-]+$")
+_ACCOUNT = re.compile(r"[A-Za-z0-9._-]+")
 
 
 class KeychainError(FreeboxError):
@@ -45,10 +45,18 @@ class KeychainStore:
             return None
         if reply.returncode != 0:
             raise KeychainError(
-                f"The macOS Keychain refused to give the Freebox pairing (code {reply.returncode}).",
+                "The macOS Keychain did not give the Freebox pairing (code "
+                f"{reply.returncode}). It may be locked: unlock it, then try again.",
                 "keychain_unavailable",
             )
-        return BoxCredentials(**json.loads(base64.b64decode(reply.stdout.strip())))
+        try:
+            return BoxCredentials(**json.loads(base64.b64decode(reply.stdout.strip())))
+        except (ValueError, TypeError) as error:
+            raise KeychainError(
+                "The Freebox pairing in the macOS Keychain is damaged. Run `freebox-mcp "
+                "authorize` to replace it.",
+                "keychain_unavailable",
+            ) from error
 
     def set(self, uid: str, credentials: BoxCredentials) -> None:
         """Save the pairing, then read it back, because ``security -i`` reports no failure."""
@@ -60,10 +68,13 @@ class KeychainStore:
                 "The macOS Keychain did not keep the Freebox pairing.", "keychain_unavailable"
             )
 
+    def remove(self, uid: str) -> None:
+        self._run([SECURITY, "delete-generic-password", "-s", SERVICE, "-a", uid], uid)
+
     def _run(
         self, arguments: list[str], uid: str, stdin: str | None = None
     ) -> subprocess.CompletedProcess[str]:
-        if not _ACCOUNT.match(uid):
+        if not _ACCOUNT.fullmatch(uid):
             raise KeychainError(f"Unexpected Freebox identifier {uid!r}.", "keychain_unavailable")
         try:
             return subprocess.run(
@@ -77,5 +88,6 @@ class KeychainStore:
             )
         except (OSError, subprocess.TimeoutExpired) as error:
             raise KeychainError(
-                "The macOS Keychain did not answer. It may be locked.", "keychain_unavailable"
+                "The macOS Keychain did not answer. It may be locked: unlock it, then try again.",
+                "keychain_unavailable",
             ) from error

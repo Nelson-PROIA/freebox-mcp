@@ -13,9 +13,11 @@ from pathlib import Path
 import pytest
 
 FAKE_UV = """#!/bin/sh
+LOSSY_SPEC='{"lost": true}'
 echo "resolved elsewhere" >> uv.lock
 case "$*" in
   *tools.build*) [ -z "$NEW_SPEC" ] || echo "$NEW_SPEC" > spec/freebox-openapi.json ;;
+  *tools.compare*) [ "$(cat)" = "{}" ] && [ "$NEW_SPEC" != "$LOSSY_SPEC" ] ;;
   *tools.bump*) echo 9.9.9 ;;
 esac
 """
@@ -84,6 +86,14 @@ def test_a_changed_spec_is_pushed_with_the_tag_that_publishes_it(clone):
     assert f"{released}\trefs/heads/main" in remote
     assert f"{released}\trefs/tags/v9.9.9" in remote
     assert git(clone, "status", "--porcelain") == ""
+
+
+def test_a_spec_that_lost_something_is_not_released(clone):
+    with pytest.raises(subprocess.CalledProcessError):
+        regenerate(clone, new_spec='{"lost": true}')
+
+    assert "refs/tags" not in git(clone, "ls-remote", "origin")
+    assert "released v9.9.9" in regenerate(clone, new_spec='{"changed": true}')
 
 
 def test_an_unchanged_spec_releases_nothing_and_leaves_no_trace(clone):

@@ -28,6 +28,9 @@ class FakeSecurity:
         self.arguments.append(arguments)
         if self.locked:
             return subprocess.CompletedProcess(arguments, 36, "", "")
+        if arguments[1] == "delete-generic-password":
+            known = self.items.pop(arguments[arguments.index("-a") + 1], None)
+            return subprocess.CompletedProcess(arguments, 0 if known else 44, "", "")
         if arguments[1] == "-i":
             words = input.split()
             self.items[words[words.index("-a") + 1]] = words[words.index("-w") + 1]
@@ -53,9 +56,10 @@ def test_the_token_never_appears_in_a_command_line(security):
     assert not any("TOP-SECRET" in word for call in security.arguments for word in call)
 
 
-def test_an_identifier_cannot_inject_a_command(security):
+@pytest.mark.parametrize("identifier", ["uid; delete-generic-password", "uid-1\n", ""])
+def test_an_identifier_cannot_inject_a_command(security, identifier):
     with pytest.raises(KeychainError):
-        KeychainStore().set("uid; delete-generic-password", PAIRING)
+        KeychainStore().set(identifier, PAIRING)
     assert security.arguments == []
 
 
@@ -66,12 +70,21 @@ def test_a_save_the_keychain_did_not_keep_is_reported(security, monkeypatch):
         KeychainStore().set("uid-1", PAIRING)
 
 
-def test_a_locked_keychain_falls_back_to_the_file(security, tmp_path):
+def test_a_locked_keychain_falls_back_to_the_file_or_says_it_is_locked(security, tmp_path):
     file = TokenStore(tmp_path / "credentials.json")
     file.set("uid-1", PAIRING)
     security.locked = True
+    store = CredentialStore(file, KeychainStore())
 
-    assert CredentialStore(file, KeychainStore()).get("uid-1") == PAIRING
+    assert store.get("uid-1") == PAIRING
+    with pytest.raises(KeychainError, match="unlock it"):
+        store.get("uid-2")
+
+
+def test_a_damaged_keychain_item_says_how_to_replace_it(security):
+    security.items["uid-1"] = "bm90IGpzb24="
+    with pytest.raises(KeychainError, match="freebox-mcp authorize"):
+        KeychainStore().get("uid-1")
 
 
 def test_the_move_deletes_the_file_only_after_every_copy_is_checked(security, tmp_path):
@@ -81,7 +94,7 @@ def test_the_move_deletes_the_file_only_after_every_copy_is_checked(security, tm
     file.set("uid-2", BoxCredentials(app_id="freebox-mcp", app_token="OTHER"))
     store = CredentialStore(file, KeychainStore())
 
-    assert store.move_file_to_keychain() == ["uid-1", "uid-2"]
+    assert store.move_file_to_keychain() == (["uid-1", "uid-2"], [])
     assert not folder.exists()
     assert store.get("uid-1") == PAIRING
 
@@ -92,13 +105,36 @@ def test_the_move_deletes_the_file_only_after_every_copy_is_checked(security, tm
     assert file.get("uid-1") == PAIRING
 
 
+def test_the_move_never_replaces_a_newer_pairing(security, tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+    file = TokenStore(Settings().credentials_path)
+    file.set("uid-1", BoxCredentials(app_id="freebox-mcp", app_token="OLDER"))
+    KeychainStore().set("uid-1", PAIRING)
+
+    assert cli.main(["migrate-credentials"]) == 0
+    assert "Kept the pairing the macOS Keychain already had" in capsys.readouterr().out
+    assert KeychainStore().get("uid-1") == PAIRING
+    assert not file.path.exists()
+
+
 def test_new_pairings_go_to_the_keychain_on_a_mac(security, tmp_path, monkeypatch):
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
     store = open_store(Settings())
+    store.file.set("uid-1", BoxCredentials(app_id="freebox-mcp", app_token="OLDER"))
 
     assert store.set("uid-1", PAIRING) == "the macOS Keychain"
     assert not (tmp_path / "freebox-mcp" / "credentials.json").exists()
     assert "uid-1" in security.items
+
+
+@pytest.mark.parametrize("locked", [False, True])
+def test_a_rehearsal_leaves_nothing_behind(security, tmp_path, monkeypatch, locked):
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+    security.locked = locked
+    open_store(Settings()).rehearse()
+
+    assert security.items == {}
+    assert list(tmp_path.iterdir()) == []
 
 
 def test_a_new_pairing_survives_a_keychain_that_refuses_it(security, tmp_path, monkeypatch):

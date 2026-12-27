@@ -3,10 +3,12 @@
 Tool results are read by a language model and end up in transcripts, so credential fields
 such as a Wi-Fi key are replaced by a placeholder unless ``FREEBOX_SHOW_SECRETS`` is set.
 A model may then copy an object it has just read and send it back. Saving the placeholder
-would replace the real password, so a request that carries it is refused instead.
+would replace the real password, so a request that carries it is refused, even when the model
+changed the capitals or the punctuation around it.
 
 Fields are recognized by name, never by endpoint. Only text values are hidden: flags such
-as ``password_set`` say something useful and give nothing away.
+as ``password_set`` say something useful and give nothing away. Private keys are recognized by
+the lines around them, because a VPN profile is a text file with the key in the middle.
 """
 
 from __future__ import annotations
@@ -15,12 +17,22 @@ import re
 from typing import Any
 from urllib.parse import unquote_plus
 
-PLACEHOLDER = "<hidden by freebox-mcp: set FREEBOX_SHOW_SECRETS=1 to show it>"
+MARK = "hidden by freebox-mcp"
+PLACEHOLDER = f"<{MARK}: set FREEBOX_SHOW_SECRETS=1 to show it>"
 
 _SECRET_NAME = re.compile(
     r"^(key|psk|secret|passphrase|(.*_)?password|(.*_)?private_key|(.*_)?preshared_key)$",
     re.IGNORECASE,
 )
+_PRIVATE_KEY = re.compile(
+    rb"-----BEGIN (?P<kind>(?![^-]*PUBLIC)[^-]*\bKEY\b[^-]*)-----.*?-----END (?P=kind)-----",
+    re.IGNORECASE | re.DOTALL,
+)
+
+
+def hide_private_keys(content: bytes) -> bytes:
+    """Return a file with every private or shared key block replaced by the placeholder."""
+    return _PRIVATE_KEY.sub(PLACEHOLDER.encode(), content)
 
 
 def hide_secrets(node: Any) -> Any:
@@ -34,12 +46,13 @@ def hide_secrets(node: Any) -> Any:
         }
     if isinstance(node, list):
         return [hide_secrets(item) for item in node]
+    if isinstance(node, str) and "-----BEGIN" in node:
+        content = node.encode("utf-8", "surrogatepass")
+        return hide_private_keys(content).decode("utf-8", "surrogatepass")
     return node
 
 
 def carries_placeholder(content: bytes) -> bool:
     """Tell whether a JSON or form body sends a hidden value back to the box."""
-    if not content:
-        return False
-    text = content.decode("utf-8", "replace")
-    return PLACEHOLDER in text or PLACEHOLDER in unquote_plus(text)
+    text = content.decode("utf-8", "replace").lower()
+    return MARK in text or MARK in unquote_plus(text)

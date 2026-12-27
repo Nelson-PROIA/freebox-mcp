@@ -13,12 +13,12 @@ freebox-mcp migrate-credentials   move a saved pairing from the file to the macO
 from __future__ import annotations
 
 import argparse
-import asyncio
 import json
 import logging
-import re
 import sys
+from urllib.parse import quote
 
+import anyio
 import httpx
 
 from . import __version__
@@ -31,9 +31,14 @@ from .auth import (
 from .client import build_client
 from .config import load_settings
 from .credentials import open_store
-from .discovery import UNREACHABLE, choose_endpoint
-from .server import NOT_TOOLS, create_server
+from .discovery import box_client, connection_problem, find_box
+from .server import create_server, tool_sections
 from .spec import load_spec
+
+PLAIN_HTTP_PAIRING = (
+    "! Pairing over plain HTTP: the app token the box is about to send opens it with every right "
+    "you grant, and anyone on this network can read it. Unset FREEBOX_TRANSPORT to use HTTPS."
+)
 
 
 def _setup_logging(verbose: bool) -> None:
@@ -45,8 +50,7 @@ def _setup_logging(verbose: bool) -> None:
 
 
 def cmd_discover(args) -> int:
-    settings = load_settings()
-    endpoint = choose_endpoint(settings)
+    endpoint = find_box(load_settings())
     d = endpoint.discovery
     print(
         json.dumps(
@@ -58,6 +62,7 @@ def cmd_discover(args) -> int:
                 "api_domain": d.api_domain,
                 "https_port": d.https_port,
                 "https_available": d.https_available,
+                "public_url": d.public_url,
                 "chosen_base_url": endpoint.base_url,
                 "api_path_prefix": endpoint.api_path_prefix,
                 "transport": "https" if endpoint.secure else "http",
@@ -71,16 +76,14 @@ def cmd_discover(args) -> int:
 def cmd_authorize(args) -> int:
     settings = load_settings()
     store = open_store(settings)
-    endpoint = choose_endpoint(settings)
-    from .tls import freebox_ssl_context
-
-    verify = freebox_ssl_context(str(settings.cert_bundle)) if endpoint.secure else True
-    with httpx.Client(
-        base_url=endpoint.base_url, verify=verify, timeout=settings.request_timeout
-    ) as http:
+    endpoint = find_box(settings)
+    store.rehearse()
+    if not endpoint.secure:
+        print(PLAIN_HTTP_PAIRING, file=sys.stderr)
+    with box_client(settings, settings.request_timeout) as http:
         req = request_authorization(
             http,
-            endpoint.api_path_prefix,
+            endpoint.api_root,
             settings.app_id,
             settings.app_name,
             settings.app_version,
@@ -90,9 +93,7 @@ def cmd_authorize(args) -> int:
         print(
             f"    app_id={settings.app_id}  track_id={req.track_id}  (waiting up to {args.timeout}s)"
         )
-        status = wait_for_authorization(
-            http, endpoint.api_path_prefix, req.track_id, timeout=args.timeout
-        )
+        status = wait_for_authorization(http, endpoint.api_root, req.track_id, timeout=args.timeout)
     if status == "granted":
         location = store.set(
             endpoint.discovery.uid,
@@ -114,18 +115,17 @@ async def _login() -> dict:
     client, connection = build_client(settings, open_store(settings))
     try:
         link = await connection.link()
-        await connection.renew_session(link)
     finally:
         await client.aclose()
     return {
         "box": link.endpoint.discovery.box_model_name,
         "transport": "https" if link.endpoint.secure else "http",
-        "permissions": connection.permissions,
+        "permissions": link.session.permissions,
     }
 
 
 def cmd_login(args) -> int:
-    print(json.dumps(asyncio.run(_login()), indent=2))
+    print(json.dumps(anyio.run(_login), indent=2))
     return 0
 
 
@@ -148,7 +148,7 @@ async def _call(op_id: str, payload: dict | None, params: dict) -> object:
     for name in [p["name"] for p in op.get("parameters", []) if p["in"] == "path"]:
         if name not in params:
             raise SystemExit(f"missing path param: {name}")
-        path = path.replace("{" + name + "}", str(params.pop(name)))
+        path = path.replace("{" + name + "}", quote(params.pop(name), safe=""))
     is_form = "application/x-www-form-urlencoded" in op.get("requestBody", {}).get("content", {})
     body = {"data" if is_form else "json": payload}
     client, _ = build_client(settings, open_store(settings))
@@ -165,7 +165,7 @@ async def _call(op_id: str, payload: dict | None, params: dict) -> object:
 def cmd_call(args) -> int:
     payload = json.loads(args.data) if args.data else None
     params = dict(kv.split("=", 1) for kv in args.param)
-    result = asyncio.run(_call(args.operation, payload, params))
+    result = anyio.run(_call, args.operation, payload, params)
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 1 if isinstance(result, dict) and result.get("freebox_error") else 0
 
@@ -176,7 +176,7 @@ def cmd_tools(args) -> int:
         tools = await mcp.list_tools()
         return sorted(t.name for t in tools)
 
-    names = asyncio.run(_list())
+    names = anyio.run(_list)
     for n in names:
         print(n)
     print(f"\n{len(names)} tools", file=sys.stderr)
@@ -186,16 +186,8 @@ def cmd_tools(args) -> int:
 def cmd_sections(args) -> int:
     """List the API sections (tool groups) — derived from the generated spec, not
     hardcoded. Use any subset as FREEBOX_SECTIONS to scope the server."""
-    from collections import Counter
-
     spec = load_spec()
-    counts: Counter[str] = Counter()
-    for path, item in spec["paths"].items():
-        if re.match(NOT_TOOLS, path):
-            continue
-        for method, op in item.items():
-            if method in ("get", "post", "put", "delete"):
-                counts.update(op.get("tags", []))
+    counts = tool_sections(spec)
     titles = {t["name"]: t.get("description", "") for t in spec.get("tags", [])}
     for name in sorted(counts):
         print(f"{name:16} {counts[name]:3} tools   {titles.get(name, '')}")
@@ -210,12 +202,16 @@ def cmd_sections(args) -> int:
 def cmd_migrate_credentials(args) -> int:
     """Move the pairing saved in the 0600 file into the macOS Keychain, then delete the file."""
     settings = load_settings()
-    uids = open_store(settings).move_file_to_keychain()
-    if uids:
+    moved, already_there = open_store(settings).move_file_to_keychain()
+    if moved:
+        print(f"✓ Moved the pairing of {len(moved)} Freebox to the macOS Keychain.")
+    if already_there:
         print(
-            f"✓ Moved the pairing of {len(uids)} Freebox to the macOS Keychain and deleted "
-            f"{settings.credentials_path}."
+            f"✓ Kept the pairing the macOS Keychain already had for {len(already_there)} Freebox: "
+            "the one in the file was older."
         )
+    if moved or already_there:
+        print(f"  Deleted {settings.credentials_path}.")
     else:
         print(f"Nothing to move: {settings.credentials_path} holds no pairing.")
     return 0
@@ -270,8 +266,8 @@ def main(argv: list[str] | None = None) -> int:
     _setup_logging(getattr(args, "verbose", False))
     try:
         return args.func(args)
-    except httpx.HTTPError:
-        problem = FreeboxError(UNREACHABLE, "box_unreachable")
+    except httpx.HTTPError as error:
+        problem = connection_problem(error, load_settings().base_url)
     except FreeboxError as error:
         problem = error
     print(f"✗ {problem} (error_code={problem.error_code})", file=sys.stderr)

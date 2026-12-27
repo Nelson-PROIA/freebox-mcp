@@ -12,9 +12,11 @@ from freebox_mcp.client import BoxConnection, FreeboxTransport
 from freebox_mcp.config import Settings
 from freebox_mcp.credentials import CredentialStore
 from freebox_mcp.discovery import Discovery, Endpoint
+from freebox_mcp.routes import Routes
+from freebox_mcp.spec import load_spec
 
 
-def endpoint(base_url: str = "http://box", uid: str = "uid-1") -> Endpoint:
+def endpoint(base_url: str = "https://box", uid: str = "uid-1") -> Endpoint:
     discovery = Discovery(
         api_domain="box.fbxos.fr",
         https_port=55688,
@@ -24,7 +26,7 @@ def endpoint(base_url: str = "http://box", uid: str = "uid-1") -> Endpoint:
         box_model_name="Freebox Server",
         uid=uid,
     )
-    return Endpoint(base_url, base_url.startswith("https"), "/api/v16", discovery)
+    return Endpoint(base_url, discovery)
 
 
 class FakeBox:
@@ -33,6 +35,7 @@ class FakeBox:
     def __init__(self, tmp_path: Path, paired: bool = True):
         self.requests: list[httpx.Request] = []
         self.sessions_opened = 0
+        self.login_refusal: str | None = None
         self.found_at: list[Endpoint | Exception] = [endpoint()]
         self.searches = 0
         self.reply: Callable[[httpx.Request], httpx.Response] = lambda request: httpx.Response(
@@ -53,6 +56,9 @@ class FakeBox:
         if request.url.path == "/api/v16/login/":
             return httpx.Response(200, json={"success": True, "result": {"challenge": "chA"}})
         if request.url.path == "/api/v16/login/session/":
+            if self.login_refusal:
+                refusal = {"success": False, "error_code": self.login_refusal, "msg": "Refus"}
+                return httpx.Response(200, json=refusal)
             self.sessions_opened += 1
             token = f"session-{self.sessions_opened}"
             return httpx.Response(
@@ -71,6 +77,8 @@ class FakeBox:
             Settings(), self.store, httpx.AsyncClient(transport=inner), self.discover
         )
         return httpx.AsyncClient(
-            base_url="http://mafreebox.freebox.fr",
-            transport=FreeboxTransport(inner, connection, show_secrets),
+            base_url=Settings().base_url,
+            transport=FreeboxTransport(
+                inner, connection, Routes(load_spec()["paths"]), show_secrets
+            ),
         )

@@ -115,6 +115,7 @@ class Operation:
     description: str = ""
     path_params: list[str] = field(default_factory=list)
     query_params: list[str] = field(default_factory=list)
+    listed_parameters: list[dict] = field(default_factory=list)
     referenced_objects: list[str] = field(default_factory=list)
     request_object: str | None = None
     response_object: str | None = None
@@ -381,9 +382,10 @@ def parse_object(dl: Tag, page: str, known_objects: set[str]) -> Schema:
 def load_example(text: str) -> object:
     """Parse a documentation example as JSON, forgiving what the docs write by hand.
 
-    The examples carry comments, stray trailing commas and, once, a missing comma between
-    two members. Each is only repaired when strict parsing fails, and never inside a string.
-    Returns None when the text still is not JSON.
+    The examples carry comments, long lists cut short with ``[ ... ]``, stray trailing commas,
+    names without quotes and, once, a missing comma between two members. Each is only repaired
+    when strict parsing fails, and never inside a string. Returns None when the text still is
+    not JSON.
     """
     attempts = (
         lambda source: source,
@@ -394,8 +396,18 @@ def load_example(text: str) -> object:
             flags=re.DOTALL,
         ),
         lambda source: re.sub(
+            rf"({_STRING})|(:\s*)?\[\s*\.\.\.\s*\]|\.\.\.",
+            lambda found: found.group(1) or (f"{found.group(2)}[]" if found.group(2) else ""),
+            source,
+        ),
+        lambda source: re.sub(
             rf"({_STRING})|,(\s*[}}\]])",
             lambda found: found.group(1) or found.group(2),
+            source,
+        ),
+        lambda source: re.sub(
+            rf"({_STRING})|([{{,\n]\s*)([A-Za-z_]\w*)(?=\s*:)",
+            lambda found: found.group(1) or f'{found.group(2)}"{found.group(3)}"',
             source,
         ),
         lambda source: re.sub(
@@ -447,6 +459,14 @@ class Examples:
                 fields = {**body, **fields}
         return fields
 
+    @property
+    def response_fields(self) -> dict:
+        """The fields of the answer, or of its first entry when it is a list."""
+        result = self.response.get("result") if isinstance(self.response, dict) else None
+        if isinstance(result, list) and result:
+            result = result[0]
+        return result if isinstance(result, dict) else {}
+
 
 def _example_blocks(dd: Tag) -> Examples:
     """Collect the request bodies and the first response from an operation's examples.
@@ -488,13 +508,57 @@ def _example_blocks(dd: Tag) -> Examples:
     return examples
 
 
-def object_matching(fields: dict, page_objects: dict[str, set[str]]) -> str | None:
-    """The documented object an example body follows, when exactly one on the page has every field.
+def listed_parameters(dd: Tag, path: str, known_objects: set[str]) -> list[Property]:
+    """The inputs an operation spells out in a "Parameters:" list, except those in its path."""
+    listed: list[Property] = []
+    for item in dd.select("table.field-list li"):
+        name, kind = _clean_text(item.find("strong")), _clean_text(item.find("em"))
+        if not name or not kind or name in path_param_names(path):
+            continue
+        array = _OPEN_ARRAY.match(kind)
+        value = _resolve_token(array.group(1) if array else kind, known_objects)
+        listed.append(
+            Property(
+                name=name,
+                type=(TypeSpec(kind="array", items=value, raw=kind) if array else value).to_dict(),
+                description=_clean_text(item).partition(" \u2013 ")[2],
+            )
+        )
+    return listed
 
-    Some pages describe the request object right above the operation without linking to it.
+
+def documented_shape(type_spec: dict) -> str:
+    """Whether a documented type is an object, an array or a plain value."""
+    if type_spec["kind"] in ("ref", "array"):
+        return "object" if type_spec["kind"] == "ref" else "array"
+    return "object" if type_spec.get("json_type") == "object" else "value"
+
+
+def example_shapes(fields: dict) -> dict[str, str]:
+    """The same for the values of an example."""
+    containers = {dict: "object", list: "array"}
+    return {name: containers.get(type(value), "value") for name, value in fields.items()}
+
+
+def object_with_every_field(
+    sent: dict[str, str],
+    returned: dict[str, str],
+    linked: str | None,
+    objects: dict[str, dict[str, str]],
+) -> str | None:
+    """The documented object a request follows: the one that has every field being sent.
+
+    Fields are compared by name and by shape. The prose usually links to the object, but some
+    operations link to another one in passing, and others follow one described right above them
+    without linking to it. When several have every field, it is the one that also has every
+    field of the answer.
     """
-    matches = [name for name, properties in page_objects.items() if set(fields) <= properties]
-    return matches[0] if fields and len(matches) == 1 else None
+    if linked and sent.items() <= objects.get(linked, {}).items():
+        return linked
+    matches = [name for name, fields in objects.items() if sent and sent.items() <= fields.items()]
+    if len(matches) > 1:
+        matches = [name for name in matches if returned.items() <= objects[name].items()]
+    return matches[0] if len(matches) == 1 else None
 
 
 def _referenced_objects(dd: Tag, known_objects: set[str]) -> list[str]:
@@ -568,7 +632,7 @@ def _query_from_example(dd: Tag) -> list[str]:
 
 
 def parse_operation(
-    dt: Tag, inv_op, known_objects: set[str], page_objects: dict[str, set[str]]
+    dt: Tag, inv_op, known_objects: set[str], objects_by_page: dict[str, dict[str, dict[str, str]]]
 ) -> Operation:
     dd = dt.find_next_sibling("dd")
     path_doc = inv_op.path
@@ -602,10 +666,26 @@ def parse_operation(
     all_refs = _all_object_refs(dd, known_objects) if dd else []
     kind, response_object, inferred = _resolve_response(method, refs, all_refs, examples.response)
 
-    # Request body object: the one the prose links to, else the one the examples follow.
+    listed = listed_parameters(dd, path, known_objects) if dd else []
+
+    # A list of parameters says everything the request takes. Without one, the linked object is
+    # still the best description when an example sends a field that it lacks.
     request_object = None
     if method in ("put", "post"):
-        request_object = refs[0] if refs else object_matching(examples.request_fields, page_objects)
+        linked = refs[0] if refs else None
+        described = {
+            name: fields
+            for page, objects in objects_by_page.items()
+            for name, fields in objects.items()
+            if page == inv_op.page or name == linked
+        }
+        sent = {parameter.name: documented_shape(parameter.type) for parameter in listed}
+        sent |= example_shapes(examples.request_fields)
+        request_object = object_with_every_field(
+            sent, example_shapes(examples.response_fields), linked, described
+        )
+        if request_object is None and not listed:
+            request_object = linked
 
     return Operation(
         operation_id=operation_id(method, path),
@@ -619,6 +699,7 @@ def parse_operation(
         description=description,
         path_params=path_param_names(path),
         query_params=_query_from_example(dd) if dd else [],
+        listed_parameters=[asdict(parameter) for parameter in listed],
         referenced_objects=all_refs,
         request_object=request_object,
         response_object=response_object,
@@ -645,10 +726,6 @@ def build_ir(inv: Inventory) -> dict:
     for op in inv.operations:
         ops_by_page.setdefault(op.page, []).append(op)
 
-    properties_by_page: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
-    for prop in inv.properties:
-        properties_by_page[prop.page][prop.object].add(prop.path)
-
     operations: list[dict] = []
     schemas: dict[str, dict] = {}
     sections: dict[str, dict] = {}
@@ -656,12 +733,14 @@ def build_ir(inv: Inventory) -> dict:
     # Objects/ops with an empty page in the inventory live on the root index page
     # (e.g. APIResponse, the WebSocket* protocol objects).
     pages = sorted({o.page for o in inv.operations} | {o.page for o in inv.objects})
+    soups: dict[str, BeautifulSoup] = {}
+    objects_by_page: dict[str, dict[str, dict[str, str]]] = defaultdict(lambda: defaultdict(dict))
     for page in pages:
         html_name = page if page else "index"
         html_file = HTML_DIR / f"{html_name}.html"
         if not html_file.exists():
             continue
-        soup = BeautifulSoup(html_file.read_text(), "html.parser")
+        soup = soups[page] = BeautifulSoup(html_file.read_text(), "html.parser")
         title_tag = soup.find("h1")
         sections[page or "index"] = {
             "slug": page or "index",
@@ -669,7 +748,31 @@ def build_ir(inv: Inventory) -> dict:
             "error_codes": extract_error_codes(soup),
         }
 
-        # operations
+        # objects (an object may be documented across several dl.object blocks,
+        # e.g. VPNClientConfig base fields + variant fields — merge their properties)
+        for dl in soup.select("dl.object"):
+            schema = parse_object(dl, page, known_objects)
+            if not schema.name:
+                continue
+            sd = asdict(schema)
+            for p in sd["properties"]:
+                objects_by_page[page][schema.name].setdefault(
+                    p["name"], documented_shape(p["type"])
+                )
+            if schema.name in schemas:
+                existing = schemas[schema.name]
+                have = {p["name"] for p in existing["properties"]}
+                for p in sd["properties"]:
+                    if p["name"] not in have:
+                        existing["properties"].append(p)
+                        have.add(p["name"])
+                if not existing.get("description") and sd.get("description"):
+                    existing["description"] = sd["description"]
+            else:
+                schemas[schema.name] = sd
+
+    # operations, once every object is known
+    for page, soup in soups.items():
         for inv_op in ops_by_page.get(page, []):
             dt = soup.find("dt", id=inv_op.anchor)
             if dt is None:
@@ -691,28 +794,7 @@ def build_ir(inv: Inventory) -> dict:
                     )
                 )
                 continue
-            operations.append(
-                asdict(parse_operation(dt, inv_op, known_objects, properties_by_page[page]))
-            )
-
-        # objects (an object may be documented across several dl.object blocks,
-        # e.g. VPNClientConfig base fields + variant fields — merge their properties)
-        for dl in soup.select("dl.object"):
-            schema = parse_object(dl, page, known_objects)
-            if not schema.name:
-                continue
-            sd = asdict(schema)
-            if schema.name in schemas:
-                existing = schemas[schema.name]
-                have = {p["name"] for p in existing["properties"]}
-                for p in sd["properties"]:
-                    if p["name"] not in have:
-                        existing["properties"].append(p)
-                        have.add(p["name"])
-                if not existing.get("description") and sd.get("description"):
-                    existing["description"] = sd["description"]
-            else:
-                schemas[schema.name] = sd
+            operations.append(asdict(parse_operation(dt, inv_op, known_objects, objects_by_page)))
 
     operations.sort(key=lambda o: (o["page"], o["path"], o["method"]))
     return {

@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import os
+import re
 import socket
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import __version__
+from .auth import FreeboxError
 
+LOCAL_ADDRESS = "mafreebox.freebox.fr"
 CERT_BUNDLE = Path(__file__).resolve().parent / "certs" / "freebox_rootca.pem"
 
 
@@ -21,9 +24,25 @@ def _flag(name: str) -> bool:
     return os.environ.get(name, "").strip().lower() in ("1", "true", "yes", "on")
 
 
+def _choice(name: str, default: str) -> str:
+    return os.environ.get(name, "").strip().lower() or default
+
+
+def _names(name: str) -> tuple[str, ...]:
+    listed = os.environ.get(name, "").lower().split(",")
+    return tuple(item.strip() for item in listed if item.strip())
+
+
 @dataclass(frozen=True)
 class Settings:
     """Everything the environment can change.
+
+    ``transport`` is ``https``, or ``http`` to give up encryption on purpose. ``auto`` is still
+    accepted and means ``https``: it used to fall back to plain HTTP. ``base_url_override`` is
+    another address for the box, such as the public one to use it from outside.
+
+    ``include_sections`` and ``exclude_sections`` narrow the tools to some API sections, which
+    keeps the list manageable for a model when only a few areas matter.
 
     ``show_secrets`` turns off the hiding of passwords in tool results. ``credential_store``
     is where the pairing with the box is kept: ``auto`` (the macOS Keychain on a Mac, the
@@ -40,56 +59,49 @@ class Settings:
         default_factory=lambda: os.environ.get("FREEBOX_DEVICE_NAME") or socket.gethostname()
     )
 
-    # Discovery / transport.
-    discovery_url: str = field(
-        default_factory=lambda: os.environ.get(
-            "FREEBOX_DISCOVERY_URL", "http://mafreebox.freebox.fr/api_version"
-        )
-    )
-    # Explicit base override, e.g. "https://xxxx.fbxos.fr:55688" — skips auto-selection.
+    transport: str = field(default_factory=lambda: _choice("FREEBOX_TRANSPORT", "https"))
     base_url_override: str | None = field(
-        default_factory=lambda: os.environ.get("FREEBOX_API_BASE_URL") or None
-    )
-    # "auto" (prefer verified HTTPS, fall back to LAN HTTP), "https", or "http".
-    transport: str = field(default_factory=lambda: os.environ.get("FREEBOX_TRANSPORT", "auto"))
-    https_probe_timeout: float = field(
-        default_factory=lambda: float(os.environ.get("FREEBOX_HTTPS_PROBE_TIMEOUT", "3"))
+        default_factory=lambda: os.environ.get("FREEBOX_API_BASE_URL", "").strip() or None
     )
     request_timeout: float = field(
         default_factory=lambda: float(os.environ.get("FREEBOX_REQUEST_TIMEOUT", "20"))
     )
 
-    # Optional tool-surface scoping. Tools are tagged with their API section
-    # (wifi, lan, downloads, pvr, ...). Set FREEBOX_SECTIONS to expose only those
-    # sections, or FREEBOX_EXCLUDE_SECTIONS to hide some. Keeps the 230-tool
-    # surface manageable for an LLM when you only care about a few areas.
-    include_sections: tuple[str, ...] = field(
-        default_factory=lambda: tuple(
-            s.strip() for s in os.environ.get("FREEBOX_SECTIONS", "").split(",") if s.strip()
-        )
-    )
+    include_sections: tuple[str, ...] = field(default_factory=lambda: _names("FREEBOX_SECTIONS"))
     exclude_sections: tuple[str, ...] = field(
-        default_factory=lambda: tuple(
-            s.strip()
-            for s in os.environ.get("FREEBOX_EXCLUDE_SECTIONS", "").split(",")
-            if s.strip()
-        )
+        default_factory=lambda: _names("FREEBOX_EXCLUDE_SECTIONS")
     )
 
     show_secrets: bool = field(default_factory=lambda: _flag("FREEBOX_SHOW_SECRETS"))
     credential_store: str = field(
-        default_factory=lambda: os.environ.get("FREEBOX_CREDENTIAL_STORE", "auto")
+        default_factory=lambda: _choice("FREEBOX_CREDENTIAL_STORE", "auto")
     )
     credentials_path: Path = field(default_factory=_default_credentials_path)
     cert_bundle: Path = CERT_BUNDLE
 
     def __post_init__(self) -> None:
-        # Both lists set would silently ignore the exclusions: an include list
-        # already hides every other section.
+        """Refuse a setting that would otherwise be ignored without a word."""
+        problem = None
         if self.include_sections and self.exclude_sections:
-            raise ValueError("set either FREEBOX_SECTIONS or FREEBOX_EXCLUDE_SECTIONS, not both")
-        if self.credential_store not in ("auto", "keychain", "file"):
-            raise ValueError("FREEBOX_CREDENTIAL_STORE must be auto, keychain or file")
+            problem = "Set either FREEBOX_SECTIONS or FREEBOX_EXCLUDE_SECTIONS, not both."
+        elif self.credential_store not in ("auto", "keychain", "file"):
+            problem = "FREEBOX_CREDENTIAL_STORE must be auto, keychain or file."
+        elif self.transport not in ("https", "http", "auto"):
+            problem = "FREEBOX_TRANSPORT must be https or http."
+        elif not re.fullmatch(r"https?://[^/\s]+", self.base_url):
+            problem = (
+                "FREEBOX_API_BASE_URL must look like https://example.fbxos.fr:55688, with nothing "
+                "after the port."
+            )
+        if problem:
+            raise FreeboxError(problem, "invalid_setting")
+
+    @property
+    def base_url(self) -> str:
+        """Where the box is: the address given, or the local one every Freebox answers at."""
+        if self.base_url_override:
+            return self.base_url_override.rstrip("/")
+        return f"{'http' if self.transport == 'http' else 'https'}://{LOCAL_ADDRESS}"
 
 
 def load_settings() -> Settings:

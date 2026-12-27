@@ -15,6 +15,9 @@ from .keychain import KeychainError, KeychainStore
 
 log = logging.getLogger("freebox_mcp.credentials")
 
+UNNAMED_BOX = "default"
+REHEARSAL = "write-test"
+
 
 class CredentialStore:
     """Reads the Keychain first, then the file, and saves to the Keychain when there is one.
@@ -27,47 +30,71 @@ class CredentialStore:
         self.keychain = keychain
 
     def get(self, uid: str | None) -> BoxCredentials | None:
+        box = uid or UNNAMED_BOX
+        refusal = None
         if self.keychain:
             try:
-                credentials = self.keychain.get(uid or "default")
-            except KeychainError as error:
-                log.warning("%s Falling back to %s.", error, self.file.path)
-            else:
-                if credentials:
+                if credentials := self.keychain.get(box):
                     return credentials
-        return self.file.get(uid)
+            except KeychainError as error:
+                refusal = error
+        credentials = self.file.get(box)
+        if refusal and credentials is None:
+            raise refusal
+        if refusal:
+            log.warning("%s Using the pairing in %s.", refusal, self.file.path)
+        return credentials
 
     def set(self, uid: str | None, credentials: BoxCredentials) -> str:
         """Save a pairing and return where it went, in words for the person who paired."""
+        box = uid or UNNAMED_BOX
         if self.keychain:
             try:
-                self.keychain.set(uid or "default", credentials)
+                self.keychain.set(box, credentials)
             except KeychainError as error:
                 log.warning("%s Saving to %s instead.", error, self.file.path)
             else:
+                self.file.remove(box)
                 return "the macOS Keychain"
-        self.file.set(uid, credentials)
+        self.file.set(box, credentials)
         return f"{self.file.path} (0600)"
 
-    def has_other_boxes(self, uid: str | None) -> bool:
-        return any(saved != (uid or "default") for saved in self.file.uids())
+    def rehearse(self) -> None:
+        """Save a test entry and remove it, so that no pairing is lost after the walk to the box."""
+        self.set(REHEARSAL, BoxCredentials(REHEARSAL, REHEARSAL))
+        self.file.remove(REHEARSAL)
+        if self.keychain:
+            try:
+                self.keychain.remove(REHEARSAL)
+            except KeychainError as error:
+                log.warning("%s", error)
 
-    def move_file_to_keychain(self) -> list[str]:
-        """Copy every pairing in the file to the Keychain, check each copy, then delete the file."""
+    def has_other_boxes(self, uid: str | None) -> bool:
+        return any(saved != (uid or UNNAMED_BOX) for saved in self.file.uids())
+
+    def move_file_to_keychain(self) -> tuple[list[str], list[str]]:
+        """Copy the pairings in the file to the Keychain, check each copy, then delete the file.
+
+        Returns the boxes that were moved, and those whose pairing the Keychain already had: that
+        one was made later, so it stays.
+        """
         if not self.keychain:
             raise FreeboxError(
                 "The macOS Keychain is not available here, so the pairing stays in "
                 f"{self.file.path}.",
                 "keychain_unavailable",
             )
-        uids = self.file.uids()
-        for uid in uids:
+        moved, already_there = [], []
+        for uid in self.file.uids():
             credentials = self.file.get(uid)
-            if credentials:
+            if self.keychain.get(uid):
+                already_there.append(uid)
+            elif credentials:
                 self.keychain.set(uid, credentials)
-        if uids:
+                moved.append(uid)
+        if moved or already_there:
             self.file.delete()
-        return uids
+        return moved, already_there
 
 
 def open_store(settings: Settings) -> CredentialStore:

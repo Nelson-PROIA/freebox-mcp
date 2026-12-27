@@ -25,10 +25,10 @@ async def test_live_session_and_system():
     client, connection = build_client(settings, open_store(settings))
     try:
         link = await connection.link()
-        assert link.credentials, "run `freebox-mcp authorize` first"
         resp = await client.get("/system/")
     finally:
         await client.aclose()
 
     assert "firmware_version" in resp.json()
-    assert isinstance(connection.permissions, dict) and connection.permissions
+    assert link.endpoint.secure
+    assert link.session.permissions

@@ -15,7 +15,7 @@
   "servers": [
     {
       "url": "https://{api_domain}:{https_port}/api/{api_major}",
-      "description": "Discovered at runtime from http://mafreebox.freebox.fr/api_version",
+      "description": "Discovered at runtime from https://mafreebox.freebox.fr/api_version",
       "variables": {
         "api_domain": {
           "default": "mafreebox.freebox.fr"
@@ -414,14 +414,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/AirMediaConfig"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -691,14 +691,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/AirMediaReceiverRequest"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -797,14 +797,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/CallEntry"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -855,14 +855,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/CallEntry"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -1035,14 +1035,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/CallEntry"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -1271,14 +1271,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ConnectionConfiguration"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -1451,14 +1451,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/DDNSConfig"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -1773,14 +1773,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ConnectionIpv6Configuration"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -1911,14 +1911,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ContactNumber"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -1973,14 +1973,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ContactNumber"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -2035,14 +2035,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ContactNumber"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -2097,14 +2097,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ContactNumber"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -2289,14 +2289,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ContactNumber"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -2481,14 +2481,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ContactNumber"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -2673,14 +2673,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ContactNumber"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -2865,14 +2865,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ContactNumber"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -2925,7 +2925,36 @@
               "description": "no entry matched your request"
             }
           ]
-        }
+        },
+        "parameters": [
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "description": "Offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Limit of contact to return (-1 means no limit)",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "group_id",
+            "in": "query",
+            "required": false,
+            "description": "Return only the contacts that belong to this group",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
       },
       "post": {
         "operationId": "post_contact",
@@ -2977,14 +3006,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ContactEntry"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -3234,14 +3263,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ContactEntry"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -3402,14 +3431,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/DhcpConfig"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -3670,23 +3699,11 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "ip": {
-                    "type": "string"
-                  },
-                  "mac": {
-                    "type": "string"
-                  }
-                },
-                "additionalProperties": true
-              },
-              "example": {
-                "ip": "192.168.1.222",
-                "mac": "00:00:00:11:11:11"
+                "$ref": "#/components/schemas/DhcpStaticLease"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -3941,14 +3958,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/DhcpStaticLease"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -4738,13 +4755,40 @@
                 "type": "object",
                 "properties": {
                   "download_url_list": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "A list of URL separated by a new line delimiter (use download_url or download_url_list)"
                   },
                   "download_dir": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "The download destination directory (optional: will use the configuration download_dir by default)"
                   },
                   "download_url": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "The URL"
+                  },
+                  "recursive": {
+                    "type": "integer",
+                    "description": "If true the download will be recursive (1 for yes, 0 for no)",
+                    "enum": [
+                      0,
+                      1
+                    ]
+                  },
+                  "username": {
+                    "type": "string",
+                    "description": "Auth username (optional)"
+                  },
+                  "password": {
+                    "type": "string",
+                    "description": "Auth password (optional)"
+                  },
+                  "archive_password": {
+                    "type": "string",
+                    "description": "The password required to extract downloaded content (only relevant for nzb)"
+                  },
+                  "cookies": {
+                    "type": "string",
+                    "description": "The http cookies (to be able to pass session cookies along with url)"
                   }
                 },
                 "additionalProperties": true
@@ -5159,14 +5203,40 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DownloadBlacklistEntry"
+                "type": "object",
+                "properties": {
+                  "host": {
+                    "type": "string",
+                    "description": "entry ip"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "disconnected",
+                      "connecting",
+                      "handshaking",
+                      "ready"
+                    ],
+                    "description": "blacklist reason — Values: `disconnected`: not connected; `connecting`: trying to connect to the peer; `handshaking`: connected to the peer, negotiating capabilities; `ready`: ready to exchange data",
+                    "readOnly": true
+                  },
+                  "expire": {
+                    "type": "integer",
+                    "description": "time left before blacklist removal"
+                  },
+                  "global": {
+                    "type": "boolean",
+                    "description": "does this entry applies to all torrents",
+                    "readOnly": true
+                  }
+                }
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -7202,14 +7272,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Download"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -9604,14 +9674,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/DownloadFile"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -11226,14 +11296,65 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DownloadTracker"
+                "type": "object",
+                "properties": {
+                  "announce": {
+                    "type": "string",
+                    "description": "tracker announce URL"
+                  },
+                  "is_backup": {
+                    "type": "boolean",
+                    "description": "true if the tracker is a backup tracker (the downloader won’t connect to this tracker unless the primary tracker fails)",
+                    "readOnly": true
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unannounced",
+                      "announcing",
+                      "announce_failed",
+                      "announced"
+                    ],
+                    "description": "tracker status — Values: `unannounced`: not announced; `announcing`: announcing; `announce_failed`: an error occurred while trying to announce; `announced`: announced",
+                    "readOnly": true
+                  },
+                  "interval": {
+                    "type": "integer",
+                    "description": "desired interval between two announces (in seconds)",
+                    "readOnly": true
+                  },
+                  "min_interval": {
+                    "type": "integer",
+                    "description": "minimum interval between two announces (in seconds)",
+                    "readOnly": true
+                  },
+                  "reannounce_in": {
+                    "type": "integer",
+                    "description": "time left before reannounce (in seconds)",
+                    "readOnly": true
+                  },
+                  "nseeders": {
+                    "type": "integer",
+                    "description": "number of seeders announced on tracker",
+                    "readOnly": true
+                  },
+                  "nleechers": {
+                    "type": "integer",
+                    "description": "number of leechers announced on tracker",
+                    "readOnly": true
+                  },
+                  "is_enabled": {
+                    "type": "boolean",
+                    "description": "is the tracker enabled"
+                  }
+                }
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -12032,14 +12153,65 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DownloadTracker"
+                "type": "object",
+                "properties": {
+                  "announce": {
+                    "type": "string",
+                    "description": "tracker announce URL"
+                  },
+                  "is_backup": {
+                    "type": "boolean",
+                    "description": "true if the tracker is a backup tracker (the downloader won’t connect to this tracker unless the primary tracker fails)",
+                    "readOnly": true
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "unannounced",
+                      "announcing",
+                      "announce_failed",
+                      "announced"
+                    ],
+                    "description": "tracker status — Values: `unannounced`: not announced; `announcing`: announcing; `announce_failed`: an error occurred while trying to announce; `announced`: announced",
+                    "readOnly": true
+                  },
+                  "interval": {
+                    "type": "integer",
+                    "description": "desired interval between two announces (in seconds)",
+                    "readOnly": true
+                  },
+                  "min_interval": {
+                    "type": "integer",
+                    "description": "minimum interval between two announces (in seconds)",
+                    "readOnly": true
+                  },
+                  "reannounce_in": {
+                    "type": "integer",
+                    "description": "time left before reannounce (in seconds)",
+                    "readOnly": true
+                  },
+                  "nseeders": {
+                    "type": "integer",
+                    "description": "number of seeders announced on tracker",
+                    "readOnly": true
+                  },
+                  "nleechers": {
+                    "type": "integer",
+                    "description": "number of leechers announced on tracker",
+                    "readOnly": true
+                  },
+                  "is_enabled": {
+                    "type": "boolean",
+                    "description": "is the tracker enabled"
+                  }
+                }
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -12118,14 +12290,14 @@
           "error_codes": []
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/DownloadConfiguration"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -12167,14 +12339,51 @@
           "error_codes": []
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DlThrottlingConfig"
+                "type": "object",
+                "properties": {
+                  "normal": {
+                    "$ref": "#/components/schemas/DlRate",
+                    "description": "download rate for normal time slot (in B/s)"
+                  },
+                  "slow": {
+                    "$ref": "#/components/schemas/DlRate",
+                    "description": "download rate for normal slow slot (in B/s)"
+                  },
+                  "schedule": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 168,
+                    "maxItems": 168,
+                    "enum": [
+                      "normal",
+                      "slow",
+                      "hibernate"
+                    ],
+                    "description": "The schedule array represent the list of week hours timeslot, starting on monday a midnight. Therefore the complete week is represented in a array of 168 elements (24 * 7) — Values: `normal`: downloads will use normal DlRate config for this timeslot; `slow`: downloads will use slow DlRate config for this timeslot; `hibernate`: downloads will be paused for this timeslot"
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "normal",
+                      "slow",
+                      "hibernate",
+                      "schedule"
+                    ],
+                    "description": "Throttling mode can have to following values — Values: `normal`: force use of normal rate limits (not using the scheduler); `slow`: force use of slow rate limits (not using the scheduler); `hibernate`: force hibernate (not using the scheduler); `schedule`: use scheduded rate limit"
+                  },
+                  "throttling": {
+                    "type": "string"
+                  }
+                }
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -12290,14 +12499,79 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DownloadFeed"
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "id",
+                    "readOnly": true
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "ready",
+                      "fetching",
+                      "error"
+                    ],
+                    "description": "The feed can have the following status — Values: `ready`: feed is up to date; `fetching`: feed is updating; `error`: there was an error trying to refresh this feed, see error",
+                    "readOnly": true
+                  },
+                  "url": {
+                    "type": "string",
+                    "description": "Feed URL"
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "Feed title (extracted from the RSS)",
+                    "readOnly": true
+                  },
+                  "desc": {
+                    "type": "string",
+                    "description": "Feed description (extracted from the RSS)",
+                    "readOnly": true
+                  },
+                  "image_url": {
+                    "type": "string",
+                    "description": "Feed image URL (extracted from the RSS)",
+                    "readOnly": true
+                  },
+                  "nb_read": {
+                    "type": "integer",
+                    "description": "Number of read items in the feed",
+                    "readOnly": true
+                  },
+                  "nb_unread": {
+                    "type": "integer",
+                    "description": "Number of unread items in the feed",
+                    "readOnly": true
+                  },
+                  "auto_download": {
+                    "type": "boolean",
+                    "description": "If set to true, the downloader will automatically download new items"
+                  },
+                  "fetch_ts": {
+                    "type": "integer",
+                    "description": "Last time the feed was fetched — Unix timestamp (seconds since epoch).",
+                    "readOnly": true
+                  },
+                  "pub_ts": {
+                    "type": "integer",
+                    "description": "Last time the feed was published on remote server — Unix timestamp (seconds since epoch).",
+                    "readOnly": true
+                  },
+                  "error": {
+                    "type": "string",
+                    "description": "Error code (same as used in Download or DownloadFile ).",
+                    "readOnly": true
+                  }
+                }
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -12551,14 +12825,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DownloadFeed"
+                "$ref": "#/components/schemas/DownloadFeedItem"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -12822,14 +13096,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/DownloadFeed"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -13082,14 +13356,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Freeplug"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -13570,10 +13844,12 @@
                     "type": "array",
                     "items": {
                       "type": "string"
-                    }
+                    },
+                    "description": "The list of files to archive"
                   },
                   "dst": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "The destination"
                   }
                 },
                 "additionalProperties": true
@@ -13857,22 +14133,28 @@
                     "type": "array",
                     "items": {
                       "type": "string"
-                    }
+                    },
+                    "description": "The list of files to concatenate"
                   },
                   "dst": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "The destination"
                   },
                   "multi_volumes": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "description": "Enable multi-volumes mode, it will start at XXX001 and concatenate XXX002, XXX003, ..."
                   },
                   "delete_files": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "description": "Deletes source files"
                   },
                   "append": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "description": "Append to the destination"
                   },
                   "overwrite": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "description": "Overwrites the destination"
                   }
                 },
                 "additionalProperties": true
@@ -14160,13 +14442,16 @@
                     "type": "array",
                     "items": {
                       "type": "string"
-                    }
+                    },
+                    "description": "The list of files to copy"
                   },
                   "dst": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "The destination"
                   },
                   "mode": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "The conflict resolution mode"
                   }
                 },
                 "additionalProperties": true
@@ -14448,19 +14733,24 @@
                 "type": "object",
                 "properties": {
                   "src": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "The archive file"
                   },
                   "dst": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "The destination folder"
                   },
                   "password": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "The archive password"
                   },
                   "delete_archive": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "description": "Delete archive after extraction"
                   },
                   "overwrite": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "description": "Overwrite files on conflict"
                   }
                 },
                 "additionalProperties": true
@@ -14741,10 +15031,12 @@
                 "type": "object",
                 "properties": {
                   "src": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "The file to hash"
                   },
                   "hash_type": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "The type of hash (md5, sha1, ...)"
                   }
                 },
                 "additionalProperties": true
@@ -15206,6 +15498,45 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "onlyFolder",
+            "in": "query",
+            "required": false,
+            "description": "Only list folders (1 for yes, 0 for no)",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "countSubFolder",
+            "in": "query",
+            "required": false,
+            "description": "Return files and subfolder count for folders (1 for yes, 0 for no)",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "name": "removeHidden",
+            "in": "query",
+            "required": false,
+            "description": "Don’t return hidden files in directory listing (1 for yes, 0 for no)",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            }
           }
         ]
       }
@@ -15408,10 +15739,12 @@
                 "type": "object",
                 "properties": {
                   "parent": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "The parent directory path (base64 encoded)"
                   },
                   "dirname": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "The name of the directory to create"
                   }
                 },
                 "additionalProperties": true
@@ -15692,13 +16025,16 @@
                     "type": "array",
                     "items": {
                       "type": "string"
-                    }
+                    },
+                    "description": "The list of files to move"
                   },
                   "dst": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "The destination"
                   },
                   "mode": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "The conflict resolution mode"
                   }
                 },
                 "additionalProperties": true
@@ -15914,10 +16250,12 @@
                 "type": "object",
                 "properties": {
                   "src": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "The source file path (base64 encoded)"
                   },
                   "dst": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "The new name of the file (clear text, without path)"
                   }
                 },
                 "additionalProperties": true
@@ -16195,10 +16533,12 @@
                 "type": "object",
                 "properties": {
                   "src": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "The .par2 file"
                   },
                   "delete_archive": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "description": "Delete par2 files after repair"
                   }
                 },
                 "additionalProperties": true
@@ -16479,7 +16819,8 @@
                     "type": "array",
                     "items": {
                       "type": "string"
-                    }
+                    },
+                    "description": "The list of files to remove"
                   }
                 },
                 "additionalProperties": true
@@ -17320,14 +17661,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/FsTask"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -17639,14 +17980,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/FtpConfig"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -17743,14 +18084,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/UPnPIGDConfig"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -18213,14 +18554,103 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/LanHost"
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Host id (unique on this interface)"
+                  },
+                  "primary_name": {
+                    "type": "string",
+                    "description": "Host primary name (chosen from the list of available names, or manually set by user)"
+                  },
+                  "host_type": {
+                    "type": "string",
+                    "enum": [
+                      "workstation",
+                      "laptop",
+                      "smartphone",
+                      "tablet",
+                      "printer",
+                      "vg_console",
+                      "television",
+                      "nas",
+                      "ip_camera",
+                      "ip_phone",
+                      "freebox_player",
+                      "freebox_hd",
+                      "networking_device",
+                      "multimedia_device",
+                      "other"
+                    ],
+                    "description": "When possible, the Freebox will try to guess the host_type, but you can manually override this to the correct value — Values: `workstation`: Workstation; `laptop`: Laptop; `smartphone`: Smartphone; `tablet`: Tablet; `printer`: Printer; `vg_console`: Video game console; `television`: TV; `nas`: Nas; `ip_camera`: IP Camera; `ip_phone`: IP Phone; `freebox_player`: Freebox Player; `freebox_hd`: Freebox Server; `networking_device`: Networking device; `multimedia_device`: Multimedia device; `other`: Other"
+                  },
+                  "primary_name_manual": {
+                    "type": "boolean",
+                    "description": "If true the primary name has been set manually",
+                    "readOnly": true
+                  },
+                  "l2ident": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/LanHostL2Ident"
+                    },
+                    "description": "Layer 2 network id and its type",
+                    "readOnly": true
+                  },
+                  "vendor_name": {
+                    "type": "string",
+                    "description": "Host vendor name (from the mac address)",
+                    "readOnly": true
+                  },
+                  "persistent": {
+                    "type": "boolean",
+                    "description": "If true the host is always shown even if it has not been active since the Freebox startup"
+                  },
+                  "reachable": {
+                    "type": "boolean",
+                    "description": "If true the host can receive traffic from the Freebox",
+                    "readOnly": true
+                  },
+                  "last_time_reachable": {
+                    "type": "integer",
+                    "description": "Last time the host was reached — Unix timestamp (seconds since epoch).",
+                    "readOnly": true
+                  },
+                  "active": {
+                    "type": "boolean",
+                    "description": "If true the host sends traffic to the Freebox",
+                    "readOnly": true
+                  },
+                  "last_activity": {
+                    "type": "integer",
+                    "description": "Last time the host sent traffic — Unix timestamp (seconds since epoch).",
+                    "readOnly": true
+                  },
+                  "names": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/LanHostName"
+                    },
+                    "description": "List of available names, and their source",
+                    "readOnly": true
+                  },
+                  "l3connectivities": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/LanHostL3Connectivity"
+                    },
+                    "description": "List of available layer 3 network connections",
+                    "readOnly": true
+                  }
+                }
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -18373,14 +18803,47 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/LanConfig"
+                "type": "object",
+                "properties": {
+                  "ip": {
+                    "type": "string",
+                    "description": "Freebox Server IPv4 address"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Freebox Server name"
+                  },
+                  "name_dns": {
+                    "type": "string",
+                    "description": "Freebox Server DNS name"
+                  },
+                  "name_mdns": {
+                    "type": "string",
+                    "description": "Freebox Server mDNS name"
+                  },
+                  "name_netbios": {
+                    "type": "string",
+                    "description": "Freebox Server netbios name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "router",
+                      "bridge"
+                    ],
+                    "description": "The valid LAN modes are: — Values: `router`: The Freebox acts as a network router; `bridge`: The Freebox acts as a network bridge"
+                  },
+                  "mode": {
+                    "type": "string"
+                  }
+                }
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -18586,14 +19049,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/LcdConfig"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -18772,14 +19235,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/TokenRequest"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -19038,14 +19501,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/SessionStart"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -19150,14 +19613,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/LanConfig"
+                "$ref": "#/components/schemas/DmzConfig"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -19360,14 +19823,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/IncomingPortConfig"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -19472,14 +19935,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/PortForwardingConfig"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -19664,14 +20127,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/PortForwardingConfig"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -19792,14 +20255,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/AfpConfig"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -19920,14 +20383,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/SambaConfig"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -20032,14 +20495,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ParentalFilterConfig"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -20194,14 +20657,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ParentalFilter"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -20386,14 +20849,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ParentalFilter"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -20518,14 +20981,41 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ParentalFilterPlanning"
+                "type": "object",
+                "properties": {
+                  "resolution": {
+                    "type": "integer",
+                    "description": "planning resolution : number of planning slots per day, e.g. 48 means that each slot represent 30 minutes"
+                  },
+                  "cdayranges": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "enum": [
+                      ":fr_bank_holidays",
+                      ":fr_school_holidays_a",
+                      ":fr_school_holidays_b",
+                      ":fr_school_holidays_c",
+                      ":fr_school_holidays_corse"
+                    ],
+                    "description": "list of custom day range, each custom day range represents a group of days for which you want to use a different planning than other week days. — Values: `:fr_bank_holidays`: French bank holidays; `:fr_school_holidays_a`: French school holidays - Zone A; `:fr_school_holidays_b`: French school holidays - Zone B; `:fr_school_holidays_c`: French school holidays - Zone C; `:fr_school_holidays_corse`: French school holidays - Corse"
+                  },
+                  "mapping": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "array of states for each corresponding planning slots. the array size is : (number of cdayranges + 7) * resolution"
+                  }
+                }
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -20798,14 +21288,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/PvrConfig"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -21378,14 +21868,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Frecord"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -21794,14 +22284,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Precord"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -22238,14 +22728,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Precord"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -22621,14 +23111,14 @@
           "error_codes": []
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/RRDFetch"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -22733,14 +23223,38 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ShareLink"
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string",
+                    "description": "The link unique sharing token",
+                    "readOnly": true
+                  },
+                  "path": {
+                    "type": "string",
+                    "description": "The root path of the share, if the path is a regular file, only this file will be shared"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "The readable name of the shared file/folder",
+                    "readOnly": true
+                  },
+                  "expire": {
+                    "type": "integer",
+                    "description": "Link expiration timestamp, 0 means no expiration. — Unix timestamp (seconds since epoch)."
+                  },
+                  "fullurl": {
+                    "type": "string",
+                    "description": "Full URL to use for remote access. If remote access is disabled, the field will be empty."
+                  }
+                }
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -22999,14 +23513,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/StorageConfig"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -23319,19 +23833,11 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "state": {
-                    "type": "string"
-                  }
-                },
-                "additionalProperties": true
-              },
-              "example": {
-                "state": "disabled"
+                "$ref": "#/components/schemas/StorageDisk"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -23412,11 +23918,30 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/StorageDisk"
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "description": "The partition label"
+                  },
+                  "fs_type": {
+                    "type": "string",
+                    "description": "The partition type"
+                  },
+                  "table_type": {
+                    "type": "string",
+                    "description": "The partition table format"
+                  }
+                },
+                "additionalProperties": true
+              },
+              "example": {
+                "label": "freebox",
+                "fs_type": "vfat",
+                "table_type": "msdos"
               }
             }
           }
@@ -23682,19 +24207,11 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "state": {
-                    "type": "string"
-                  }
-                },
-                "additionalProperties": true
-              },
-              "example": {
-                "state": "umounted"
+                "$ref": "#/components/schemas/DiskPartition"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -23775,11 +24292,20 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DiskPartition"
+                "type": "object",
+                "properties": {
+                  "checkmode": {
+                    "type": "string",
+                    "description": "‘ro’ for read only check, ‘rw’ to attempt to repair errors"
+                  }
+                },
+                "additionalProperties": true
+              },
+              "example": {
+                "checkmode": "ro"
               }
             }
           }
@@ -23915,14 +24441,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/SwitchPortConfig"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -24648,14 +25174,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/UPnPAVConfig"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -25148,14 +25674,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/VPNServerConfig"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -25311,14 +25837,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/VPNUser"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -25575,14 +26101,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/VPNUser"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -25912,14 +26438,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/VPNClientConfig"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -26308,14 +26834,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/VPNServerConfig"
+                "$ref": "#/components/schemas/VPNClientConfig"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -26888,14 +27414,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/WifiAp"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -27794,14 +28320,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/WifiAp"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -28010,14 +28536,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/WifiGlobalConfig"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -28124,14 +28650,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/WifiMacFilter"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -28340,14 +28866,47 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/WifiMacFilter"
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "filter id",
+                    "readOnly": true
+                  },
+                  "mac": {
+                    "type": "string",
+                    "description": "MAC address to filter"
+                  },
+                  "comment": {
+                    "type": "string",
+                    "description": "comment"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "whitelist",
+                      "blacklist"
+                    ],
+                    "description": "Values: `whitelist`: if mac_filter is set to whitelist this station will be allowed; `blacklist`: if mac_filter is set to blacklist this station will be rejected"
+                  },
+                  "hostname": {
+                    "type": "string",
+                    "description": "host name when available",
+                    "readOnly": true
+                  },
+                  "host": {
+                    "$ref": "#/components/schemas/LanHost",
+                    "description": "host information when available",
+                    "readOnly": true
+                  }
+                }
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -28688,14 +29247,14 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/WifiMacFilter"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     },
@@ -28904,14 +29463,14 @@
           ]
         },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/WifiChannelUsage"
+                "$ref": "#/components/schemas/WifiPlanning"
               }
             }
-          }
+          },
+          "required": true
         }
       }
     }

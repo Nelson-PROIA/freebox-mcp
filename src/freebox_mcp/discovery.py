@@ -1,10 +1,9 @@
-"""Freebox discovery: find the box and choose a base URL.
+"""Freebox discovery: ask the box who it is, over HTTPS, at its local address.
 
-The box advertises itself at ``http://mafreebox.freebox.fr/api_version``. From
-that we learn the API major version and the remote-access domain. We then pick
-the best transport: verified HTTPS when reachable, else LAN HTTP. A certificate
-that fails verification is an error, never a reason to drop to plain HTTP: that
-is what an interception looks like, and it would expose the session token.
+Free documents ``https://mafreebox.freebox.fr`` for local use and asks every application to use
+HTTPS. The certificate of each box covers that name, so the connection is verified without
+remote access, a public name or the internet. There is deliberately no fallback to plain HTTP:
+the session token would leave in clear exactly when something interferes with the connection.
 """
 
 from __future__ import annotations
@@ -17,15 +16,20 @@ import httpx
 
 from .auth import FreeboxError
 from .config import Settings
+from .tls import freebox_ssl_context
 
 log = logging.getLogger("freebox_mcp.discovery")
 
-LAN_URL = "http://mafreebox.freebox.fr"
-
+CONNECT_TIMEOUT = 5.0
 UNREACHABLE = (
     "The Freebox did not answer. Check that this computer is on the Freebox's own network, "
     "not a phone hotspot or another Wi-Fi, and that the box has finished starting. "
     "This is not a pairing problem: freebox-mcp looks for the box again on the next call."
+)
+UNTRUSTED = (
+    "Nothing was sent to {address}, because its certificate could not be verified ({reason}). "
+    "Either this computer is not on the Freebox's own network, or something is intercepting the "
+    "connection."
 )
 
 
@@ -56,98 +60,74 @@ class Discovery:
         base = self.api_base_url.strip("/")
         return f"/{base}/{self.version_prefix}"
 
-
-def fetch_discovery(settings: Settings, client: httpx.Client | None = None) -> Discovery:
-    owns = client is None
-    client = client or httpx.Client(timeout=settings.https_probe_timeout)
-    try:
-        data = client.get(settings.discovery_url).json()
-    except (httpx.HTTPError, ValueError) as error:
-        raise FreeboxError(UNREACHABLE, "box_unreachable") from error
-    finally:
-        if owns:
-            client.close()
-    return Discovery(
-        api_domain=data.get("api_domain"),
-        https_port=data.get("https_port"),
-        https_available=bool(data.get("https_available")),
-        api_base_url=data.get("api_base_url", "/api/"),
-        api_version=data.get("api_version", "8.0"),
-        box_model_name=data.get("box_model_name"),
-        uid=data.get("uid"),
-    )
+    @property
+    def public_url(self) -> str | None:
+        """Where the box answers from outside, once remote access is on."""
+        if not (self.api_domain and self.https_port and self.https_available):
+            return None
+        return f"https://{self.api_domain}:{self.https_port}"
 
 
 @dataclass(frozen=True)
 class Endpoint:
-    base_url: str  # scheme://host[:port] — NO path
-    secure: bool
-    api_path_prefix: str  # "/api/v16"
+    """The box that answered, and the address it answered at (scheme://host[:port])."""
+
+    base_url: str
     discovery: Discovery
 
+    @property
+    def secure(self) -> bool:
+        return self.base_url.startswith("https://")
 
-def _https_reachable(base: str, prefix: str, settings: Settings) -> bool:
-    from .tls import freebox_ssl_context
+    @property
+    def api_path_prefix(self) -> str:
+        return self.discovery.api_path_prefix
 
-    try:
-        r = httpx.get(
-            f"{base}{prefix}/login/",
-            verify=freebox_ssl_context(str(settings.cert_bundle)),
-            timeout=settings.https_probe_timeout,
-        )
-        return r.status_code < 500
-    except httpx.HTTPError as exc:
-        problem = _certificate_problem(exc)
-        if problem:
-            raise FreeboxError(
-                f"The certificate of {base} could not be verified ({problem.verify_message}), so "
-                "freebox-mcp will not send anything over unencrypted HTTP instead. If you accept "
-                "that risk on your own network, set FREEBOX_TRANSPORT=http.",
-                "untrusted_certificate",
-            ) from exc
-        log.debug("HTTPS probe failed for %s: %r", base, exc)
-        return False
+    @property
+    def api_root(self) -> str:
+        return f"{self.base_url}{self.api_path_prefix}"
 
 
-def _certificate_problem(error: BaseException | None) -> ssl.SSLCertVerificationError | None:
-    """The certificate failure behind a connection error, if that is what it was."""
-    while error is not None:
-        if isinstance(error, ssl.SSLCertVerificationError):
-            return error
-        error = error.__cause__ or error.__context__
-    return None
-
-
-def choose_endpoint(settings: Settings, discovery: Discovery | None = None) -> Endpoint:
-    """Select the base URL + transport, honoring FREEBOX_API_BASE_URL / FREEBOX_TRANSPORT."""
-    discovery = discovery or fetch_discovery(settings)
-    prefix = discovery.api_path_prefix
-
-    if settings.base_url_override:
-        base = settings.base_url_override.rstrip("/")
-        return Endpoint(base, base.startswith("https"), prefix, discovery)
-
-    https_base = (
-        f"https://{discovery.api_domain}:{discovery.https_port}"
-        if discovery.api_domain and discovery.https_port
-        else None
+def box_client(settings: Settings, timeout: float) -> httpx.Client:
+    """A plain client for the box, which ignores any proxy meant for the internet."""
+    return httpx.Client(
+        verify=freebox_ssl_context(str(settings.cert_bundle)), timeout=timeout, trust_env=False
     )
-    if settings.transport == "http":
-        return Endpoint(LAN_URL, False, prefix, discovery)
-    if settings.transport == "https":
-        if not https_base:
-            raise FreeboxError(
-                "HTTPS transport forced but box advertises no api_domain/https_port",
-                "https_unavailable",
-            )
-        return Endpoint(https_base, True, prefix, discovery)
 
-    # auto: prefer verified HTTPS, fall back to LAN HTTP
-    if https_base and discovery.https_available and _https_reachable(https_base, prefix, settings):
-        return Endpoint(https_base, True, prefix, discovery)
-    log.warning(
-        "Using LAN HTTP transport (%s): the session token transits the local network in "
-        "cleartext. Enable Freebox remote HTTPS access or set FREEBOX_API_BASE_URL for TLS.",
-        LAN_URL,
+
+def find_box(settings: Settings, client: httpx.Client | None = None) -> Endpoint:
+    """Ask the box who it is, at the one address the settings give."""
+    with client or box_client(settings, CONNECT_TIMEOUT) as http:
+        try:
+            data = http.get(f"{settings.base_url}/api_version").json()
+            if not isinstance(data, dict):
+                raise TypeError("this is not the answer of a Freebox")
+        except (httpx.HTTPError, ValueError, TypeError) as error:
+            raise connection_problem(error, settings.base_url) from error
+    endpoint = Endpoint(
+        settings.base_url,
+        Discovery(
+            api_domain=data.get("api_domain"),
+            https_port=data.get("https_port"),
+            https_available=bool(data.get("https_available")),
+            api_base_url=data.get("api_base_url", "/api/"),
+            api_version=data.get("api_version", "8.0"),
+            box_model_name=data.get("box_model_name"),
+            uid=data.get("uid"),
+        ),
     )
-    return Endpoint(LAN_URL, False, prefix, discovery)
+    if not endpoint.secure:
+        log.warning("Using plain HTTP: the session token crosses the network in clear.")
+    return endpoint
+
+
+def connection_problem(error: BaseException, address: str) -> FreeboxError:
+    """What stopped a connection to the box, in words that say what to look at."""
+    log.warning("No answer from the Freebox at %s: %r", address, error)
+    cause: BaseException | None = error
+    while cause is not None:
+        if isinstance(cause, ssl.SSLCertVerificationError):
+            message = UNTRUSTED.format(address=address, reason=cause.verify_message)
+            return FreeboxError(message, "untrusted_certificate")
+        cause = cause.__cause__ or cause.__context__
+    return FreeboxError(UNREACHABLE, "box_unreachable")

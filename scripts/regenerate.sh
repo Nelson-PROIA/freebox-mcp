@@ -8,8 +8,10 @@
 # can't run on GitHub. The release pipeline it triggers DOES run on GitHub.
 #
 # Generated files are restored first: a run that stopped halfway, or uv rewriting its lock
-# file, would otherwise block every later pull. The tag is what publishes, so it is pushed by
-# name, together with the commit or not at all (--follow-tags skips a plain tag).
+# file, would otherwise block every later pull. A spec that lost a command or a field is not
+# released: tools/compare.py lists what is missing and the run fails until somebody has looked.
+# The tag is what publishes, so it is pushed by name, together with the commit or not at all
+# (--follow-tags skips a plain tag).
 #
 # Optional alerting (set in the systemd unit / env, not committed):
 #   FREEBOX_REGEN_ALERT_URL      POST'd a message if a run FAILS (e.g. an ntfy.sh topic)
@@ -37,6 +39,7 @@ if git diff --quiet -- spec/freebox-openapi.json; then
 fi
 
 echo "$(date -u +%FT%TZ) spec changed — testing and releasing."
+git show HEAD:spec/freebox-openapi.json | uv run python -m tools.compare
 uv run pytest -q
 NEW="$(uv run python -m tools.bump)"
 uv lock
