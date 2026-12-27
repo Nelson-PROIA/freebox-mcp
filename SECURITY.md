@@ -17,7 +17,7 @@ grant access to it. Security choices:
   artifacts and the container image carry **SLSA build-provenance attestations**;
   the image is **cosign keyless-signed**, and the release fails if that signature
   does not verify. CodeQL runs in CI, and a known vulnerability in a locked
-  dependency fails it.
+  dependency fails it. The image holds exactly those locked versions.
 - **Always HTTPS.** The box is reached at `https://mafreebox.freebox.fr`, the
   address Free documents for local use, and its certificate is verified against
   the **bundled Freebox root CAs** (`src/freebox_mcp/certs/`). A certificate that

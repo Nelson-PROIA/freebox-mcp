@@ -76,6 +76,9 @@ docker run -i --rm --user "$(id -u):$(id -g)" \
 (The container needs LAN access to the box; on Linux add `--network host`. It cannot read the macOS
 Keychain, so on a Mac pair with `FREEBOX_CREDENTIAL_STORE=file uvx freebox-mcp authorize`.)
 
+To serve over HTTP instead, add `-p 127.0.0.1:8000:8000` before the image name, so that only this
+computer reaches it, and `--http --host 0.0.0.0` after it.
+
 ### Run from source, no install
 
 ```bash
@@ -110,6 +113,9 @@ freebox-mcp migrate-credentials
                             move a pairing saved by an older version to the macOS Keychain
 ```
 
+`--http` has no password: whoever reaches the port can use every tool. It listens on this computer
+only, unless you change `--host`.
+
 ## Configuration
 
 | Env var | Default | Purpose |
@@ -119,7 +125,7 @@ freebox-mcp migrate-credentials
 | `FREEBOX_REQUEST_TIMEOUT` | `20` | How many seconds to wait for an answer. |
 | `FREEBOX_SECTIONS` | — | Comma list to expose only some sections, e.g. `wifi,lan,system`. |
 | `FREEBOX_EXCLUDE_SECTIONS` | — | Comma list of sections to hide. Setting both this and `FREEBOX_SECTIONS` is an error. |
-| `FREEBOX_SHOW_SECRETS` | off | Set to `1` to show passwords, such as the Wi-Fi key, in tool results. Hidden values can never be saved back. |
+| `FREEBOX_SHOW_SECRETS` | off | Set to `1` to show passwords, such as the Wi-Fi key, in tool results. A call that sends the text shown in their place back to the box is refused. |
 | `FREEBOX_CREDENTIAL_STORE` | `auto` | Where the pairing is kept: `auto` (the Keychain on macOS, a `0600` file elsewhere), `keychain`, or `file`. |
 | `FREEBOX_APP_ID` / `FREEBOX_APP_NAME` | `freebox-mcp` / `Freebox MCP` | App identity on the box. |
 
@@ -146,10 +152,11 @@ python -m tools.build --offline  # rebuild from the committed cache (determinist
 ```
 
 `dev.freebox.fr` blocks GitHub-hosted runner IPs, so the scrape runs on a **France-reachable host**
-— e.g. a daily timer on an always-on Raspberry Pi (`scripts/regenerate.sh`). On a spec change it
-bumps the version, tags, and pushes; the GitHub **release** pipeline (which needs no access to the
-docs host) then publishes PyPI + signed GHCR + GitHub Release automatically. A new spec that lost a
-command or a field stops there instead, until somebody has looked (`tools/compare.py`).
+— e.g. a daily timer on an always-on Raspberry Pi (`scripts/regenerate.sh`), in a clone of its own.
+On a spec change it bumps the version, tags, and pushes; the GitHub **release** pipeline (which needs
+no access to the docs host) then publishes PyPI + signed GHCR + GitHub Release automatically. A new
+spec that lost a command or a field stops there instead, until somebody has looked
+(`tools/compare.py`).
 
 ## Development
 

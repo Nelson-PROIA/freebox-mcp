@@ -4,7 +4,7 @@ name: Dependabot auto-merge
 # major updates wait for a review. Runs *after* CI (workflow_run) rather than via branch
 # protection, because requiring status checks on `main` would also block the regeneration
 # job's direct push from the Pi. Dependabot declares the update type in its commit message, but
-# not for an indirect dependency, so the version numbers have to agree as well.
+# not for a security update, so the version numbers have to agree as well.
 # dependabot/fetch-metadata does the same but only works on a pull_request event.
 on:
   workflow_run:

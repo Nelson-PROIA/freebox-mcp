@@ -11,7 +11,7 @@ keywords = ["freebox", "mcp", "model-context-protocol", "openapi", "freebox-os"]
 # Runtime deps are intentionally lean: the server only needs to load a JSON
 # OpenAPI document and speak HTTP/MCP. No HTML/parsing libs at runtime.
 dependencies = [
-    "fastmcp>=4.2.10,<5",
+    "fastmcp~=4.2.10",
     "httpx>=0.27",
 ]
 
@@ -44,8 +44,8 @@ packages = ["src/freebox_mcp"]
 "spec/freebox-spec.meta.json" = "freebox_mcp/spec/freebox-spec.meta.json"
 
 [tool.uv]
-environments = ["python_full_version >= '3.11.5'"]
 exclude-newer = "7 days"
+dependency-groups = { pipeline = { requires-python = ">=3.11.5" } }
 
 [tool.ruff]
 line-length = 100

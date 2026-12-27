@@ -8,9 +8,7 @@ resolution-markers = [
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten'",
     "(python_full_version >= '3.11.5' and python_full_version < '3.12') or (python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten')",
-]
-supported-markers = [
-    "python_full_version >= '3.11.5'",
+    "python_full_version < '3.11.5'",
 ]
 
 [options]
@@ -476,7 +474,7 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
-    { name = "beautifulsoup4" },
+    { name = "beautifulsoup4", marker = "python_full_version >= '3.11.5'" },
     { name = "jsonschema" },
     { name = "openapi-spec-validator" },
     { name = "pytest" },
@@ -485,18 +483,22 @@ dev = [
     { name = "ruff" },
 ]
 pipeline = [
-    { name = "beautifulsoup4" },
+    { name = "beautifulsoup4", marker = "python_full_version >= '3.11.5'" },
 ]
+
+[package.group-requires-python]
+dev = ">=3.11.5"
+pipeline = ">=3.11.5"
 
 [package.metadata]
 requires-dist = [
-    { name = "fastmcp", specifier = ">=4.2.10,<5" },
+    { name = "fastmcp", specifier = "~=4.2.10" },
     { name = "httpx", specifier = ">=0.27" },
 ]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "beautifulsoup4", specifier = ">=4.12" },
+    { name = "beautifulsoup4", marker = "python_full_version >= '3.11.5'", specifier = ">=4.12" },
     { name = "jsonschema", specifier = ">=4.26.0" },
     { name = "openapi-spec-validator", specifier = ">=0.9.0" },
     { name = "pytest", specifier = ">=8" },
@@ -504,7 +506,7 @@ dev = [
     { name = "respx", specifier = ">=0.23.1" },
     { name = "ruff", specifier = ">=0.6" },
 ]
-pipeline = [{ name = "beautifulsoup4", specifier = ">=4.12" }]
+pipeline = [{ name = "beautifulsoup4", marker = "python_full_version >= '3.11.5'", specifier = ">=4.12" }]
 
 [[package]]
 name = "griffelib"

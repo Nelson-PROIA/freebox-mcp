@@ -11,8 +11,9 @@ reached through the macOS `security` command for that reason, not a keyring libr
 `beautifulsoup4` is pipeline-only and must never become a runtime import.
 
 `uvx` ignores `uv.lock` and installs the newest versions the ranges allow, so a range is a promise to
-every user. `fastmcp` stays below 5 until 5 is tested: it has announced that it will stop accepting
-the `httpx` client this server is built on.
+every user. `fastmcp` moves up one tested minor version at a time: its policy allows breaking changes
+in those, and one of them will stop accepting the `httpx` client this server is built on. The Docker
+image does come from the lock.
 
 The lock takes only releases that are at least a week old (`exclude-newer`), so that a hijacked one
 is found before it gets here. When a security fix cannot wait, let that one package through with

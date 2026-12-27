@@ -61,6 +61,34 @@ jobs:
         run: |
           git diff --exit-code -- spec tools/cache \
             || { echo "::error::Generated files drifted. Run 'python -m tools.build --offline' and commit."; exit 1; }
+      - name: Lock the next release, as the nightly job will have to
+        run: uv run python -m tools.bump && uv lock
+
+  image:
+    # The nightly job releases an image that nobody looks at first.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Build for every processor
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+      - name: Build for this one
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          load: true
+          tags: freebox-mcp
+      - name: Start it as somebody the image does not know, like the README does
+        run: docker run --rm --user 1234:1234 freebox-mcp tools
 
   supply-chain-audit:
     runs-on: ubuntu-latest
@@ -76,5 +104,5 @@ jobs:
           version: "0.14.0"
       - name: Dependency vulnerability audit
         run: |
-          uv export --quiet --no-dev --no-emit-project --output-file requirements.txt
+          uv export --quiet --all-groups --no-emit-project --output-file requirements.txt
           uvx pip-audit --progress-spinner off --disable-pip --requirement requirements.txt
